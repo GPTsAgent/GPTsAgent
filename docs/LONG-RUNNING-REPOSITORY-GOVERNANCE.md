@@ -12,6 +12,12 @@ Long-running repository work often crosses many evidence sources: a user stateme
 
 This workflow is public-safe. Use placeholders such as `<PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, `<AUTHORITY_DOC>`, `<REMOTE>`, and `<PRODUCTION_URL>`. Do not copy private project names, private paths, private commits, private logs, or private provenance into public artifacts.
 
+## Private Source Distillation Boundary
+
+Long-running private sessions may reveal reusable repository governance patterns, but public docs must contain only generalized procedures. Archive, commit, production, CI, deployment, runtime-copy, and handoff examples must use placeholders such as `<PROJECT_ZIP>`, `<COMMIT>`, `<PRODUCTION_URL>`, `<CI_PROVIDER>`, and `<DEPLOYMENT_PROVIDER>`.
+
+Private project names, paths, commits, logs, screenshots, provider/account details, and copied handoff text are forbidden in public files. Follow `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` when a private long-running session influences public docs, config, evals, or validation tooling.
+
 ## When To Use This Workflow
 
 Use this workflow when:

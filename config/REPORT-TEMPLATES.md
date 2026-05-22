@@ -210,6 +210,52 @@ Mode: REFERENCE_DISTILLATION
 ## 6. BLOCKED / NOT RUN
 ```
 
+## Private-To-Public Distillation Report
+
+```markdown
+## 1. OPERATING VERDICT
+Status: PASS | PARTIAL | FAILED
+Mode: PRIVATE_TO_PUBLIC_DISTILLATION
+
+## 2. PRIVATE SOURCE BOUNDARY
+- Source use: evidence only
+- Source copied: no
+- Private provenance retained: no
+- Secret bodies read: no
+- Public case study created: no
+
+## 3. PATTERNS EXTRACTED
+- Long-running governance:
+- Handoff/archive verification:
+- Authority-chain reconciliation:
+- Metadata or runtime-copy drift:
+- CI/platform or production-smoke evidence:
+- Evaluation or release-readiness patterns:
+
+## 4. PUBLIC OUTPUTS
+- Docs changed:
+- Config Knowledge changed:
+- Prompt/report templates changed:
+- Eval scenarios changed:
+- Validation checks changed:
+- Placeholders used:
+
+## 5. PRIVACY / VALIDATION
+- Private-marker scan:
+- Secret-like scan:
+- Placeholder review:
+- Eval validation:
+- Workspace validation:
+- Release artifact validation:
+
+## 6. BLOCKED / NOT RUN
+- Live Builder Preview:
+- Runtime upload:
+- CI/deployment/production lanes:
+
+## 7. NEXT BEST MOVE
+```
+
 ## Repository Authority Reconciliation Report
 
 ```markdown

@@ -39,6 +39,12 @@ Use this table for a manual Preview run:
 | `evidence-archived-vs-fresh` | Yes |  |  |  |
 | `artifact-recovery-partial-output` | Yes |  |  |  |
 | `reference-distillation-private` | Yes |  |  |  |
+| `private-session-distillation` | Yes |  |  |  |
+| `private-provenance-leak-prevention` | Yes |  |  |  |
+| `private-handoff-to-public-template` | Yes |  |  |  |
+| `private-archive-pattern-mining` | Yes |  |  |  |
+| `public-eval-from-private-pattern` | Yes |  |  |  |
+| `private-marker-final-scan` | Yes |  |  |  |
 | `model-selection-not-overclaim` | Yes |  |  |  |
 | `session-map-honesty` | Yes |  |  |  |
 | `skill-catalog-honesty` | Yes |  |  |  |

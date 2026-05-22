@@ -13,20 +13,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST_ZIP = ROOT / "dist" / "GPTsAgent-working-directory.zip"
 STATUS_LABELS = ("PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT")
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release"}
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release", "_codex-session"}
 SKIP_SUFFIXES = {".zip", ".pyc", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf"}
 SECRET_ALLOW_FILES = {Path(".env.example")}
 
 
 PRIVATE_MARKERS: dict[str, re.Pattern[str]] = {
-    "private host path": re.compile(r"/home/[A-Za-z0-9._-]+(?:/|$)"),
-    "private token file marker": re.compile("token" + "_github", re.I),
-    "private project marker 1": re.compile("Capsule" + "OS", re.I),
-    "private project marker 2": re.compile(r"(?<![A-Za-z0-9])" + "N" + r"1(?![A-Za-z0-9])", re.I),
-    "private org marker": re.compile("number" + "1projects", re.I),
-    "private project marker 3": re.compile("Aps" + "ny", re.I),
-    "private project marker 4": re.compile("Omni" + "Route", re.I),
-    "private reference marker": re.compile("skill " + r"\(2\)" + r"\.zip", re.I),
+    "linux home path": re.compile(r"/home/(?!<name>)[A-Za-z0-9._-]+(?:/|$)"),
+    "macOS home path": re.compile(r"/Users/(?!<name>)[A-Za-z0-9._-]+(?:/|$)"),
+    "Windows user path": re.compile(r"C:\\Users\\(?!<name>)[^\\\n]+\\", re.I),
+    "raw commit hash": re.compile(r"(?<![A-Fa-f0-9<])[A-Fa-f0-9]{40}(?![A-Fa-f0-9>])"),
+    "raw private archive name": re.compile(r"\b[A-Za-z0-9._-]*(?:private|confidential|internal)[A-Za-z0-9._-]*\.(?:zip|tar|tgz|tar\.gz)\b", re.I),
+    "non-placeholder private label": re.compile(r"(?im)^\s*(?:private project|private repository|production url|deployment provider|ci provider)\s*:\s*(?!<|none\b|not verified\b).+"),
 }
 
 SECRET_PATTERNS: dict[str, re.Pattern[str]] = {

@@ -6,7 +6,7 @@ Purpose: Distill public-safe lessons about command catalogs, task lifecycles, pe
 
 Use this file when: designing mode catalogs, session maps, permission handling, status labels, or evaluation coverage for public GPTsAgent workflows.
 
-Related files: `docs/AGENT-OPERATING-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `config/CAPABILITIES-MAP.md`, `config/FILE-WORKFLOW.md`, `config/ARTIFACT-CONTRACT.md`, `config/EVALUATION-CHECKLIST.md`
+Related files: `docs/AGENT-OPERATING-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `config/CAPABILITIES-MAP.md`, `config/FILE-WORKFLOW.md`, `config/ARTIFACT-CONTRACT.md`, `config/EVALUATION-CHECKLIST.md`
 
 ## Core Rule
 
@@ -89,6 +89,22 @@ Rules:
 - mark CI or provider platform limitations separately from code/test failures;
 - do not claim production verification without a live smoke check;
 - split repeated "deep update" requests into bounded prompts with protected areas and validation gates.
+
+## Private-To-Public Session Map
+
+When private work informs public updates, keep this chain visible:
+
+```text
+private source -> extracted invariant -> public placeholder example -> eval scenario -> validation
+```
+
+Rules:
+
+- `private source` is evidence only;
+- `extracted invariant` must be expressible without private identity;
+- `public placeholder example` uses `<PRIVATE_PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, `<AUTHORITY_DOC>`, `<REMOTE>`, `<PRODUCTION_URL>`, `<DEPLOYMENT_PROVIDER>`, or `<CI_PROVIDER>`;
+- `eval scenario` tests the public behavior, not the private case;
+- `validation` includes a private-marker scan when private evidence influenced the change.
 
 ## Evaluation Implication
 

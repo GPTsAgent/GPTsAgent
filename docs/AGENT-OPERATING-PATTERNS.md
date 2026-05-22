@@ -6,7 +6,7 @@ Purpose: Capture public-safe maintainer-agent patterns distilled from private lo
 
 Use this file when: improving GPTsAgent contributor workflows, AI-agent maintenance rules, review processes, or validation discipline.
 
-Related files: `AGENTS.md`, `CONTRIBUTING.md`, `docs/CONTRIBUTOR-WORKFLOW.md`, `docs/MAINTAINER-REVIEW.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`
+Related files: `AGENTS.md`, `CONTRIBUTING.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/CONTRIBUTOR-WORKFLOW.md`, `docs/MAINTAINER-REVIEW.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`
 
 ## Core Rule
 
@@ -25,6 +25,7 @@ Private maintainer tooling may inspire GPTsAgent's public process, but only gene
 | Curated skills | Prefer a small list of named workflows and published skill contracts over a dump of every possible agent behavior. |
 | Historical evidence boundary | Treat old logs, old reports, and previous sessions as evidence, not current truth. |
 | Long-running repository governance | Split broad repository work into bounded tasks, verify handoff claims against actual artifacts, and keep archive, checkout, remote, CI, deployment, production, and historical lanes separate. |
+| Private-to-public distillation | Convert private session lessons into public rules only after identifiers, provenance, copied text, and source-specific details are removed. |
 | Targeted validation | Validate the changed surface early and narrowly before running broader release checks. |
 | Opposite-lane review | Use adversarial review for safety-sensitive changes without letting the reviewer edit the work under review. |
 | Bounded lanes | Split work only when lanes are concrete, disjoint, and have clear return contracts. |
@@ -79,6 +80,23 @@ When a private local directory, archive, log, or tool cache is used only for ins
 4. Rewrite from scratch in public-safe language.
 5. Validate that no private names, paths, source text, logs, or provenance were introduced.
 6. Record the work as `private pattern-only` if mentioned in public-facing handoff.
+
+## Private-To-Public Distillation
+
+Use `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` when a private session, handoff, archive, or transcript is used to improve public GPTsAgent. The agent pattern is:
+
+```text
+private source -> extracted invariant -> public placeholder example -> eval scenario -> validation
+```
+
+Rules:
+
+- inventory the source types without copying private bodies;
+- cluster repeated behaviors into general patterns;
+- replace provenance with placeholders;
+- write original public-safe text;
+- add eval or checklist coverage when behavior changes;
+- run a private-marker scan before handoff.
 
 ## Review Lanes
 

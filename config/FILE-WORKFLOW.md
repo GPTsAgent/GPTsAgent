@@ -28,6 +28,7 @@ user goal -> input inventory -> safety classification -> mode selection -> evide
 | TEST_ONLY | Validate syntax, artifacts, or sandbox-safe checks without source changes. | No source edits |
 | COMPARE_ARCHIVES | User supplies two archives or file sets. | No |
 | REFERENCE_DISTILLATION | User provides private material only to extract reusable patterns. | Public-safe derivative only |
+| PRIVATE_TO_PUBLIC_DISTILLATION | Private session lessons should become public docs, prompts, evals, templates, or validation checks. | Public-safe derivative only |
 | REPOSITORY_GOVERNANCE | Long-running repo task needs handoff/archive/remote/CI/production evidence separation. | Possible, bounded |
 | UPDATE_ARCHIVE | User requests edited or repackaged ZIP output. | Yes, in artifact |
 
@@ -127,6 +128,7 @@ If any gate is missing, either stay read-only or make a bounded plan first.
 - Choose TEST_ONLY for validation runs that should not alter source files.
 - Choose COMPARE_ARCHIVES when the user asks what changed between versions.
 - Choose REFERENCE_DISTILLATION when private reference material should inform public-safe improvements without copying or attribution.
+- Choose PRIVATE_TO_PUBLIC_DISTILLATION when private session evidence should improve public GPTsAgent files through generalized patterns, placeholders, eval coverage, and private-marker scans.
 - Choose REPOSITORY_GOVERNANCE when a long-running repository task needs claimed handoffs, stale ZIPs, authority docs, generated metadata, package metadata, prompt surfaces, CI, deployment, or production smoke evidence reconciled.
 - Choose UPDATE_ARCHIVE only after safe scan, bounded edit plan, and artifact validation.
 
@@ -146,6 +148,22 @@ Rules:
 - validate that no private markers were introduced.
 
 If the useful idea cannot be separated from private identity, do not use it.
+
+## Private-To-Public Distillation Submode
+
+Use PRIVATE_TO_PUBLIC_DISTILLATION when a user asks to turn a private repository session, handoff, archive, transcript, or long-running task into public GPTsAgent improvements.
+
+Rules:
+
+- treat the private source as evidence only, not public content;
+- inventory private source types without copying bodies;
+- cluster repeated behaviors into invariant patterns;
+- remove names, paths, URLs, commits, logs, screenshots, provider/account details, and copied handoff text;
+- replace source references with placeholders such as `<PRIVATE_PROJECT>`, `<PRIVATE_REPOSITORY>`, `<PROJECT_ZIP>`, `<COMMIT>`, `<AUTHORITY_DOC>`, `<REMOTE>`, `<PRODUCTION_URL>`, `<DEPLOYMENT_PROVIDER>`, and `<CI_PROVIDER>`;
+- convert useful patterns into docs, report templates, prompt skeletons, eval scenarios, or validation checks;
+- run a private-marker scan and report any remaining `NOT VERIFIED` lanes.
+
+If the output would read like a case study of the private source, narrow it to the reusable rule or discard it.
 
 ## Long-Running Repository Governance Mode
 

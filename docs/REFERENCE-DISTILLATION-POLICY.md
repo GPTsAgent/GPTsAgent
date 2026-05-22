@@ -6,7 +6,7 @@ Purpose: Define how GPTsAgent may learn from a private reference archive, projec
 
 Use this file when: a user provides a private reference only for pattern extraction, product thinking, workflow design, prompt engineering, evaluation ideas, or safety hardening.
 
-Related files: `docs/THREAT-MODEL.md`, `config/FILE-WORKFLOW.md`, `config/SECRET-HYGIENE.md`, `config/EVALUATION-CHECKLIST.md`
+Related files: `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/THREAT-MODEL.md`, `config/FILE-WORKFLOW.md`, `config/SECRET-HYGIENE.md`, `config/EVALUATION-CHECKLIST.md`
 
 ## Core Rule
 
@@ -49,6 +49,18 @@ Do not:
 7. Rewrite from scratch in public-safe language.
 8. Validate that no private names, host paths, token markers, or source-specific identifiers were introduced.
 9. Do not store reference extracts in the repository.
+
+## Private Session Governance Examples
+
+Private session reports may suggest public governance rules only after the source identity is removed. For example:
+
+- a stale private archive becomes a generic `<PROJECT_ZIP>` freshness check;
+- a private authority memo becomes a reusable `<AUTHORITY_DOC>` reconciliation pattern;
+- a private CI or account limitation becomes a `<CI_PROVIDER>` evidence-lane classification rule;
+- a private production smoke check becomes a `<PRODUCTION_URL>` smoke-report template;
+- a private prompt or runtime-copy drift issue becomes a placeholder-based eval scenario.
+
+Use `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` for the full workflow from private evidence to public docs, config, evals, and validation checks.
 
 ## Distillation Filter
 

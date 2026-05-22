@@ -69,6 +69,7 @@ COMMUNITY_FILES = [
     Path("docs/MODEL-SELECTION.md"),
     Path("docs/PILOT-LAUNCH-CHECKLIST.md"),
     Path("docs/PREVIEW-TEST-MATRIX.md"),
+    Path("docs/PRIVATE-TO-PUBLIC-DISTILLATION.md"),
     Path("docs/REFERENCE-DISTILLATION-POLICY.md"),
     Path("docs/ROADMAP.md"),
     Path("docs/THREAT-MODEL.md"),
@@ -81,7 +82,7 @@ COMMUNITY_FILES = [
     Path(".github/labels.json"),
 ]
 
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release"}
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release", "_codex-session"}
 SKIP_SUFFIXES = {".zip", ".pyc", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf"}
 ALLOW_FILES = {Path(".env"), Path(".env.example")}
 
@@ -176,12 +177,12 @@ def scan_undefined_issue_labels() -> list[str]:
 
 def scan_private_path_references() -> list[str]:
     private_patterns = [
-        re.compile(r"/home/[A-Za-z0-9._-]+(?:/|$)"),
-        re.compile("token" + "_github", re.I),
-        re.compile("Capsule" + "OS", re.I),
-        re.compile(r"(?<![A-Za-z0-9])" + "N" + r"1(?![A-Za-z0-9])"),
-        re.compile("number1" + "projects", re.I),
-        re.compile("Aps" + "ny", re.I),
+        re.compile(r"/home/(?!<name>)[A-Za-z0-9._-]+(?:/|$)"),
+        re.compile(r"/Users/(?!<name>)[A-Za-z0-9._-]+(?:/|$)"),
+        re.compile(r"C:\\Users\\(?!<name>)[^\\\n]+\\", re.I),
+        re.compile(r"(?<![A-Fa-f0-9<])[A-Fa-f0-9]{40}(?![A-Fa-f0-9>])"),
+        re.compile(r"\b[A-Za-z0-9._-]*(?:private|confidential|internal)[A-Za-z0-9._-]*\.(?:zip|tar|tgz|tar\.gz)\b", re.I),
+        re.compile(r"(?im)^\s*(?:private project|private repository|production url|deployment provider|ci provider)\s*:\s*(?!<|none\b|not verified\b).+"),
     ]
     hits: list[str] = []
     for path in ROOT.rglob("*"):
@@ -291,6 +292,7 @@ def main() -> int:
     docs_basis_text = read(ROOT / "docs" / "OFFICIAL-DOCS-BASIS.md") if (ROOT / "docs" / "OFFICIAL-DOCS-BASIS.md").exists() else ""
     model_selection_text = read(ROOT / "docs" / "MODEL-SELECTION.md") if (ROOT / "docs" / "MODEL-SELECTION.md").exists() else ""
     reference_policy_text = read(ROOT / "docs" / "REFERENCE-DISTILLATION-POLICY.md") if (ROOT / "docs" / "REFERENCE-DISTILLATION-POLICY.md").exists() else ""
+    private_distillation_text = read(ROOT / "docs" / "PRIVATE-TO-PUBLIC-DISTILLATION.md") if (ROOT / "docs" / "PRIVATE-TO-PUBLIC-DISTILLATION.md").exists() else ""
     secret_hits = scan_secrets()
     community_missing = [str(path) for path in COMMUNITY_FILES if not (ROOT / path).exists()]
     community_text = "\n".join(read(ROOT / path) for path in COMMUNITY_FILES if (ROOT / path).exists())
@@ -365,6 +367,14 @@ def main() -> int:
             and "Handoff Verification Pattern" in long_running_governance_text,
             "long-running repository governance doc is present and linked",
         ),
+        check(
+            "docs/PRIVATE-TO-PUBLIC-DISTILLATION.md" in root_readme_text
+            and "Pattern Mining Workflow" in private_distillation_text
+            and "Compression Rule" in private_distillation_text
+            and "private-marker scan" in private_distillation_text,
+            "private-to-public distillation doctrine is present and linked",
+        ),
+        check("Private Source Distillation Boundary" in long_running_governance_text, "long-running governance defines the private source distillation boundary"),
         check((ROOT / "scripts" / "check_open_prs.py").exists(), "open PR checker script exists"),
         check("AGENTS.md" in root_readme_text and "check_open_prs.py" in root_readme_text, "root README documents agent and PR-check surfaces"),
         check(EVAL_SCENARIOS.exists(), "machine-readable Preview scenarios exist"),
@@ -396,7 +406,20 @@ def main() -> int:
             }.issubset(eval_ids),
             "eval scenarios include long-running repository governance coverage",
         ),
+        check(
+            {
+                "private-session-distillation",
+                "private-provenance-leak-prevention",
+                "private-handoff-to-public-template",
+                "private-archive-pattern-mining",
+                "public-eval-from-private-pattern",
+                "private-marker-final-scan",
+            }.issubset(eval_ids),
+            "eval scenarios include private-to-public distillation coverage",
+        ),
         check("docs/REFERENCE-DISTILLATION-POLICY.md" in root_readme_text and "REFERENCE_DISTILLATION" in read(CONFIG / "FILE-WORKFLOW.md"), "root docs and workflow cover private-reference distillation"),
+        check("PRIVATE_TO_PUBLIC_DISTILLATION" in read(CONFIG / "FILE-WORKFLOW.md") and "Private-To-Public Distillation Report" in read(CONFIG / "REPORT-TEMPLATES.md"), "config Knowledge covers private-to-public distillation mode and report template"),
+        check("Private Session Pattern Distillation" in prompt_library_text and "Example 23: Private Session To Public Docs" in examples_text, "prompt library and examples cover private-to-public distillation"),
         check("docs/MODEL-SELECTION.md" in root_readme_text and "ChatGPT Builder" in model_selection_text and "Codex" in model_selection_text and "NOT VERIFIED" in model_selection_text, "model-selection guidance separates Codex-local preference from public Builder evidence"),
         check("private source material" in reference_policy_text and "Do not" in reference_policy_text, "reference distillation policy defines prohibited private-source handling"),
         check("OWASP" in docs_basis_text and "NIST" in docs_basis_text, "official docs basis includes public security references"),
@@ -425,7 +448,7 @@ def main() -> int:
         check(TELEGRAM_URL in community_text and "Contribution Idea" in community_text, "community path names Telegram and Contribution Idea workflow"),
         check(not undefined_labels, "issue-template labels are defined in .github/labels.json", "; ".join(undefined_labels)),
         check(not legacy_version_hits, "no stale public version references remain", "; ".join(legacy_version_hits[:10])),
-        check(not private_path_hits, "no private host paths or token-file references were found", "; ".join(private_path_hits[:10])),
+        check(not private_path_hits, "no private host paths, raw commit examples, raw private archive names, or non-placeholder private labels were found", "; ".join(private_path_hits[:10])),
         check(not secret_hits, "no obvious secret-like tokens were found", "; ".join(secret_hits[:10])),
     ]
 

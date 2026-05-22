@@ -25,6 +25,7 @@ Related files: `FILE-WORKFLOW.md`, `REPORT-TEMPLATES.md`, `MANIFEST.md`, `EVALUA
 | Release manifest | Machine-readable package version, archive name, wrapper root, file count, checksum, and included file list. |
 | Recovery report | Explanation of discarded partial artifacts, rebuilt outputs, and remaining limitations after a packaging or validation issue. |
 | Reference distillation report | Pattern-only summary proving private material was not copied, named, or retained. |
+| Private-to-public distillation report | Public-safe summary of private session patterns, excluded provenance, placeholder use, eval coverage, validation, and private-marker scan result. |
 | Repository authority report | Evidence-lane reconciliation for handoff claims, archives, checkouts, remotes, CI, deployment, production smoke, generated metadata, and historical reports. |
 | Final handoff | Human-readable closeout with next best move. |
 
@@ -46,6 +47,7 @@ Major artifact handoffs should include:
 - validation status;
 - limitations.
 - private-reference boundary and marker-scan result when private material influenced the work.
+- provenance removal confirmation when private sources influenced public artifacts.
 
 Release artifacts should also include `dist/RELEASE-MANIFEST.json` when the repository tooling builds `dist/GPTsAgent-working-directory.zip`.
 
@@ -119,6 +121,17 @@ If artifact creation, copying, validation, or packaging partially fails:
 - mark blocked outputs `FAILED`, `NOT RUN`, `NOT VERIFIED`, or `TIMEOUT` as appropriate.
 
 If a full diff is too large or slow, generate a selected-file diff and explicitly mark the full diff `PARTIAL` or `NOT RUN`.
+
+## Private-Source Artifact Boundary
+
+Artifacts derived from private sources must not embed private provenance unless the user explicitly requests a private-only artifact and the output is not intended for public release. Public artifacts must use placeholders and original wording.
+
+Before public handoff, verify:
+
+- no private source names, domains, repositories, paths, commits, logs, screenshots, provider/account details, or copied handoff text remain;
+- examples use placeholders;
+- eval scenarios test the generalized pattern, not the private case;
+- any release ZIP or manifest was scanned after packaging.
 
 ## Atomic Publish
 

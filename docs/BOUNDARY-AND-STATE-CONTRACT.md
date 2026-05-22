@@ -27,6 +27,7 @@ The public GPT consumes this repository as a static Builder package. End users c
 | Release artifacts | `dist/` | Generated ZIP, checksum, and release manifest. | Output from `scripts/build_release_zip.py`. | Source of truth edits, hand-written docs, private reference material. |
 | Local generated state | `__pycache__/`, `.release/`, caches | Tool byproducts. | None as source material. | Public docs, Knowledge, secrets, release evidence. |
 | Private references | Outside repo or temporary workspace | Pattern-only evidence supplied by a maintainer or user. | None directly. | Names, paths, copied text, logs, examples, provenance. |
+| Private session evidence | Outside repo or temporary workspace | Pattern-only evidence from a private repository session, handoff, archive, or transcript. | None directly. | Session provenance, private identifiers, copied handoff text, logs, screenshots, commits, provider/account details. |
 
 ## Write Rules
 
@@ -52,9 +53,10 @@ Treat evidence sources separately:
 - old validation reports are historical evidence;
 - generated release artifacts are candidate output until validated;
 - private references are pattern-only evidence;
+- private session state is not public repository truth;
 - user claims and AI answers are context, not proof.
 
-Do not average contradictions. Prefer current files, validator output, release manifests, and explicit maintainer decisions over older prose.
+Do not average contradictions. Prefer current files, validator output, release manifests, and explicit maintainer decisions over older prose. If private session material suggests a useful rule, route it through `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` before it enters a public zone.
 
 For long-running repository handoffs, follow `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md` before accepting archive freshness, remote authority, CI status, deployment status, or production status as `PASS`.
 

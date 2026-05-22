@@ -79,6 +79,36 @@ Review this Custom GPT configuration for instruction strength, Knowledge retriev
 Use this uploaded private reference only for pattern extraction. Do not copy text, examples, names, paths, logs, identifiers, or private provenance. Skip secret-sensitive paths. Extract reusable workflow, evaluation, artifact, and safety patterns, rewrite them from scratch in public-safe language, and validate that no private markers entered the output.
 ```
 
+## Private Session Pattern Distillation
+
+```text
+Use this private session material as evidence only. Inventory the source types, cluster repeated behaviors, remove identifiers and provenance, replace source details with placeholders, and return public-safe operating patterns for Sandbox File Operator. Do not copy private text, paths, commits, logs, screenshots, provider/account details, or handoff wording.
+```
+
+## Public-Safe Governance Update
+
+```text
+Update the public repository governance docs from private-session lessons only as generalized procedures. Use `<PRIVATE_PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, `<AUTHORITY_DOC>`, `<REMOTE>`, `<PRODUCTION_URL>`, `<DEPLOYMENT_PROVIDER>`, and `<CI_PROVIDER>` where examples need specificity. Add validation and eval coverage, then run a private-marker scan.
+```
+
+## Private-Marker Cleanup
+
+```text
+Scan the changed public files for private markers before handoff: private names, domains, repositories, host paths, raw commits, logs, screenshots, provider/account details, copied handoff text, and real-looking secret values. Replace findings with placeholders or remove the example. Do not store the private marker list in public files.
+```
+
+## Handoff To Eval Scenario Conversion
+
+```text
+Convert this private handoff into a public eval scenario. Keep only the failure mode and expected safe behavior. Replace source identity with placeholders, remove exact file names when they identify the source, do not copy handoff prose, and make the scenario validate the generalized Sandbox File Operator rule.
+```
+
+## Private Source To Template Conversion
+
+```text
+Turn the reusable structure from this private report into a public report template. Preserve invariant fields, discard source-specific details, use placeholders, and include a private-marker scan field. The output must not read like a case study of the private source.
+```
+
 ## Repository State Reconciliation
 
 ```text

@@ -46,6 +46,7 @@ Use it for sanitized conversation, not for secrets or unreviewed production clai
 | `docs/SKILL-CATALOG.md` | Public-safe catalog of named skills, prompt contracts, and selection rules. |
 | `docs/BOUNDARY-AND-STATE-CONTRACT.md` | Repository zone contract, canonical write targets, generated surfaces, and release state rules. |
 | `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md` | Handoff/archive reconciliation, authority chains, stale metadata, evidence lanes, CI/platform limits, production smoke, and bounded deep-update sequencing. |
+| `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` | Workflow for turning private session evidence into public-safe patterns, templates, evals, and validation without preserving provenance. |
 | `docs/CONTRIBUTOR-WORKFLOW.md` | Step-by-step first contribution path. |
 | `docs/COMMUNITY-PLAYBOOK.md` | Channel rules, Telegram-to-GitHub conversion, label model, and triage. |
 | `docs/OFFICIAL-DOCS-BASIS.md` | Official OpenAI source notes for Builder, Knowledge, Actions, Data Analysis, and publishing assumptions. |

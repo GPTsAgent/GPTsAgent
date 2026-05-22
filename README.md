@@ -8,7 +8,7 @@ Current package version: `v0.3.1`.
 
 This repository is a public pilot. It is intended to be cloneable, reviewable, and easy for contributors to improve without confusing it with a private host-level project.
 
-The current operating model includes long-running repository governance: handoff/archive reconciliation, authority-chain checks, stale metadata handling, CI/platform limitation classification, production-smoke evidence separation, and bounded deep-update decomposition.
+The current operating model includes long-running repository governance and private-to-public distillation: handoff/archive reconciliation, authority-chain checks, stale metadata handling, CI/platform limitation classification, production-smoke evidence separation, bounded deep-update decomposition, and public-safe extraction of reusable patterns from private work.
 
 ## One-Click Download
 
@@ -36,7 +36,7 @@ No dependency installation is required for the core checks. Python 3.10+ and Git
 | `instructions/` | The canonical system Instructions block extracted from `config/GPT-BUILDER-CONFIG.md`. |
 | `profile/` | Organization profile README source for `GPTsAgent/.github`. |
 | `scripts/` | Local PR coordination, validation, instruction extraction, and release ZIP helpers. |
-| `docs/` | Contributor workflow, community playbook, boundary/state contract, long-running repository governance, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
+| `docs/` | Contributor workflow, community playbook, boundary/state contract, long-running repository governance, private-to-public distillation, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
 | `eval/` | Machine-readable Preview and red-team scenario fixtures. |
 | `.github/` | PR/issue templates, label taxonomy, Dependabot, CODEOWNERS placeholder, and CI for contributions. |
 | `AGENTS.md` | Repo-local rules for AI agents and contributor automation. |
@@ -85,7 +85,7 @@ Pick one small lane:
 | Evaluation | `config/EVALUATION-CHECKLIST.md`, `eval/`, `docs/PREVIEW-TEST-MATRIX.md` | `python3 scripts/validate_eval_fixtures.py` plus Preview note if run |
 | Agent operations | `AGENTS.md`, `docs/AGENT-OPERATING-PATTERNS.md`, `docs/MAINTAINER-REVIEW.md` | Open PR check plus validator |
 | Model selection | `docs/MODEL-SELECTION.md`, `docs/PILOT-LAUNCH-CHECKLIST.md` | Builder settings record plus Preview note if run |
-| Reference distillation | `docs/REFERENCE-DISTILLATION-POLICY.md`, `config/FILE-WORKFLOW.md`, `config/EXAMPLES.md` | `python3 scripts/validate_workspace.py` plus private-marker scan |
+| Reference distillation | `docs/REFERENCE-DISTILLATION-POLICY.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `config/FILE-WORKFLOW.md`, `config/EXAMPLES.md` | `python3 scripts/validate_workspace.py` plus private-marker scan |
 | Repository governance | `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `config/REPORT-TEMPLATES.md`, `eval/` | Eval fixture validation plus workspace validation |
 | Templates | `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` | Validator plus template review |
 | Labels | `.github/labels.json` | `python3 scripts/sync_labels.py` |
@@ -127,7 +127,7 @@ make prepublish-audit
 - public-safe agent operating patterns are present.
 - boundary/state contract is present and aligned with repository zones.
 - eval fixtures, Preview matrix, and threat model are present.
-- the private-reference distillation policy is present and connected to eval coverage.
+- the private-reference and private-to-public distillation policies are present and connected to eval coverage.
 - release ZIP artifacts can be validated after packaging.
 - prepublish audit can combine PR coordination, validation, release checks, private-marker scans, secret-like scans, and git-history scan.
 - issue-template labels are defined in `.github/labels.json`.
@@ -152,4 +152,4 @@ Contributions should come through Pull Requests against `GPTsAgent/GPTsAgent`. A
 
 GPTsAgent does not give ChatGPT direct access to a user's local computer, private repositories, CI, cloud account, or production host. It is an operating layer for uploaded files, sandbox artifacts, and scoped tools inside ChatGPT.com.
 
-Private archives, projects, or transcripts can be used only as temporary pattern input under `docs/REFERENCE-DISTILLATION-POLICY.md`. Public files must not preserve private names, paths, examples, logs, source text, or provenance.
+Private archives, projects, transcripts, and handoff reports can be used only as temporary pattern input under `docs/REFERENCE-DISTILLATION-POLICY.md` and `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`. Public files must not preserve private names, paths, examples, logs, source text, or provenance.

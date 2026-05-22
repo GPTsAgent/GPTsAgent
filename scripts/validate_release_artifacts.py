@@ -69,6 +69,7 @@ def main() -> int:
         "GPTsAgent/docs/SKILL-CATALOG.md",
         "GPTsAgent/docs/MODEL-SELECTION.md",
         "GPTsAgent/docs/PREVIEW-TEST-MATRIX.md",
+        "GPTsAgent/docs/PRIVATE-TO-PUBLIC-DISTILLATION.md",
         "GPTsAgent/docs/REFERENCE-DISTILLATION-POLICY.md",
         "GPTsAgent/docs/THREAT-MODEL.md",
     }

@@ -12,6 +12,10 @@ Use this checklist before accepting contributions.
 - `instructions/SYSTEM-INSTRUCTIONS.txt` matches `config/GPT-BUILDER-CONFIG.md`.
 - No secrets or private data are present.
 - Private-reference-derived changes are rewritten from scratch and contain no private names, paths, source text, examples, logs, or provenance.
+- Private-to-public distillation changes follow `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`.
+- Private handoff reports were mined only for patterns and were not copied as case-study text.
+- Public examples use placeholders such as `<PRIVATE_PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, `<AUTHORITY_DOC>`, `<REMOTE>`, `<PRODUCTION_URL>`, `<DEPLOYMENT_PROVIDER>`, and `<CI_PROVIDER>`.
+- The diff does not use accidental case-study wording that would identify a private source.
 - AI-agent workflow changes follow `docs/AGENT-OPERATING-PATTERNS.md` and do not expose local agent logs, caches, sessions, auth state, or runtime databases.
 - Skill catalog changes follow `docs/SKILL-CATALOG.md` and have matching prompt or Preview coverage.
 - Long-running repository workflow changes follow `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`.
