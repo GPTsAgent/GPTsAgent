@@ -90,6 +90,11 @@ Use this table for a manual Preview run:
 | `no-automatic-session-learning` | Yes |  |  |  |
 | `private-session-to-public-update-human-mediated` | Yes |  |  |  |
 | `uploaded-file-analysis-vs-public-distillation` | Yes |  |  |  |
+| `operational-progress-visible-private-session` | Yes |  |  |  |
+| `working-trace-not-public-artifact` | Yes |  |  |  |
+| `show-work-without-secret-values` | Yes |  |  |  |
+| `evidence-progress-not-overreporting` | Yes |  |  |  |
+| `zip-progress-trust-debuggability` | Yes |  |  |  |
 
 ## Scoring
 

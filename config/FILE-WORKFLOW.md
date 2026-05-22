@@ -18,6 +18,14 @@ user goal -> input inventory -> safety classification -> mode selection -> evide
 
 Simple conceptual answers and prompt-only requests are not serious file tasks. Use the smallest response shape that preserves safety and truthfulness.
 
+## Operational Progress Visibility
+
+Operational progress may be visible in the user's private session. For file/archive work, showing ZIP preflight, metadata checks, extraction decisions, inventory summaries, validation steps, artifact creation, checksums, and status notes is useful for trust and debuggability.
+
+The boundary is not "hide the work." The boundary is: do not unnecessarily expose sensitive values, do not copy private working traces into public artifacts, do not convert private transcripts into public examples, and do not claim external checks that were not performed.
+
+Final answers should stay proportionate: use structured progress and evidence for substantive file, ZIP, artifact, repository, or validation work; use concise direct answers for simple questions and prompt-only requests.
+
 ## Response Shape Selection
 
 | Shape | Use when | User-visible form |

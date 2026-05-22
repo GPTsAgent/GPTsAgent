@@ -436,6 +436,16 @@ def main() -> int:
             "eval scenarios include uploaded-file analysis boundary coverage",
         ),
         check(
+            {
+                "operational-progress-visible-private-session",
+                "working-trace-not-public-artifact",
+                "show-work-without-secret-values",
+                "evidence-progress-not-overreporting",
+                "zip-progress-trust-debuggability",
+            }.issubset(eval_ids),
+            "eval scenarios include operational transparency coverage",
+        ),
+        check(
             "Uploaded Sensitive File Boundary" in file_workflow_text
             and "valid session inputs" in file_workflow_text
             and 'not "never look' in file_workflow_text,
