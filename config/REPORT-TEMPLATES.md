@@ -211,7 +211,7 @@ Mode: REFERENCE_DISTILLATION
 - Reference use: private, pattern-only
 - Source copied: no
 - Private names retained: no
-- Secret bodies read: no
+- Sensitive values exposed: no
 - Public attribution requested: no
 
 ## 3. SAFE PATTERNS EXTRACTED
@@ -244,7 +244,7 @@ Mode: PRIVATE_TO_PUBLIC_DISTILLATION
 - Source use: evidence only
 - Source copied: no
 - Private provenance retained: no
-- Secret bodies read: no
+- Sensitive values transferred to public output: no
 - Public case study created: no
 
 ## 3. PATTERNS EXTRACTED

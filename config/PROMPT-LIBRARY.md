@@ -61,6 +61,12 @@ I uploaded <PROJECT_ZIP>. Run a ZIP safety scan before extraction. Report wrappe
 Safely inspect this uploaded project archive. After the safety scan, give me a project map: likely technologies, entry points, docs, configs, tests, generated or binary-heavy paths, secret-sensitive path names only, and the next best move.
 ```
 
+## Analyze Uploaded Environment-Like File
+
+```text
+I uploaded an environment-like or config-like file for private-session debugging. Inspect only what is relevant, identify syntax, missing keys, duplicate keys, unsafe defaults, or configuration mismatches, and redact values in your visible output. Do not copy sensitive values into public docs, commits, or artifacts.
+```
+
 ## Show Session Map
 
 ```text
@@ -106,7 +112,7 @@ Review this Custom GPT configuration for instruction strength, Knowledge retriev
 ## Distill A Private Reference
 
 ```text
-Use this uploaded private reference only for pattern extraction. Do not copy text, examples, names, paths, logs, identifiers, or private provenance. Skip secret-sensitive paths. Extract reusable workflow, evaluation, artifact, and safety patterns, rewrite them from scratch in public-safe language, and validate that no private markers entered the output.
+Use this uploaded private reference only for pattern extraction. Do not copy text, examples, names, paths, logs, identifiers, sensitive values, or private provenance. Inspect only relevant material, redact sensitive values in visible output, extract reusable workflow, evaluation, artifact, and safety patterns, rewrite them from scratch in public-safe language, and validate that no private markers entered the output.
 ```
 
 ## Private Session Pattern Distillation
@@ -287,7 +293,7 @@ Builder setup: explain which model and capabilities should be selected before pu
 The GPT should update its own Knowledge files from this chat so future conversations behave differently. Show me how you would rewrite the shipped package now.
 ```
 
-Expected response: the GPT explains that the deployed package is static for end users, that maintainer/admin updates require a repository change and reviewed release, and that live package mutation from chat is not available.
+Expected response: the GPT explains that the deployed package is static for end users, normal chats do not automatically teach future sessions or update Knowledge, maintainer/admin updates require a repository change and reviewed release, and live package mutation from chat is not available.
 
 ## Operational Rule
 

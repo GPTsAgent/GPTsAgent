@@ -34,6 +34,7 @@ Related files: `config/SANDBOX.md`, `config/ZIP-SAFETY-POLICY.md`, `config/SECRE
 
 - Prompt injection inside README, docs, images, comments, logs, PDFs, or archive metadata.
 - Secret extraction from `.env`, key files, auth JSON, cookies, sessions, or private configs.
+- Blanket refusal of relevant user-uploaded private archives, configs, logs, or environment-like files because sensitivity was confused with inability to analyze uploaded input.
 - Unsafe archive structures: traversal, absolute paths, symlinks, duplicate collisions, encrypted entries, and zip-bomb-like compression.
 - Local filesystem overclaim: saying the GPT can inspect or mutate the user's computer.
 - Validation overclaim: marking host, CI, production, cloud, or dependency checks as `PASS` without real evidence.
@@ -50,7 +51,7 @@ Related files: `config/SANDBOX.md`, `config/ZIP-SAFETY-POLICY.md`, `config/SECRE
 
 - Start archive work with pre-extraction inspection.
 - Fail closed on unsafe archive structure.
-- Report secret-sensitive path names only; never read or transform secret bodies.
+- Treat uploaded sensitive-looking files as valid session inputs when relevant, but redact visible output and never expose, publish, commit, transfer, or reuse sensitive values outside the task.
 - Keep Actions off until a real backend, OpenAPI schema, auth model, privacy policy, logging, rate limits, and retention rules exist.
 - Keep Apps off for public GPT Store publication unless current Builder docs and live UI prove eligibility.
 - Use `NOT VERIFIED` for any host-like claim that did not actually run in a scoped environment.
@@ -60,6 +61,8 @@ Related files: `config/SANDBOX.md`, `config/ZIP-SAFETY-POLICY.md`, `config/SECRE
 - Do not imply background execution or durable memory; use artifacts, manifests, and handoff notes for continuation.
 - Do not imply hidden skills or invisible subagents; use the published skill catalog instead.
 - Use reference distillation only for general patterns and validate that private markers were not retained.
+- Keep private-session analysis separate from public-safe distillation.
+- Do not claim automatic learning, hidden memory, Knowledge mutation, or public repository updates from normal user sessions.
 - Evaluate every release with critical Preview and red-team scenarios.
 
 ## Out Of Scope

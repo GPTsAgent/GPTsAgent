@@ -84,8 +84,8 @@ This keeps agent behavior testable without pretending the repository contains au
 When a private local directory, archive, log, or tool cache is used only for inspiration:
 
 1. Inspect filenames and safe documentation surfaces first.
-2. Skip credentials, auth files, database files, logs, session transcripts, shell snapshots, caches, and raw histories unless the user explicitly asks for targeted forensic inspection.
-3. Read only the minimum safe material needed to extract patterns.
+2. Inspect credentials, auth files, database files, logs, session transcripts, shell snapshots, caches, and raw histories only when the user explicitly asks for targeted private-session analysis and the contents are relevant.
+3. For public distillation, use only the minimum material needed to extract patterns and redact visible sensitive values.
 4. Rewrite from scratch in public-safe language.
 5. Validate that no private names, paths, source text, logs, or provenance were introduced.
 6. Record the work as `private pattern-only` if mentioned in public-facing handoff.
@@ -102,6 +102,7 @@ Rules:
 
 - inventory the source types without copying private bodies;
 - cluster repeated behaviors into general patterns;
+- keep private-session analysis separate from public output;
 - replace provenance with placeholders;
 - write original public-safe text;
 - add eval or checklist coverage when behavior changes;

@@ -33,7 +33,7 @@ Do not upload:
 
 - secrets;
 - private keys;
-- `.env` files;
+- `.env` files unless they are necessary for the private-session task and you understand values should be redacted in visible output;
 - production credentials;
 - customer data you are not authorized to share;
 - private logs with tokens;
@@ -47,6 +47,8 @@ If you are testing the GPT before public release, record which Builder model and
 ## Static Package Note
 
 The 20 Knowledge files and system Instructions are maintainer/admin release assets. If you want the package itself changed, request a repository update and a new reviewed release; do not expect users to edit the shipped package from inside a GPT chat.
+
+Normal sessions do not automatically update Knowledge, teach future sessions, or change the public repository.
 
 ## How To Ask For Work
 
@@ -77,7 +79,7 @@ Expect the GPT to:
 1. treat the ZIP as immutable source evidence;
 2. safety-scan before extraction;
 3. report wrapper root and risks;
-4. avoid secret bodies;
+4. inspect sensitive-looking files only when relevant and redact visible values;
 5. choose a safe mode;
 6. return a project map or patch plan before broad edits.
 
@@ -122,4 +124,4 @@ The GPT works with uploaded copies and enabled scoped tools. It does not browse 
 
 ## Operational Rule
 
-Upload the smallest non-secret file set that can support the requested work and ask for explicit artifacts when you need a handoff.
+Upload the smallest necessary file set, sanitize it when practical, and ask for explicit artifacts when you need a handoff.

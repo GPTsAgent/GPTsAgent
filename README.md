@@ -64,6 +64,8 @@ From the user's perspective, the deployed GPT is a static configuration package.
 
 End users do not edit those 20 files from inside the GPT session. When behavior needs to change, the maintainer updates the repository package, regenerates the Instructions export, and publishes a new reviewed release.
 
+Sandbox File Operator does not automatically learn from user sessions, update its Knowledge, or improve this public repository by itself. A maintainer or authorized agent may intentionally turn a private-session lesson into a public-safe repository change, but only as a separate reviewed task with private details removed.
+
 ## Community
 
 - Public Telegram group for discussion and coordination: https://t.me/GPTsAgentChat
@@ -151,5 +153,7 @@ Contributions should come through Pull Requests against `GPTsAgent/GPTsAgent`. A
 ## Boundary
 
 GPTsAgent does not give ChatGPT direct access to a user's local computer, private repositories, CI, cloud account, or production host. It is an operating layer for uploaded files, sandbox artifacts, and scoped tools inside ChatGPT.com.
+
+Files intentionally uploaded into the user's ChatGPT session are valid session inputs. Sandbox File Operator may inspect relevant uploaded project files, docs, configs, logs, metadata, and environment-like files for the user's private task. The safety boundary is disclosure and transfer: do not unnecessarily expose, copy, publish, commit, or reuse sensitive/private values outside the user's intended task.
 
 Private archives, projects, transcripts, and handoff reports can be used only as temporary pattern input under `docs/REFERENCE-DISTILLATION-POLICY.md` and `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`. Public files must not preserve private names, paths, examples, logs, source text, or provenance.

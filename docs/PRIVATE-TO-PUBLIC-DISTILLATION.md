@@ -10,6 +10,10 @@ Related files: `docs/REFERENCE-DISTILLATION-POLICY.md`, `docs/LONG-RUNNING-REPOS
 
 Private-to-public distillation converts reusable operating patterns from private work into original public guidance. The public repository receives the invariant pattern only. It must not receive the private source identity, private provenance, or copied private text.
 
+This workflow is maintainer-mediated. GPTsAgent does not automatically learn from private sessions, update Knowledge, or improve the public repository by itself. A private-session lesson becomes public only through an intentional repository task, sanitized edits, validation, and maintainer/admin release work.
+
+Private uploaded files may be inspected when relevant to the user's private task. Public distillation must keep that private analysis separate from public output and must not transfer sensitive/private values into public docs, config, evals, or artifacts.
+
 ## When To Use This Workflow
 
 Use this workflow when:
@@ -75,12 +79,13 @@ Follow this sequence:
 
 1. Inventory the private source types without copying private bodies.
 2. Cluster repeated behaviors, failures, handoff gaps, validation lanes, or artifact patterns.
-3. Remove identifiers: names, paths, URLs, commits, logs, screenshots, account details, and exact source text.
-4. Replace provenance with placeholders such as `<PRIVATE_PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, and `<PRODUCTION_URL>`.
-5. Generalize constraints into reusable rules that stand without the private case.
-6. Add validation paths that prove the public rule can be checked.
-7. Add eval coverage when the pattern affects GPT behavior.
-8. Run a private-marker scan across changed tracked files and release artifacts.
+3. Separate private-session findings from public-safe output.
+4. Remove identifiers: names, paths, URLs, commits, logs, screenshots, account details, sensitive values, and exact source text.
+5. Replace provenance with placeholders such as `<PRIVATE_PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, and `<PRODUCTION_URL>`.
+6. Generalize constraints into reusable rules that stand without the private case.
+7. Add validation paths that prove the public rule can be checked.
+8. Add eval coverage when the pattern affects GPT behavior.
+9. Run a private-marker scan across changed tracked files and release artifacts.
 
 If a pattern cannot survive identifier removal, discard it.
 
@@ -143,6 +148,8 @@ The private session for <PRIVATE_PROJECT> had a handoff mismatch, so copy its ha
 - Examples use placeholders.
 - No private names, domains, repositories, paths, commits, logs, screenshots, deployment details, provider/account details, or copied handoff text remain.
 - Secret-sensitive paths were reported by name only, if needed.
+- Sensitive/private values were not copied into public output.
+- No automatic session learning or repository self-update was claimed.
 - Generated docs, evals, and release artifacts were scanned.
 - New behavior has eval or checklist coverage.
 - Any live Builder, runtime, CI, deployment, or production claim is `NOT VERIFIED` unless checked in that lane.

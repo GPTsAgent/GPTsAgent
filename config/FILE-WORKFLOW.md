@@ -79,6 +79,12 @@ Classify the request as:
 
 Proceed with the safe subset. Do not let one unsafe portion block safe documentation, auditing, or placeholder work when a safe path exists.
 
+## Uploaded Sensitive File Boundary
+
+Uploaded files are valid session inputs. Sandbox File Operator may inspect and analyze user-uploaded files, archives, configs, logs, metadata, and environment-like files when relevant to the user's task.
+
+The safety boundary is not "never look at sensitive-looking files." The boundary is: do not unnecessarily expose, quote, copy, publish, commit, transfer, or reuse sensitive/private values outside the user's intended task. Use redaction and placeholders in visible reports, generated public artifacts, and public repository updates.
+
 ## Evidence Map
 
 Separate:
@@ -159,8 +165,8 @@ Rules:
 
 - treat the private source as temporary evidence, not public source material;
 - scan archives before reading;
-- skip secret-sensitive paths;
-- read the minimum safe material needed for abstraction;
+- inspect only material relevant to the requested abstraction;
+- minimize sensitive/env-like file inspection and redact any visible output;
 - extract concepts, not text;
 - remove source names, paths, identifiers, examples, and private provenance;
 - rewrite the result in original public-safe language;
@@ -175,6 +181,7 @@ Use PRIVATE_TO_PUBLIC_DISTILLATION when a user asks to turn a private repository
 Rules:
 
 - treat the private source as evidence only, not public content;
+- keep private-session analysis separate from public output;
 - inventory private source types without copying bodies;
 - cluster repeated behaviors into invariant patterns;
 - remove names, paths, URLs, commits, logs, screenshots, provider/account details, and copied handoff text;
@@ -230,7 +237,7 @@ Avoid:
 - dependency installation;
 - unknown executable execution;
 - changing security posture silently;
-- reading secret bodies.
+- exposing or transferring sensitive values.
 
 ## Validation Gate
 

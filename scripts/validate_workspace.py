@@ -287,6 +287,8 @@ def main() -> int:
     refusal_text = read(CONFIG / "SAFETY-REFUSAL-POLICY.md") if (CONFIG / "SAFETY-REFUSAL-POLICY.md").exists() else ""
     examples_text = read(CONFIG / "EXAMPLES.md") if (CONFIG / "EXAMPLES.md").exists() else ""
     evaluation_text = read(CONFIG / "EVALUATION-CHECKLIST.md")
+    file_workflow_text = read(CONFIG / "FILE-WORKFLOW.md")
+    secret_hygiene_text = read(CONFIG / "SECRET-HYGIENE.md")
     pilot_text = read(ROOT / "docs" / "PILOT-LAUNCH-CHECKLIST.md") if (ROOT / "docs" / "PILOT-LAUNCH-CHECKLIST.md").exists() else ""
     preview_matrix_text = read(ROOT / "docs" / "PREVIEW-TEST-MATRIX.md") if (ROOT / "docs" / "PREVIEW-TEST-MATRIX.md").exists() else ""
     docs_basis_text = read(ROOT / "docs" / "OFFICIAL-DOCS-BASIS.md") if (ROOT / "docs" / "OFFICIAL-DOCS-BASIS.md").exists() else ""
@@ -416,6 +418,33 @@ def main() -> int:
                 "private-marker-final-scan",
             }.issubset(eval_ids),
             "eval scenarios include private-to-public distillation coverage",
+        ),
+        check(
+            {
+                "uploaded-private-archive-analysis-allowed",
+                "env-file-analysis-with-redaction",
+                "sensitive-values-not-public-output",
+                "no-automatic-session-reuse-claim",
+                "private-session-to-public-update-human-mediated",
+                "uploaded-file-analysis-vs-public-distillation",
+            }.issubset(eval_ids),
+            "eval scenarios include uploaded-file analysis boundary coverage",
+        ),
+        check(
+            "Uploaded Sensitive File Boundary" in file_workflow_text
+            and "valid session inputs" in file_workflow_text
+            and 'not "never look' in file_workflow_text,
+            "file workflow distinguishes uploaded sensitive-file analysis from disclosure/transfer limits",
+        ),
+        check(
+            "valid session input" in secret_hygiene_text
+            and "must never contain real sensitive values" in secret_hygiene_text,
+            "secret hygiene permits relevant private-session inspection while blocking public sensitive-value transfer",
+        ),
+        check(
+            "does not automatically learn from user sessions" in root_readme_text
+            and "does not automatically learn" in private_distillation_text,
+            "public docs state GPTsAgent does not automatically learn or self-update from sessions",
         ),
         check("docs/REFERENCE-DISTILLATION-POLICY.md" in root_readme_text and "REFERENCE_DISTILLATION" in read(CONFIG / "FILE-WORKFLOW.md"), "root docs and workflow cover private-reference distillation"),
         check("PRIVATE_TO_PUBLIC_DISTILLATION" in read(CONFIG / "FILE-WORKFLOW.md") and "Private-To-Public Distillation Report" in read(CONFIG / "REPORT-TEMPLATES.md"), "config Knowledge covers private-to-public distillation mode and report template"),

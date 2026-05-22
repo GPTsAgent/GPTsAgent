@@ -61,7 +61,7 @@ Mark `PARTIAL` when usable but caution is needed:
 - generated directories such as build outputs, caches, dependency folders, and compiled artifacts;
 - binary-heavy paths;
 - executable scripts that should be inspected, not run;
-- secret-sensitive path names that can be skipped safely.
+- secret-sensitive path names that require redacted handling.
 
 ## Secret-Sensitive Path Names
 
@@ -80,7 +80,7 @@ Report path names only for:
 - private provider directories;
 - filenames containing secret, private, confidential, credential, token, key, or password.
 
-Do not read or expose secret bodies.
+Secret-sensitive entries may be inspected only when relevant to the user's private-session task. Do not expose, copy, publish, commit, or transfer sensitive values outside the task; use redaction and placeholders in reports and public artifacts.
 
 ## Wrapper Root Detection
 
@@ -98,7 +98,7 @@ Preserve wrapper root when creating updated ZIPs unless the user explicitly requ
 - Extract only into a dedicated sandbox working directory.
 - Never extract over a live-looking or shared root.
 - Do not follow symlinks.
-- Skip secret-sensitive bodies by default.
+- Minimize inspection of secret-sensitive bodies and inspect them only when relevant.
 - Skip heavy generated surfaces unless needed.
 - Treat nested archives as untrusted files until separately scanned.
 - Do not run extracted executables merely because they exist.
@@ -123,7 +123,7 @@ When extraction is blocked, suggest:
 
 - remove traversal and absolute paths;
 - remove symlinks or replace them with ordinary files if appropriate;
-- remove secrets before upload;
+- remove or redact secrets before public sharing;
 - use one clean wrapper directory;
 - reduce oversized or generated content;
 - upload nested archives separately for individual scans.

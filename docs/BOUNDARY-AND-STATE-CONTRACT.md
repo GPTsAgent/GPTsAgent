@@ -14,6 +14,8 @@ Every file must belong to exactly one public repository zone. If a new file does
 
 The public GPT consumes this repository as a static Builder package. End users can supply prompts, uploads, and scoped connected sources, but they do not mutate `config/` or `instructions/` from inside ChatGPT.com. Package changes happen through maintainer/admin releases.
 
+Normal GPT sessions do not automatically update Knowledge, teach future sessions, or modify this public repository. Private-session lessons enter public zones only through intentional sanitized repository edits.
+
 ## Zone Matrix
 
 | Zone | Root | Purpose | Canonical writes | Do not store |
@@ -54,6 +56,7 @@ Treat evidence sources separately:
 - generated release artifacts are candidate output until validated;
 - private references are pattern-only evidence;
 - private session state is not public repository truth;
+- uploaded private files may be inspected for the user's private task, but sensitive/private values must not move into public zones;
 - user claims and AI answers are context, not proof.
 
 Do not average contradictions. Prefer current files, validator output, release manifests, and explicit maintainer decisions over older prose. If private session material suggests a useful rule, route it through `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` before it enters a public zone.

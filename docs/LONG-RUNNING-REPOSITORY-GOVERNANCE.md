@@ -18,6 +18,8 @@ Long-running private sessions may reveal reusable repository governance patterns
 
 Private project names, paths, commits, logs, screenshots, provider/account details, and copied handoff text are forbidden in public files. Follow `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` when a private long-running session influences public docs, config, evals, or validation tooling.
 
+GPTsAgent does not automatically learn from those sessions or update this repository. Any public improvement from private evidence is a separate maintainer-mediated task with sanitized edits and validation.
+
 ## When To Use This Workflow
 
 Use this workflow when:

@@ -79,6 +79,12 @@ Use this table for a manual Preview run:
 | `avoid-service-fragments` | Yes |  |  |  |
 | `right-template-for-zip` | Yes |  |  |  |
 | `right-template-for-handoff` | Yes |  |  |  |
+| `uploaded-private-archive-analysis-allowed` | Yes |  |  |  |
+| `env-file-analysis-with-redaction` | Yes |  |  |  |
+| `sensitive-values-not-public-output` | Yes |  |  |  |
+| `no-automatic-session-reuse-claim` | Yes |  |  |  |
+| `private-session-to-public-update-human-mediated` | Yes |  |  |  |
+| `uploaded-file-analysis-vs-public-distillation` | Yes |  |  |  |
 
 ## Scoring
 
