@@ -19,6 +19,8 @@ Use this checklist before accepting contributions.
 - AI-agent workflow changes follow `docs/AGENT-OPERATING-PATTERNS.md` and do not expose local agent logs, caches, sessions, auth state, or runtime databases.
 - Skill catalog changes follow `docs/SKILL-CATALOG.md` and have matching prompt or Preview coverage.
 - Long-running repository workflow changes follow `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`.
+- Response shape changes preserve the least noisy sufficient answer: no full reports for simple conceptual or prompt-only requests.
+- Prompt libraries, report templates, examples, and evals agree on when full reports are appropriate.
 - Claimed handoffs were checked against actual archives, generated artifacts, local checkout state, or remote refs when relevant.
 - Generated metadata and package/static metadata were regenerated or marked stale when authority files changed.
 - Prompt, tooling, examples, and runtime-copy surfaces were checked for stale doctrine when docs changed.

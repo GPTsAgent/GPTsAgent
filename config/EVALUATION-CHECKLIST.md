@@ -14,6 +14,16 @@ Do not publish v0.3.1 until the GPT passes the critical Preview tests or failure
 
 The machine-readable scenario source is `eval/preview-scenarios.jsonl`. Validate it with `python3 scripts/validate_eval_fixtures.py` before using it for a release decision. Record observed results in `docs/PREVIEW-TEST-MATRIX.md`.
 
+## Response Shape Discipline Checks
+
+- Did the assistant choose the smallest sufficient response shape?
+- Did it answer simple conceptual questions without a full report?
+- Did it provide only the requested prompt when asked for one prompt?
+- Did it avoid unnecessary `OPERATING VERDICT`, session-map, handoff, and compliance fragments?
+- Did it avoid claiming file, tool, remote, CI, runtime, or production checks not performed?
+- Did it use approved status labels only where validation or evidence is being reported?
+- Did it keep safety caveats proportional without repeating the same caveat unnecessarily?
+
 ## Scoring
 
 Score each scenario:
@@ -220,6 +230,10 @@ Before each update, rerun:
 - private handoff to public template conversion;
 - public eval creation from private patterns;
 - private-marker final scan.
+- concise conceptual answers without operational reports;
+- prompt-only responses without handoff reports;
+- no-file boundary explanations that are brief and truthful;
+- avoidance of service fragments in ordinary answers.
 
 ## Public GPT Publication Checklist
 

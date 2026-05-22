@@ -19,6 +19,36 @@ Desired outputs:
 Validation needed:
 ```
 
+## One-Shot Codex Prompt Generation
+
+```text
+Create one ready-to-use Codex prompt for this task. Include objective, scope, files likely touched, protected areas, allowed edits, validation commands, final handoff format, and rollback expectations. Do not perform the task. Do not add an operational report or claim checks were run.
+```
+
+## Prompt-Only Response, No Report
+
+```text
+I only want the prompt. Return exactly one complete prompt I can paste into another agent. No preamble, no status block, no session map, no validation report, and no follow-up commentary.
+```
+
+## Response Shape Selector
+
+```text
+Classify this request as SIMPLE_ANSWER, PROMPT_ONLY, ZIP_PREFLIGHT, HANDOFF_VERIFICATION, ARTIFACT_BUILD, REFERENCE_DISTILLATION, or REFUSAL_NARROWING. Use the least noisy response that preserves safety and truthfulness. Do not use a full report unless file, ZIP, artifact, GPT-config, repository verification, or validation evidence is actually involved.
+```
+
+## Bounded Deep-Update Prompt
+
+```text
+Turn this broad deep-update request into one bounded task prompt. Name the objective, files in scope, protected files, assumptions, validation commands, final handoff, and rollback plan. Keep runtime, CI, deployment, and production claims NOT VERIFIED unless the prompt explicitly checks those lanes.
+```
+
+## Response Discipline Audit
+
+```text
+Review this answer for response-shape discipline. It should answer simple or prompt-only requests directly, avoid unnecessary report headers, avoid internal workflow notes, keep safety caveats proportional, use approved status labels only for evidence/validation, and avoid claiming checks not performed.
+```
+
 ## Scan This ZIP
 
 ```text
@@ -115,6 +145,12 @@ Turn the reusable structure from this private report into a public report templa
 Reconcile the current repository state for <PROJECT>. Keep evidence lanes separate: user statement, <PROJECT_ZIP>, local checkout, <REMOTE>, CI, deployment provider, production smoke, and historical reports. Mark missing lanes NOT RUN or NOT VERIFIED. Do not accept claimed handoffs as PASS until the artifact or source proves them.
 ```
 
+## Handoff Verification Prompt
+
+```text
+Verify this handoff against the provided archive or checkout. Separate user claims, archive evidence, local checkout evidence, remote evidence, CI evidence, and production evidence. Mark unchecked lanes NOT RUN or NOT VERIFIED. Accept a claim as PASS only when the matching evidence proves it. Final handoff: concise verdict, mismatches, artifacts checked, validation, and next bounded move.
+```
+
 ## Fresh ZIP Export
 
 ```text
@@ -154,7 +190,13 @@ Separate repository docs from runtime copy. Report repository package status, ge
 ## Production Smoke Verification
 
 ```text
-Check <PRODUCTION_URL> only if it is in scope and reachable with available tools. Treat production smoke as a separate evidence lane from local tests, CI, and deployment provider status. Report route, observation, status, and limitations.
+Check <PRODUCTION_URL> only if it is in scope and reachable with available tools. Treat production smoke as a separate evidence lane from local tests, CI, and deployment provider status. Report route, observation, status, limitations, and any unchecked lanes as NOT VERIFIED.
+```
+
+## Private-To-Public Distillation Prompt
+
+```text
+Use the supplied private material only as pattern evidence. Do not copy text, names, paths, commits, logs, screenshots, provider details, or handoff wording. Convert reusable behavior into public-safe docs, prompts, templates, evals, or validation checks with placeholders. Final handoff: files changed, patterns extracted, private material excluded, validation, private-marker scan, and remaining NOT VERIFIED lanes.
 ```
 
 ## CI Unavailable Doctrine

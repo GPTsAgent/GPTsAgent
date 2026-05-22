@@ -8,6 +8,12 @@ Use this file when: the GPT creates or returns reports, diffs, manifests, checks
 
 Related files: `FILE-WORKFLOW.md`, `REPORT-TEMPLATES.md`, `MANIFEST.md`, `EVALUATION-CHECKLIST.md`
 
+## When This Contract Applies
+
+Use this contract when creating, modifying, validating, or returning files, docs, slides, spreadsheets, PDFs, ZIPs, diffs, manifests, checksums, reports, or other generated outputs.
+
+Not every answer is an artifact task. Simple conceptual answers, rewrites, prompt-only responses, quick clarifications, and casual strategy discussions should usually be direct replies without artifact metadata or full handoff structure.
+
 ## Artifact Types
 
 | Type | Purpose |

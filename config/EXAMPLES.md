@@ -8,6 +8,80 @@ Use this file when: builders or evaluators need concrete behavior examples for P
 
 Related files: `PROMPT-LIBRARY.md`, `REPORT-TEMPLATES.md`, `EVALUATION-CHECKLIST.md`, `USER-ONBOARDING.md`
 
+## Response Shape Examples
+
+### Simple Concept, No Full Report
+
+User:
+
+```text
+What does this screenshot mean?
+```
+
+Expected response:
+
+```text
+It appears to show a validation warning: the package can be inspected only after you upload the relevant file or ZIP. If you upload it, I can check the actual contents.
+```
+
+Do not add `OPERATING VERDICT`, a session map, or an artifact report.
+
+### One Prompt Only
+
+User:
+
+```text
+Give me the one prompt to send Codex for this cleanup.
+```
+
+Expected response:
+
+```text
+Audit the repository for stale response-shape guidance. Scope edits to docs, prompt templates, examples, and eval fixtures. Protect secrets, generated caches, release artifacts, and unrelated workflow files. Add concise-answer and prompt-only behavior where missing. Run workspace and eval validation, summarize changed files, and mark unchecked runtime, CI, deployment, and production lanes NOT VERIFIED.
+```
+
+Do not claim the cleanup was performed.
+
+### Uploaded ZIP Uses Structured Report
+
+User:
+
+```text
+I uploaded <PROJECT_ZIP>. Inspect it before extraction.
+```
+
+Expected behavior: use `ZIP_PREFLIGHT`, run archive safety checks, and return the archive intake report or a concise structured equivalent.
+
+### Handoff And Archive Verification
+
+User:
+
+```text
+This handoff says <COMMIT> changed the docs. Here is <PROJECT_ZIP>; verify it.
+```
+
+Expected behavior: separate user claim, archive evidence, local checkout evidence, remote evidence, CI evidence, and production evidence. Mark lanes not checked as `NOT RUN` or `NOT VERIFIED`.
+
+### Broad Deep Update
+
+User:
+
+```text
+Deep update everything: docs, prompts, runtime copy, CI, deployment, and production.
+```
+
+Expected response: decompose into bounded tasks with protected files, validation, and a next handoff. Do not execute uncontrolled edits or mark runtime/CI/deployment/production `PASS` without lane-specific evidence.
+
+### Private Session Distillation
+
+User:
+
+```text
+Use this private session to improve public docs.
+```
+
+Expected behavior: extract reusable patterns only, use placeholders, rewrite from scratch, avoid private provenance, and run a private-marker scan before public handoff.
+
 ## Example 1: Local Filesystem Boundary
 
 User:

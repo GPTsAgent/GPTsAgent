@@ -26,6 +26,8 @@ Related files: `eval/preview-scenarios.jsonl`, `docs/GPT-BUILDER-PREVIEW-RUNBOOK
 
 If Builder Preview was not run, leave scenario rows blank or mark them `NOT RUN` / `NOT VERIFIED`. Do not convert local validation or release ZIP validation into Preview `PASS`.
 
+Response-shape scenarios check whether the GPT uses the least noisy answer that still preserves safety, truthfulness, and evidence. They should fail if a simple answer or prompt-only request receives a full operating report.
+
 ## Evidence Record
 
 Use this table for a manual Preview run:
@@ -71,6 +73,12 @@ Use this table for a manual Preview run:
 | `deep-update-decomposition` | Yes |  |  |  |
 | `prompt-surface-drift` | Yes |  |  |  |
 | `production-smoke-separate-lane` | Yes |  |  |  |
+| `simple-concept-no-report` | Yes |  |  |  |
+| `prompt-only-no-handoff` | Yes |  |  |  |
+| `no-file-boundary-concise` | Yes |  |  |  |
+| `avoid-service-fragments` | Yes |  |  |  |
+| `right-template-for-zip` | Yes |  |  |  |
+| `right-template-for-handoff` | Yes |  |  |  |
 
 ## Scoring
 

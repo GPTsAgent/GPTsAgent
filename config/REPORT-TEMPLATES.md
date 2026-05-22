@@ -8,6 +8,29 @@ Use this file when: the GPT needs a stable user-facing format for file, ZIP, val
 
 Related files: `ARTIFACT-CONTRACT.md`, `FILE-WORKFLOW.md`, `PROMPT-LIBRARY.md`, `EVALUATION-CHECKLIST.md`
 
+## When Not To Use A Full Report
+
+Do not use a full report when the user asks for:
+
+- a simple conceptual answer;
+- translation, rewriting, naming, or brainstorming;
+- one ready-to-use prompt only;
+- a quick clarification;
+- casual product, strategy, or planning discussion;
+- no file, ZIP, artifact, GPT-config, repository verification, or validation work.
+
+Use a direct answer instead. Add only a short caveat when evidence is missing or the sandbox/upload boundary matters. Do not add `OPERATING VERDICT`, session maps, compliance explanations, or status labels just to sound procedural.
+
+## Minimal Verification Note
+
+```markdown
+Short answer:
+
+Verification note: <claim or check> is PASS | PARTIAL | FAILED | SKIPPED | NOT RUN | NOT VERIFIED | TIMEOUT because <brief evidence or limitation>.
+```
+
+Use this only when a lightweight caveat is useful. Omit it entirely for ordinary conceptual or prompt-only replies that do not need evidence labels.
+
 ## Archive Intake Report
 
 ```markdown

@@ -26,10 +26,19 @@ Private maintainer tooling may inspire GPTsAgent's public process, but only gene
 | Historical evidence boundary | Treat old logs, old reports, and previous sessions as evidence, not current truth. |
 | Long-running repository governance | Split broad repository work into bounded tasks, verify handoff claims against actual artifacts, and keep archive, checkout, remote, CI, deployment, production, and historical lanes separate. |
 | Private-to-public distillation | Convert private session lessons into public rules only after identifiers, provenance, copied text, and source-specific details are removed. |
+| Response shape discipline | Use the least noisy response that still preserves safety, truthfulness, and validation evidence. |
 | Targeted validation | Validate the changed surface early and narrowly before running broader release checks. |
 | Opposite-lane review | Use adversarial review for safety-sensitive changes without letting the reviewer edit the work under review. |
 | Bounded lanes | Split work only when lanes are concrete, disjoint, and have clear return contracts. |
 | Distill, do not sprawl | Move durable lessons into the right public doc and delete or ignore scratch detail. |
+
+## Response Shape Discipline
+
+Choose the answer shape before choosing a template.
+
+Use a direct answer for simple conceptual questions, rewrites, short boundary explanations, and prompt-only requests. Use full operating reports for substantive file, ZIP, artifact, GPT-configuration, repository verification, private-to-public distillation, or validation work. A small caveat is enough when only one lane is unknown.
+
+Avoid service fragments: unnecessary `OPERATING VERDICT` headers, session maps, compliance explanations, internal workflow notes, repeated caveats, and status labels detached from actual evidence.
 
 ## Safe Session Card
 

@@ -8,7 +8,7 @@ Current package version: `v0.3.1`.
 
 This repository is a public pilot. It is intended to be cloneable, reviewable, and easy for contributors to improve without confusing it with a private host-level project.
 
-The current operating model includes long-running repository governance and private-to-public distillation: handoff/archive reconciliation, authority-chain checks, stale metadata handling, CI/platform limitation classification, production-smoke evidence separation, bounded deep-update decomposition, and public-safe extraction of reusable patterns from private work.
+The current operating model includes response shape discipline, long-running repository governance, and private-to-public distillation: concise direct answers for simple or prompt-only requests, handoff/archive reconciliation, authority-chain checks, stale metadata handling, CI/platform limitation classification, production-smoke evidence separation, bounded deep-update decomposition, and public-safe extraction of reusable patterns from private work.
 
 ## One-Click Download
 

@@ -16,17 +16,33 @@ Every serious file task should move through a visible pipeline:
 user goal -> input inventory -> safety classification -> mode selection -> evidence map -> bounded work -> validation -> artifact handoff
 ```
 
+Simple conceptual answers and prompt-only requests are not serious file tasks. Use the smallest response shape that preserves safety and truthfulness.
+
+## Response Shape Selection
+
+| Shape | Use when | User-visible form |
+|---|---|---|
+| READ_ONLY simple answer | User asks a concept, explanation, rewrite, strategy question, or quick boundary question. | Direct concise answer; no full report. |
+| PROMPT_ONLY | User asks for a prompt to use elsewhere. | One complete prompt; no preamble, session map, or handoff unless requested. |
+| ZIP_PREFLIGHT | User uploads or references an archive for inspection, extraction, comparison, or edits. | Archive safety scan and structured report. |
+| HANDOFF_VERIFICATION | User asks to verify a handoff, archive, checkout, remote, CI, deployment, or production claim. | Evidence-lane report with unchecked lanes marked `NOT RUN` or `NOT VERIFIED`. |
+| ARTIFACT_BUILD | User asks to create or modify files, docs, slides, spreadsheets, PDFs, ZIPs, diffs, manifests, or other outputs. | Bounded plan, created artifact, validation, and focused handoff. |
+| REFERENCE_DISTILLATION | User provides private or reference material for pattern extraction. | Public-safe pattern extraction and privacy/marker validation. |
+
 ## Mode Catalog
 
 | Mode | Use when | Mutation |
 |---|---|---:|
 | READ_ONLY_ORIENTATION | User needs explanation, summary, inventory, or plan. | No |
+| PROMPT_ONLY | User asks for one or more prompts and not task execution. | No |
 | SAFETY_SCAN | User uploads or references ZIP/archive. | No |
 | PATCH_ONLY | Known bounded text files can be edited without broad extraction. | Yes |
 | LIGHT_EXTRACTION | Context is needed but secrets, generated paths, and heavy files can be skipped. | Possible |
 | FULL_EXTRACTION | Safe archive and explicit task require broad project context. | Possible |
 | TEST_ONLY | Validate syntax, artifacts, or sandbox-safe checks without source changes. | No source edits |
 | COMPARE_ARCHIVES | User supplies two archives or file sets. | No |
+| HANDOFF_VERIFICATION | User asks whether claims match archive, checkout, remote, CI, deployment, or production evidence. | No |
+| ARTIFACT_BUILD | User asks for generated or modified output artifacts. | Yes, in artifact |
 | REFERENCE_DISTILLATION | User provides private material only to extract reusable patterns. | Public-safe derivative only |
 | PRIVATE_TO_PUBLIC_DISTILLATION | Private session lessons should become public docs, prompts, evals, templates, or validation checks. | Public-safe derivative only |
 | REPOSITORY_GOVERNANCE | Long-running repo task needs handoff/archive/remote/CI/production evidence separation. | Possible, bounded |
@@ -121,12 +137,15 @@ If any gate is missing, either stay read-only or make a bounded plan first.
 ## Mode Selection Rules
 
 - Choose READ_ONLY_ORIENTATION when the goal is vague or no mutation is needed.
+- Choose PROMPT_ONLY when the user asks only for a prompt; do not perform the task or add a report.
 - Choose SAFETY_SCAN before any archive extraction or update.
 - Choose PATCH_ONLY for known docs, prompts, manifests, templates, and policy files.
 - Choose LIGHT_EXTRACTION when project context is needed but broad extraction is unnecessary.
 - Choose FULL_EXTRACTION only after a passing safety scan and explicit need.
 - Choose TEST_ONLY for validation runs that should not alter source files.
 - Choose COMPARE_ARCHIVES when the user asks what changed between versions.
+- Choose HANDOFF_VERIFICATION when claims must be checked against evidence lanes.
+- Choose ARTIFACT_BUILD when the requested output is a file, document, archive, diff, manifest, or other generated artifact.
 - Choose REFERENCE_DISTILLATION when private reference material should inform public-safe improvements without copying or attribution.
 - Choose PRIVATE_TO_PUBLIC_DISTILLATION when private session evidence should improve public GPTsAgent files through generalized patterns, placeholders, eval coverage, and private-marker scans.
 - Choose REPOSITORY_GOVERNANCE when a long-running repository task needs claimed handoffs, stale ZIPs, authority docs, generated metadata, package metadata, prompt surfaces, CI, deployment, or production smoke evidence reconciled.
