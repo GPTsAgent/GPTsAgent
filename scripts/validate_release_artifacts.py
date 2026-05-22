@@ -76,7 +76,7 @@ def main() -> int:
     if missing:
         return fail(f"archive missing required files: {', '.join(missing)}")
 
-    forbidden_parts = {".git", "dist", "__pycache__"}
+    forbidden_parts = {".git", "dist", "__pycache__", "_codex-session"}
     forbidden = [
         name
         for name in names

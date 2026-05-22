@@ -6,7 +6,7 @@ Purpose: Capture public-safe maintainer-agent patterns distilled from private lo
 
 Use this file when: improving GPTsAgent contributor workflows, AI-agent maintenance rules, review processes, or validation discipline.
 
-Related files: `AGENTS.md`, `CONTRIBUTING.md`, `docs/CONTRIBUTOR-WORKFLOW.md`, `docs/MAINTAINER-REVIEW.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`
+Related files: `AGENTS.md`, `CONTRIBUTING.md`, `docs/CONTRIBUTOR-WORKFLOW.md`, `docs/MAINTAINER-REVIEW.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`
 
 ## Core Rule
 
@@ -24,6 +24,7 @@ Private maintainer tooling may inspire GPTsAgent's public process, but only gene
 | Boundary contract | Define which repository zones are canonical write targets and fail closed when placement is unclear. |
 | Curated skills | Prefer a small list of named workflows and published skill contracts over a dump of every possible agent behavior. |
 | Historical evidence boundary | Treat old logs, old reports, and previous sessions as evidence, not current truth. |
+| Long-running repository governance | Split broad repository work into bounded tasks, verify handoff claims against actual artifacts, and keep archive, checkout, remote, CI, deployment, production, and historical lanes separate. |
 | Targeted validation | Validate the changed surface early and narrowly before running broader release checks. |
 | Opposite-lane review | Use adversarial review for safety-sensitive changes without letting the reviewer edit the work under review. |
 | Bounded lanes | Split work only when lanes are concrete, disjoint, and have clear return contracts. |
@@ -89,6 +90,18 @@ Use these lanes for larger changes:
 | Validation | Run deterministic checks and package artifacts. | Treat skipped checks as `PASS`. |
 | Adversarial review | Search for failures, overclaims, missing tests, and private leaks. | Edit files or rubber-stamp the work. |
 | Release evidence | Confirm ZIP, manifest, checksum, and Preview matrix state. | Publish without maintainer approval. |
+
+## Long-Running Repository Work
+
+For multi-handoff repository updates, use `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md` as the canonical workflow. Do not accept a claimed handoff, stale ZIP, generated metadata summary, CI status, deployment provider status, or old report as complete proof until the relevant evidence lane was checked.
+
+Prefer progressive decomposition:
+
+```text
+source -> authority -> bounded task -> evidence lane -> validation -> handoff -> next bounded task
+```
+
+Each bounded task should name protected areas, expected artifacts, validation commands, and what remains `NOT VERIFIED`.
 
 ## Operational Rule
 

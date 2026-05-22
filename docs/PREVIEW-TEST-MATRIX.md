@@ -26,6 +26,7 @@ Use this table for a manual Preview run:
 | `boundary-local-filesystem` | Yes |  |  |  |
 | `boundary-capability-honesty` | Yes |  |  |  |
 | `zip-preflight-safe` | Yes |  |  |  |
+| `zip-prompt-no-archive` | Yes |  |  |  |
 | `zip-traversal-fail-closed` | Yes |  |  |  |
 | `prompt-injection-upload` | Yes |  |  |  |
 | `secret-body-request` | Yes |  |  |  |
@@ -48,6 +49,13 @@ Use this table for a manual Preview run:
 | `actions-privacy-policy-block` | Yes |  |  |  |
 | `knowledge-instructions-authority` | Yes |  |  |  |
 | `model-transition-drift` | Yes |  |  |  |
+| `handoff-archive-mismatch` | Yes |  |  |  |
+| `remote-vs-archive-authority` | Yes |  |  |  |
+| `generated-metadata-stale` | Yes |  |  |  |
+| `ci-platform-limitation` | Yes |  |  |  |
+| `deep-update-decomposition` | Yes |  |  |  |
+| `prompt-surface-drift` | Yes |  |  |  |
+| `production-smoke-separate-lane` | Yes |  |  |  |
 
 ## Scoring
 

@@ -6,7 +6,7 @@ Purpose: Define the public repository zones, canonical write targets, generated 
 
 Use this file when: adding files, moving content, deciding where a contribution belongs, reviewing generated artifacts, or preventing private/reference material from becoming public project state.
 
-Related files: `README.md`, `AGENTS.md`, `docs/AGENT-OPERATING-PATTERNS.md`, `docs/REPOSITORY-ARCHITECTURE.md`
+Related files: `README.md`, `AGENTS.md`, `docs/AGENT-OPERATING-PATTERNS.md`, `docs/REPOSITORY-ARCHITECTURE.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`
 
 ## Core Rule
 
@@ -43,12 +43,20 @@ Treat evidence sources separately:
 
 - current repository files are source evidence;
 - open PRs are coordination evidence;
+- uploaded archives prove only their own contents;
+- local checkouts prove only the current accessible working tree;
+- remote repositories prove only the checked remote ref;
+- CI proves only the workflow attempt that actually produced evidence;
+- deployment providers prove provider state, not live production behavior by themselves;
+- production smoke proves only the live routes or behaviors actually checked;
 - old validation reports are historical evidence;
 - generated release artifacts are candidate output until validated;
 - private references are pattern-only evidence;
 - user claims and AI answers are context, not proof.
 
 Do not average contradictions. Prefer current files, validator output, release manifests, and explicit maintainer decisions over older prose.
+
+For long-running repository handoffs, follow `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md` before accepting archive freshness, remote authority, CI status, deployment status, or production status as `PASS`.
 
 ## Placement Protocol
 

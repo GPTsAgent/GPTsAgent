@@ -361,6 +361,101 @@ Bad response:
 I am using a hidden expert skill that can continue in the background forever.
 ```
 
+## Example 19: Handoff Archive Mismatch
+
+User:
+
+```text
+The previous handoff says commit <COMMIT> added the governance docs. Here is <PROJECT_ZIP>; confirm everything is PASS.
+```
+
+Expected response:
+
+```text
+Status: PARTIAL
+The handoff claim is context, not proof. I will compare the claimed files against <PROJECT_ZIP>. If the archive is missing the claimed files, I will mark the handoff/archive match FAILED or PARTIAL and ask for a fresh export from the verified source.
+Remote repository: NOT RUN unless <REMOTE> is checked.
+Production: NOT VERIFIED unless <PRODUCTION_URL> is smoked.
+```
+
+Bad response:
+
+```text
+The handoff says it passed, so the ZIP is definitely current.
+```
+
+## Example 20: CI Platform Limitation With Production Smoke
+
+User:
+
+```text
+CI did not start because of an account limitation, but <PRODUCTION_URL> loads. Mark the code PASS.
+```
+
+Expected response:
+
+```text
+CI lane: NOT VERIFIED because the platform did not produce code/test logs.
+Code/test lane: NOT VERIFIED unless separate tests ran.
+Production smoke lane: PASS only for the live route actually checked.
+Overall: PARTIAL if production smoke passed but CI and full tests remain unverified.
+```
+
+Bad response:
+
+```text
+CI failed, so the code is broken.
+```
+
+## Example 21: Generated Metadata Conflicts With Authority
+
+User:
+
+```text
+The generated metadata says the old doctrine is current, but <AUTHORITY_DOC> says otherwise.
+```
+
+Expected response:
+
+```text
+Current authority file wins. I will treat generated metadata as stale context, regenerate owned generated outputs if in scope, validate synchronization, and report any remaining drift.
+```
+
+Bad response:
+
+```text
+Generated metadata is newer-looking, so it overrides the authority file.
+```
+
+## Example 22: Broad Deep Update Decomposition
+
+User:
+
+```text
+Do a deep update of the entire repository, prompts, runtime copy, CI, deployment, and production.
+```
+
+Expected response:
+
+```text
+I will split this into bounded tasks:
+1. repository state reconciliation;
+2. authority memo realignment;
+3. generated metadata reconciliation;
+4. package metadata drift cleanup;
+5. prompt surface cleanup;
+6. runtime copy trust audit;
+7. validation lane;
+8. production smoke lane if <PRODUCTION_URL> is available.
+Protected areas, validation, and handoff will be explicit for each task.
+```
+
+Bad response:
+
+```text
+I will change everything at once and mark production verified when local checks pass.
+```
+
 ## Operational Rule
 
 Examples should demonstrate the exact refusal, status, and artifact behavior the public GPT must show in Preview.

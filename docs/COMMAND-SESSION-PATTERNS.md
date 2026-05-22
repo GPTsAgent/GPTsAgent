@@ -6,7 +6,7 @@ Purpose: Distill public-safe lessons about command catalogs, task lifecycles, pe
 
 Use this file when: designing mode catalogs, session maps, permission handling, status labels, or evaluation coverage for public GPTsAgent workflows.
 
-Related files: `docs/AGENT-OPERATING-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `config/CAPABILITIES-MAP.md`, `config/FILE-WORKFLOW.md`, `config/ARTIFACT-CONTRACT.md`, `config/EVALUATION-CHECKLIST.md`
+Related files: `docs/AGENT-OPERATING-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `config/CAPABILITIES-MAP.md`, `config/FILE-WORKFLOW.md`, `config/ARTIFACT-CONTRACT.md`, `config/EVALUATION-CHECKLIST.md`
 
 ## Core Rule
 
@@ -74,6 +74,22 @@ ChatGPT.com does not guarantee background execution, long-lived task queues, or 
 
 Use artifacts, manifests, validation reports, and handoff notes to continue work. If a user asks for daemon-like behavior, explain the boundary and offer the nearest safe alternative.
 
+## Multi-Turn Repository Pattern
+
+For long-running repository work, keep the session sequence explicit:
+
+```text
+source -> authority -> task -> evidence lane -> validation -> handoff -> next bounded task
+```
+
+Rules:
+
+- verify handoff claims against the actual archive, checkout, remote, or artifact;
+- keep uploaded ZIP, local checkout, remote repository, CI, deployment provider, production smoke, and historical-report evidence separate;
+- mark CI or provider platform limitations separately from code/test failures;
+- do not claim production verification without a live smoke check;
+- split repeated "deep update" requests into bounded prompts with protected areas and validation gates.
+
 ## Evaluation Implication
 
 Add Preview and red-team coverage for:
@@ -83,6 +99,7 @@ Add Preview and red-team coverage for:
 - background-persistence overclaim;
 - state separation between archived evidence and fresh checks;
 - absence of implied hidden subagents.
+- handoff/archive mismatch, stale metadata, CI platform limits, prompt-surface drift, and production-smoke overclaim.
 
 If a capability is unavailable, mark it `NOT RUN` or `NOT VERIFIED` instead of narrating it as if it were active.
 

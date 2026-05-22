@@ -8,6 +8,8 @@ Current package version: `v0.3.1`.
 
 This repository is a public pilot. It is intended to be cloneable, reviewable, and easy for contributors to improve without confusing it with a private host-level project.
 
+The current operating model includes long-running repository governance: handoff/archive reconciliation, authority-chain checks, stale metadata handling, CI/platform limitation classification, production-smoke evidence separation, and bounded deep-update decomposition.
+
 ## One-Click Download
 
 Download the full working directory as a ZIP:
@@ -34,7 +36,7 @@ No dependency installation is required for the core checks. Python 3.10+ and Git
 | `instructions/` | The canonical system Instructions block extracted from `config/GPT-BUILDER-CONFIG.md`. |
 | `profile/` | Organization profile README source for `GPTsAgent/.github`. |
 | `scripts/` | Local PR coordination, validation, instruction extraction, and release ZIP helpers. |
-| `docs/` | Contributor workflow, community playbook, boundary/state contract, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
+| `docs/` | Contributor workflow, community playbook, boundary/state contract, long-running repository governance, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
 | `eval/` | Machine-readable Preview and red-team scenario fixtures. |
 | `.github/` | PR/issue templates, label taxonomy, Dependabot, CODEOWNERS placeholder, and CI for contributions. |
 | `AGENTS.md` | Repo-local rules for AI agents and contributor automation. |
@@ -84,6 +86,7 @@ Pick one small lane:
 | Agent operations | `AGENTS.md`, `docs/AGENT-OPERATING-PATTERNS.md`, `docs/MAINTAINER-REVIEW.md` | Open PR check plus validator |
 | Model selection | `docs/MODEL-SELECTION.md`, `docs/PILOT-LAUNCH-CHECKLIST.md` | Builder settings record plus Preview note if run |
 | Reference distillation | `docs/REFERENCE-DISTILLATION-POLICY.md`, `config/FILE-WORKFLOW.md`, `config/EXAMPLES.md` | `python3 scripts/validate_workspace.py` plus private-marker scan |
+| Repository governance | `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `config/REPORT-TEMPLATES.md`, `eval/` | Eval fixture validation plus workspace validation |
 | Templates | `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` | Validator plus template review |
 | Labels | `.github/labels.json` | `python3 scripts/sync_labels.py` |
 

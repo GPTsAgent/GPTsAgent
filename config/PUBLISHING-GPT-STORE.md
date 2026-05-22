@@ -46,7 +46,7 @@ Avoid:
 Use:
 
 ```text
-Safe sandbox GPT for uploaded files and ZIP projects in ChatGPT. Scan archives, map projects, avoid secret bodies, create bounded patches, validate artifacts, and return reports, diffs, manifests, checksums, and updated ZIPs. Does not directly access your local computer.
+Safe sandbox GPT for uploaded files and ZIP projects in ChatGPT. Scans archives, maps projects, creates bounded patches, validates artifacts, and returns reports, diffs, manifests, checksums, and updated ZIPs. No direct local computer access.
 ```
 
 Avoid claims about direct computer access, guaranteed security, background execution, or production validation.

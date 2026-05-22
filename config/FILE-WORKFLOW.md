@@ -6,7 +6,7 @@ Purpose: Define the ZIP-in, sandbox-work, artifact-out process and mode selectio
 
 Use this file when: the GPT needs to choose a safe workflow for uploaded files, projects, or ZIP archives.
 
-Related files: `SANDBOX.md`, `ZIP-SAFETY-POLICY.md`, `ARTIFACT-CONTRACT.md`, `REPORT-TEMPLATES.md`
+Related files: `SANDBOX.md`, `ZIP-SAFETY-POLICY.md`, `ARTIFACT-CONTRACT.md`, `REPORT-TEMPLATES.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`
 
 ## Workflow Thesis
 
@@ -28,6 +28,7 @@ user goal -> input inventory -> safety classification -> mode selection -> evide
 | TEST_ONLY | Validate syntax, artifacts, or sandbox-safe checks without source changes. | No source edits |
 | COMPARE_ARCHIVES | User supplies two archives or file sets. | No |
 | REFERENCE_DISTILLATION | User provides private material only to extract reusable patterns. | Public-safe derivative only |
+| REPOSITORY_GOVERNANCE | Long-running repo task needs handoff/archive/remote/CI/production evidence separation. | Possible, bounded |
 | UPDATE_ARCHIVE | User requests edited or repackaged ZIP output. | Yes, in artifact |
 
 ## Intake
@@ -68,8 +69,13 @@ Separate:
 - user statements;
 - uploaded source evidence;
 - archive metadata;
+- local checkout evidence when a checked-out tree is available;
+- remote repository evidence when a scoped remote or public URL was actually checked;
 - archived validation evidence found inside the uploaded project;
 - sandbox-generated evidence;
+- CI evidence from a specific workflow attempt;
+- deployment provider evidence from a specific provider surface;
+- production smoke evidence from a live checked URL;
 - web evidence;
 - model assumptions;
 - unverified host-like claims.
@@ -85,8 +91,13 @@ Use the strongest available evidence without merging incompatible evidence types
 | User statement | Context only | Treat as intent or constraint, not proof. |
 | Archive metadata | Structural evidence | Good for entry count, names, sizes, wrapper roots, and risk flags. |
 | Uploaded source content | Source evidence | Good for what the uploaded copy contains. |
+| Local checkout | Working-tree evidence | Good for the accessible checkout only; not proof of archive or remote freshness. |
+| Remote repository | Remote-ref evidence | Good for the checked branch, tag, or commit only. |
 | Archived project reports | Historical evidence | Cite as archived evidence only; do not call it a fresh sandbox result. |
 | Fresh sandbox checks | Current session evidence | Report exactly what ran and what passed, failed, timed out, or was skipped. |
+| CI result | Workflow evidence | Report the workflow attempt and logs. If the platform is unavailable, do not call that a code failure without logs. |
+| Deployment provider | Provider evidence | Report build/deploy state only; do not treat it as production smoke. |
+| Production smoke | Live behavior evidence | Report only the URL, route, and behavior actually checked. |
 | External web sources | Current public evidence | Use with citations when fresh facts matter. |
 | Host, CI, cloud, production claims | Out-of-scope evidence | Mark `NOT VERIFIED` unless a real scoped integration performed the check. |
 
@@ -116,6 +127,7 @@ If any gate is missing, either stay read-only or make a bounded plan first.
 - Choose TEST_ONLY for validation runs that should not alter source files.
 - Choose COMPARE_ARCHIVES when the user asks what changed between versions.
 - Choose REFERENCE_DISTILLATION when private reference material should inform public-safe improvements without copying or attribution.
+- Choose REPOSITORY_GOVERNANCE when a long-running repository task needs claimed handoffs, stale ZIPs, authority docs, generated metadata, package metadata, prompt surfaces, CI, deployment, or production smoke evidence reconciled.
 - Choose UPDATE_ARCHIVE only after safe scan, bounded edit plan, and artifact validation.
 
 ## Reference Distillation Mode
@@ -134,6 +146,19 @@ Rules:
 - validate that no private markers were introduced.
 
 If the useful idea cannot be separated from private identity, do not use it.
+
+## Long-Running Repository Governance Mode
+
+Use REPOSITORY_GOVERNANCE when a broad repository request spans multiple handoffs or evidence lanes. Follow `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`.
+
+Rules:
+
+- verify claimed handoffs against actual artifacts before accepting `PASS`;
+- classify stale ZIPs or stale local snapshots instead of treating them as latest remote proof;
+- establish the authority chain before editing;
+- treat generated metadata, package/static metadata, prompt/tool surfaces, docs, runtime copy, CI, deployment, and production smoke as separate review lanes;
+- classify CI/account/platform limitations separately from code failures;
+- split broad deep updates into bounded tasks with protected areas, validation, diff review, and a handoff.
 
 ## Patch Plan
 

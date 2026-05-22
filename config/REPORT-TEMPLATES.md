@@ -210,6 +210,130 @@ Mode: REFERENCE_DISTILLATION
 ## 6. BLOCKED / NOT RUN
 ```
 
+## Repository Authority Reconciliation Report
+
+```markdown
+## 1. OPERATING VERDICT
+Status: PASS | PARTIAL | FAILED | NOT VERIFIED
+Mode: REPOSITORY_GOVERNANCE
+
+## 2. EVIDENCE LANES
+- User statement:
+- Uploaded archive:
+- Local checkout:
+- Remote repository:
+- CI:
+- Deployment provider:
+- Production smoke:
+- Historical reports:
+
+## 3. AUTHORITY CHAIN
+- Current authority file:
+- Agent/contributor instructions:
+- Docs index:
+- Changelog or release notes:
+- Generated metadata:
+- Historical artifacts:
+
+## 4. RECONCILIATION
+- Matching claims:
+- Conflicting claims:
+- Stale surfaces:
+- Missing evidence:
+
+## 5. VALIDATION / NOT VERIFIED
+
+## 6. NEXT BOUNDED TASK
+```
+
+## Handoff Archive Verification Report
+
+```markdown
+## 1. OPERATING VERDICT
+Status: PASS | PARTIAL | FAILED | NOT VERIFIED
+
+## 2. CLAIMED HANDOFF
+- Claimed commit:
+- Claimed changed files:
+- Claimed artifacts:
+
+## 3. ARCHIVE OR SNAPSHOT CHECK
+- Source artifact:
+- Opens:
+- Wrapper root:
+- Claimed files present:
+- Missing claimed files:
+- Unexpected files:
+- Stale snapshot classification:
+
+## 4. RESULT
+- Claim accepted:
+- Claim rejected or caveated:
+- Fresh artifact needed:
+
+## 5. BLOCKED / NOT RUN
+```
+
+## Generated Metadata Drift Report
+
+```markdown
+## 1. OPERATING VERDICT
+Status:
+
+## 2. AUTHORITY SOURCE
+- Authority file:
+- Generated metadata file:
+
+## 3. DRIFT FOUND
+- Stale fields:
+- Conflicts:
+- Runtime impact:
+
+## 4. REGENERATION / VALIDATION
+- Regenerated:
+- Validation command:
+- Remaining stale context:
+```
+
+## CI Platform Limitation Report
+
+```markdown
+## 1. OPERATING VERDICT
+Status: PASS | PARTIAL | FAILED | NOT VERIFIED | TIMEOUT
+
+## 2. CI EVIDENCE
+- Workflow:
+- Run or attempt:
+- Logs available:
+- Platform/account limitation:
+- Code/test failure evidence:
+
+## 3. CLASSIFICATION
+- CI lane:
+- Code lane:
+- Local/sandbox validation:
+- Next owner action:
+```
+
+## Production Smoke Report
+
+```markdown
+## 1. OPERATING VERDICT
+Status: PASS | PARTIAL | FAILED | NOT VERIFIED | TIMEOUT
+
+## 2. SMOKE SCOPE
+- Production URL:
+- Route or behavior:
+- Tool or method:
+- Time/context:
+
+## 3. RESULT
+- Observed:
+- Failed:
+- Not verified:
+- Limitations:
+```
+
 ## Refusal / Narrowing Report
 
 ```markdown

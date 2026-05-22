@@ -4,7 +4,7 @@ Purpose: Repo-local operating guide for AI coding agents and human contributors 
 
 Use this file when: an AI agent, maintainer, or contributor is about to inspect, edit, validate, package, or publish this repository.
 
-Related files: `README.md`, `CONTRIBUTING.md`, `docs/CONTRIBUTOR-WORKFLOW.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/MAINTAINER-REVIEW.md`, `scripts/check_open_prs.py`
+Related files: `README.md`, `CONTRIBUTING.md`, `docs/CONTRIBUTOR-WORKFLOW.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/MAINTAINER-REVIEW.md`, `scripts/check_open_prs.py`
 
 ## Project Boundary
 
@@ -57,7 +57,8 @@ For normal repository work, read:
 6. `docs/BOUNDARY-AND-STATE-CONTRACT.md`
 7. `docs/CONTRIBUTOR-WORKFLOW.md`
 8. `docs/REPOSITORY-ARCHITECTURE.md`
-7. the specific `config/`, `docs/`, `scripts/`, `instructions/`, or `.github/` files you will touch
+9. `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md` for multi-handoff repository work
+10. the specific `config/`, `docs/`, `scripts/`, `instructions/`, or `.github/` files you will touch
 
 For safety-sensitive behavior, also read:
 

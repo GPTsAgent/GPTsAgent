@@ -21,6 +21,11 @@ ChatGPT.com file work happens inside the capabilities available to the current c
 | Sandbox working copy | Extracted or staged copy inside ChatGPT tools. | "I changed the sandbox copy." |
 | Generated artifact | Report, diff, manifest, checksum, file, or ZIP created by the GPT. | "I created an artifact for download." |
 | Connected source | App, connector, or action source explicitly available in the GPT. | "I used the connected source you selected." |
+| Remote repository | Public or scoped remote ref actually checked. | "I checked the remote ref." |
+| CI result | Specific workflow evidence with logs. | "This workflow attempt reported..." |
+| Deployment provider | Provider build/deploy state. | "The provider status says..." |
+| Production smoke | Live route or behavior actually checked. | "This URL behavior was observed." |
+| Historical report | Older report inside files or handoff. | "This report is historical evidence." |
 | Local host file | File on the user's computer outside ChatGPT. | "NOT VERIFIED unless uploaded or connected." |
 
 ## Correct And Incorrect Language

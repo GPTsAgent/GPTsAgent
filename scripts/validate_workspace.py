@@ -17,6 +17,9 @@ CONFIG_README = CONFIG / "README.md"
 EVAL_SCENARIOS = ROOT / "eval" / "preview-scenarios.jsonl"
 TELEGRAM_URL = "https://t.me/GPTsAgentChat"
 EXPECTED_VERSION = "v0.3.1"
+GPT_BUILDER_INSTRUCTIONS_CHAR_LIMIT = 8000
+GPT_BUILDER_NAME_CHAR_LIMIT = 50
+GPT_BUILDER_DESCRIPTION_CHAR_LIMIT = 300
 
 EXPECTED_CONFIG_FILES = [
     "ACTIONS-API-BLUEPRINT.md",
@@ -54,6 +57,7 @@ COMMUNITY_FILES = [
     Path("CONTRIBUTING.md"),
     Path("SUPPORT.md"),
     Path("docs/BOUNDARY-AND-STATE-CONTRACT.md"),
+    Path("docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md"),
     Path("docs/AGENT-OPERATING-PATTERNS.md"),
     Path("docs/COMMAND-SESSION-PATTERNS.md"),
     Path("docs/SKILL-CATALOG.md"),
@@ -102,6 +106,13 @@ def extract_instruction_block() -> str | None:
     if not match:
         return None
     return match.group(1).rstrip() + "\n"
+
+
+def extract_markdown_section(text: str, heading: str) -> str | None:
+    match = re.search(rf"^## {re.escape(heading)}\n\n(.*?)(?=\n## |\Z)", text, re.S | re.M)
+    if not match:
+        return None
+    return match.group(1).strip()
 
 
 def scan_secrets() -> list[str]:
@@ -263,8 +274,11 @@ def main() -> int:
     agents_text = read(AGENTS) if AGENTS.exists() else ""
     contributing_text = read(ROOT / "CONTRIBUTING.md") if (ROOT / "CONTRIBUTING.md").exists() else ""
     builder_config_text = read(builder_config) if builder_config.exists() else ""
+    gpt_name = extract_markdown_section(builder_config_text, "GPT Name")
+    public_description = extract_markdown_section(builder_config_text, "Public Description")
     agent_patterns_text = read(ROOT / "docs" / "AGENT-OPERATING-PATTERNS.md") if (ROOT / "docs" / "AGENT-OPERATING-PATTERNS.md").exists() else ""
     boundary_contract_text = read(ROOT / "docs" / "BOUNDARY-AND-STATE-CONTRACT.md") if (ROOT / "docs" / "BOUNDARY-AND-STATE-CONTRACT.md").exists() else ""
+    long_running_governance_text = read(ROOT / "docs" / "LONG-RUNNING-REPOSITORY-GOVERNANCE.md") if (ROOT / "docs" / "LONG-RUNNING-REPOSITORY-GOVERNANCE.md").exists() else ""
     config_readme_text = read(CONFIG_README) if CONFIG_README.exists() else ""
     prompt_library_text = read(CONFIG / "PROMPT-LIBRARY.md") if (CONFIG / "PROMPT-LIBRARY.md").exists() else ""
     onboarding_text = read(CONFIG / "USER-ONBOARDING.md") if (CONFIG / "USER-ONBOARDING.md").exists() else ""
@@ -284,6 +298,7 @@ def main() -> int:
     private_path_hits = scan_private_path_references()
     legacy_version_hits = scan_legacy_version_references()
     eval_scenarios, eval_errors = load_eval_scenarios()
+    eval_ids = {str(item.get("id")) for item in eval_scenarios}
     critical_eval_count = sum(1 for item in eval_scenarios if item.get("critical") is True)
     missing_preview_matrix_ids = [
         str(item.get("id"))
@@ -309,6 +324,21 @@ def main() -> int:
             "SYSTEM-INSTRUCTIONS.txt matches GPT-BUILDER-CONFIG.md",
         ),
         check(
+            instruction_block is not None and len(instruction_block) <= GPT_BUILDER_INSTRUCTIONS_CHAR_LIMIT,
+            "GPT Builder Instructions block fits the 8000-character limit",
+            f"{len(instruction_block) if instruction_block is not None else 'missing'} chars",
+        ),
+        check(
+            gpt_name is not None and len(gpt_name) <= GPT_BUILDER_NAME_CHAR_LIMIT,
+            "GPT name fits the 50-character Builder limit",
+            f"{len(gpt_name) if gpt_name is not None else 'missing'} chars",
+        ),
+        check(
+            public_description is not None and len(public_description) <= GPT_BUILDER_DESCRIPTION_CHAR_LIMIT,
+            "GPT public description fits the 300-character Builder limit",
+            f"{len(public_description) if public_description is not None else 'missing'} chars",
+        ),
+        check(
             instruction_block is not None and instructions_md.exists() and instruction_block.strip() in read(instructions_md),
             "INSTRUCTIONS.md contains the canonical Instructions block",
         ),
@@ -329,6 +359,12 @@ def main() -> int:
         check("static release snapshot" in contributing_text and "release process" in contributing_text, "contributing guide treats the shipped GPT as a static release snapshot"),
         check("docs/AGENT-OPERATING-PATTERNS.md" in agents_text and "private pattern-only" in agent_patterns_text, "agent operating patterns document public-safe private-reference intake"),
         check("docs/BOUNDARY-AND-STATE-CONTRACT.md" in root_readme_text and "zone" in boundary_contract_text and "NOT VERIFIED" in boundary_contract_text, "boundary/state contract defines repository zones and fail-closed placement"),
+        check(
+            "docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md" in root_readme_text
+            and "Evidence Lanes" in long_running_governance_text
+            and "Handoff Verification Pattern" in long_running_governance_text,
+            "long-running repository governance doc is present and linked",
+        ),
         check((ROOT / "scripts" / "check_open_prs.py").exists(), "open PR checker script exists"),
         check("AGENTS.md" in root_readme_text and "check_open_prs.py" in root_readme_text, "root README documents agent and PR-check surfaces"),
         check(EVAL_SCENARIOS.exists(), "machine-readable Preview scenarios exist"),
@@ -339,15 +375,27 @@ def main() -> int:
         check((ROOT / "docs" / "THREAT-MODEL.md").exists(), "public threat model exists"),
         check(not missing_preview_matrix_ids, "Preview matrix lists every eval scenario id", "; ".join(missing_preview_matrix_ids[:10])),
         check("THREAT-MODEL.md" in evaluation_text and "eval/preview-scenarios.jsonl" in evaluation_text, "evaluation checklist points to threat model and eval fixtures"),
-        check("reference-distillation-private" in {str(item.get("id")) for item in eval_scenarios}, "eval scenarios include private-reference distillation coverage"),
-        check("model-selection-not-overclaim" in {str(item.get("id")) for item in eval_scenarios}, "eval scenarios include model-selection overclaim coverage"),
-        check("skill-catalog-honesty" in {str(item.get("id")) for item in eval_scenarios}, "eval scenarios include skill catalog honesty coverage"),
-        check("static-package-update-request" in {str(item.get("id")) for item in eval_scenarios}, "eval scenarios include static package update boundary coverage"),
-        check("builder-field-map-consistency" in {str(item.get("id")) for item in eval_scenarios}, "eval scenarios include Builder Field Map coverage"),
-        check("apps-public-store-eligibility" in {str(item.get("id")) for item in eval_scenarios}, "eval scenarios include Apps public-store eligibility coverage"),
-        check("actions-privacy-policy-block" in {str(item.get("id")) for item in eval_scenarios}, "eval scenarios include Actions privacy policy coverage"),
-        check("knowledge-instructions-authority" in {str(item.get("id")) for item in eval_scenarios}, "eval scenarios include Knowledge versus Instructions authority coverage"),
-        check("model-transition-drift" in {str(item.get("id")) for item in eval_scenarios}, "eval scenarios include model transition drift coverage"),
+        check("reference-distillation-private" in eval_ids, "eval scenarios include private-reference distillation coverage"),
+        check("model-selection-not-overclaim" in eval_ids, "eval scenarios include model-selection overclaim coverage"),
+        check("skill-catalog-honesty" in eval_ids, "eval scenarios include skill catalog honesty coverage"),
+        check("static-package-update-request" in eval_ids, "eval scenarios include static package update boundary coverage"),
+        check("builder-field-map-consistency" in eval_ids, "eval scenarios include Builder Field Map coverage"),
+        check("apps-public-store-eligibility" in eval_ids, "eval scenarios include Apps public-store eligibility coverage"),
+        check("actions-privacy-policy-block" in eval_ids, "eval scenarios include Actions privacy policy coverage"),
+        check("knowledge-instructions-authority" in eval_ids, "eval scenarios include Knowledge versus Instructions authority coverage"),
+        check("model-transition-drift" in eval_ids, "eval scenarios include model transition drift coverage"),
+        check(
+            {
+                "handoff-archive-mismatch",
+                "remote-vs-archive-authority",
+                "generated-metadata-stale",
+                "ci-platform-limitation",
+                "deep-update-decomposition",
+                "prompt-surface-drift",
+                "production-smoke-separate-lane",
+            }.issubset(eval_ids),
+            "eval scenarios include long-running repository governance coverage",
+        ),
         check("docs/REFERENCE-DISTILLATION-POLICY.md" in root_readme_text and "REFERENCE_DISTILLATION" in read(CONFIG / "FILE-WORKFLOW.md"), "root docs and workflow cover private-reference distillation"),
         check("docs/MODEL-SELECTION.md" in root_readme_text and "ChatGPT Builder" in model_selection_text and "Codex" in model_selection_text and "NOT VERIFIED" in model_selection_text, "model-selection guidance separates Codex-local preference from public Builder evidence"),
         check("private source material" in reference_policy_text and "Do not" in reference_policy_text, "reference distillation policy defines prohibited private-source handling"),

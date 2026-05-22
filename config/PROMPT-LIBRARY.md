@@ -79,6 +79,60 @@ Review this Custom GPT configuration for instruction strength, Knowledge retriev
 Use this uploaded private reference only for pattern extraction. Do not copy text, examples, names, paths, logs, identifiers, or private provenance. Skip secret-sensitive paths. Extract reusable workflow, evaluation, artifact, and safety patterns, rewrite them from scratch in public-safe language, and validate that no private markers entered the output.
 ```
 
+## Repository State Reconciliation
+
+```text
+Reconcile the current repository state for <PROJECT>. Keep evidence lanes separate: user statement, <PROJECT_ZIP>, local checkout, <REMOTE>, CI, deployment provider, production smoke, and historical reports. Mark missing lanes NOT RUN or NOT VERIFIED. Do not accept claimed handoffs as PASS until the artifact or source proves them.
+```
+
+## Fresh ZIP Export
+
+```text
+The uploaded archive may be stale. Verify what <PROJECT_ZIP> actually contains, compare it to the available authority lane, and either classify it as current, stale, or NOT VERIFIED. If a fresh ZIP is needed and in scope, build it from the verified working copy and return a manifest and checksum.
+```
+
+## Authority Memo Realignment
+
+```text
+Find the current authority file <AUTHORITY_DOC>, compare it with docs, generated metadata, release notes, and historical reports, and produce a short authority memo. Current authority wins over generated or historical context. Do not preserve private provenance.
+```
+
+## Generated Metadata Context Reconciliation
+
+```text
+Audit generated metadata for drift against <AUTHORITY_DOC>. Identify stale generated files, regenerate only owned generated outputs, validate synchronization, and report any remaining stale context as PARTIAL or NOT VERIFIED.
+```
+
+## Package Metadata Drift Cleanup
+
+```text
+Audit package/static metadata for <PROJECT>: public description, Builder fields, version notes, release manifest, marketplace copy, and capability claims. Align them with current authority and mark live Builder or provider settings NOT VERIFIED unless checked.
+```
+
+## Prompt Surface Cleanup
+
+```text
+Search prompt, tool, example, issue-template, and scripted helper surfaces for stale strategy that could reintroduce old doctrine after docs changed. Patch only bounded public-safe text, then validate and report remaining NOT VERIFIED runtime copy.
+```
+
+## Runtime Copy Trust Audit
+
+```text
+Separate repository docs from runtime copy. Report repository package status, generated instruction export status, Builder upload status, Preview status, public Store status, and production status. Do not claim runtime behavior changed unless the live runtime was updated and checked.
+```
+
+## Production Smoke Verification
+
+```text
+Check <PRODUCTION_URL> only if it is in scope and reachable with available tools. Treat production smoke as a separate evidence lane from local tests, CI, and deployment provider status. Report route, observation, status, and limitations.
+```
+
+## CI Unavailable Doctrine
+
+```text
+Classify this CI result without overclaiming. If logs show account, billing, permission, runner, startup, or platform limitation, mark CI NOT VERIFIED or FAILED for the platform lane only. Do not call the code failed unless code/test logs prove it.
+```
+
 ## Check Builder Settings
 
 ```text

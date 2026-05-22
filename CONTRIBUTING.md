@@ -9,6 +9,7 @@ GPTsAgent contributions should improve the Sandbox File Operator package without
 - Do not add real secrets, tokens, private keys, cookies, sessions, or credential bodies.
 - Keep local-machine, production, CI, cloud, and host claims honest. Use `NOT VERIFIED` when evidence is missing.
 - Prefer bounded changes over broad rewrites.
+- For long-running repository work, follow `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md` and keep archive, checkout, remote, CI, deployment, production, and historical evidence separate.
 - Treat the shipped GPT as a static release snapshot; change it through repository PRs and the release process, not from inside a normal GPT chat.
 - Preserve the GPT Builder boundary: this project configures ChatGPT sandbox behavior; it does not give ChatGPT direct access to a user's computer.
 
