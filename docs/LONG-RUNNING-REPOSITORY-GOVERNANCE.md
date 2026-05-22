@@ -14,11 +14,11 @@ This workflow is public-safe. Use placeholders such as `<PROJECT>`, `<PROJECT_ZI
 
 ## Private Source Distillation Boundary
 
-Long-running private sessions may reveal reusable repository governance patterns, but public docs must contain only generalized procedures. Archive, commit, production, CI, deployment, runtime-copy, and handoff examples must use placeholders such as `<PROJECT_ZIP>`, `<COMMIT>`, `<PRODUCTION_URL>`, `<CI_PROVIDER>`, and `<DEPLOYMENT_PROVIDER>`.
+Maintainer/contributor-provided private evidence may reveal reusable repository governance patterns, but public docs must contain only generalized procedures. Private archive, commit, production, CI, deployment, runtime-copy, and handoff examples must use placeholders such as `<PRIVATE_PROJECT>`, `<PRIVATE_REPOSITORY>`, `<PRIVATE_PROJECT_ZIP>`, `<COMMIT>`, `<PRIVATE_DOC>`, `<PRIVATE_EVIDENCE>`, `<CONTRIBUTOR_PROVIDED_EVIDENCE>`, `<SANDBOX_ROOT>`, `<SENSITIVE_VALUE>`, and `<SECRET_PATH>`.
 
 Private project names, paths, commits, logs, screenshots, provider/account details, and copied handoff text are forbidden in public files. Follow `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` when a private long-running session influences public docs, config, evals, or validation tooling.
 
-GPTsAgent does not automatically learn from those sessions or update this repository. Any public improvement from private evidence is a separate maintainer-mediated task with sanitized edits and validation.
+GPTsAgent does not collect, access, learn from, or reuse other users' private sessions, and maintainers cannot see other users' chats through the GPT. Any public improvement from private evidence is a separate maintainer/contributor-mediated task with sanitized edits and validation.
 
 ## When To Use This Workflow
 

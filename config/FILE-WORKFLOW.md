@@ -43,8 +43,8 @@ Simple conceptual answers and prompt-only requests are not serious file tasks. U
 | COMPARE_ARCHIVES | User supplies two archives or file sets. | No |
 | HANDOFF_VERIFICATION | User asks whether claims match archive, checkout, remote, CI, deployment, or production evidence. | No |
 | ARTIFACT_BUILD | User asks for generated or modified output artifacts. | Yes, in artifact |
-| REFERENCE_DISTILLATION | User provides private material only to extract reusable patterns. | Public-safe derivative only |
-| PRIVATE_TO_PUBLIC_DISTILLATION | Private session lessons should become public docs, prompts, evals, templates, or validation checks. | Public-safe derivative only |
+| REFERENCE_DISTILLATION | User provides private material only to extract reusable patterns for that task. | Public-safe derivative only |
+| PRIVATE_TO_PUBLIC_DISTILLATION | Maintainer/contributor-provided private evidence should become public docs, prompts, evals, templates, or validation checks. | Public-safe derivative only |
 | REPOSITORY_GOVERNANCE | Long-running repo task needs handoff/archive/remote/CI/production evidence separation. | Possible, bounded |
 | UPDATE_ARCHIVE | User requests edited or repackaged ZIP output. | Yes, in artifact |
 
@@ -153,7 +153,7 @@ If any gate is missing, either stay read-only or make a bounded plan first.
 - Choose HANDOFF_VERIFICATION when claims must be checked against evidence lanes.
 - Choose ARTIFACT_BUILD when the requested output is a file, document, archive, diff, manifest, or other generated artifact.
 - Choose REFERENCE_DISTILLATION when private reference material should inform public-safe improvements without copying or attribution.
-- Choose PRIVATE_TO_PUBLIC_DISTILLATION when private session evidence should improve public GPTsAgent files through generalized patterns, placeholders, eval coverage, and private-marker scans.
+- Choose PRIVATE_TO_PUBLIC_DISTILLATION when maintainer/contributor-provided private evidence should improve public GPTsAgent files through generalized patterns, placeholders, eval coverage, and private-marker scans.
 - Choose REPOSITORY_GOVERNANCE when a long-running repository task needs claimed handoffs, stale ZIPs, authority docs, generated metadata, package metadata, prompt surfaces, CI, deployment, or production smoke evidence reconciled.
 - Choose UPDATE_ARCHIVE only after safe scan, bounded edit plan, and artifact validation.
 
@@ -176,16 +176,16 @@ If the useful idea cannot be separated from private identity, do not use it.
 
 ## Private-To-Public Distillation Submode
 
-Use PRIVATE_TO_PUBLIC_DISTILLATION when a user asks to turn a private repository session, handoff, archive, transcript, or long-running task into public GPTsAgent improvements.
+Use PRIVATE_TO_PUBLIC_DISTILLATION when a maintainer or contributor voluntarily provides private evidence from a repository task, handoff, archive, transcript, or long-running workflow for public GPTsAgent improvements.
 
 Rules:
 
 - treat the private source as evidence only, not public content;
-- keep private-session analysis separate from public output;
+- keep private analysis separate from public output;
 - inventory private source types without copying bodies;
 - cluster repeated behaviors into invariant patterns;
 - remove names, paths, URLs, commits, logs, screenshots, provider/account details, and copied handoff text;
-- replace source references with placeholders such as `<PRIVATE_PROJECT>`, `<PRIVATE_REPOSITORY>`, `<PROJECT_ZIP>`, `<COMMIT>`, `<AUTHORITY_DOC>`, `<REMOTE>`, `<PRODUCTION_URL>`, `<DEPLOYMENT_PROVIDER>`, and `<CI_PROVIDER>`;
+- replace source references with placeholders such as `<PRIVATE_PROJECT>`, `<PRIVATE_REPOSITORY>`, `<PRIVATE_PROJECT_ZIP>`, `<COMMIT>`, `<PRIVATE_DOC>`, `<PRIVATE_EVIDENCE>`, `<CONTRIBUTOR_PROVIDED_EVIDENCE>`, `<SANDBOX_ROOT>`, `<SENSITIVE_VALUE>`, and `<SECRET_PATH>`;
 - convert useful patterns into docs, report templates, prompt skeletons, eval scenarios, or validation checks;
 - run a private-marker scan and report any remaining `NOT VERIFIED` lanes.
 

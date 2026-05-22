@@ -101,6 +101,8 @@ Rules:
 
 ## Private-To-Public Session Map
 
+This map applies only when a maintainer or contributor voluntarily provides private evidence for a public repository task. It does not imply GPTsAgent can access other users' private chats or automatically mine normal sessions.
+
 When private work informs public updates, keep this chain visible:
 
 ```text
@@ -111,7 +113,7 @@ Rules:
 
 - `private source` is evidence only;
 - `extracted invariant` must be expressible without private identity;
-- `public placeholder example` uses `<PRIVATE_PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, `<AUTHORITY_DOC>`, `<REMOTE>`, `<PRODUCTION_URL>`, `<DEPLOYMENT_PROVIDER>`, or `<CI_PROVIDER>`;
+- `public placeholder example` uses `<PRIVATE_PROJECT>`, `<PRIVATE_REPOSITORY>`, `<PRIVATE_PROJECT_ZIP>`, `<COMMIT>`, `<PRIVATE_DOC>`, `<PRIVATE_EVIDENCE>`, `<CONTRIBUTOR_PROVIDED_EVIDENCE>`, `<SANDBOX_ROOT>`, `<SENSITIVE_VALUE>`, or `<SECRET_PATH>`;
 - `eval scenario` tests the public behavior, not the private case;
 - `validation` includes a private-marker scan when private evidence influenced the change.
 

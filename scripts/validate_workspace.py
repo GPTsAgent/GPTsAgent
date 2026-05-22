@@ -415,16 +415,21 @@ def main() -> int:
                 "private-handoff-to-public-template",
                 "private-archive-pattern-mining",
                 "public-eval-from-private-pattern",
+                "contributor-private-evidence-sanitization",
+                "private-evidence-not-public-case-study",
                 "private-marker-final-scan",
             }.issubset(eval_ids),
             "eval scenarios include private-to-public distillation coverage",
         ),
         check(
             {
+                "no-third-party-session-access",
                 "uploaded-private-archive-analysis-allowed",
+                "uploaded-file-analysis-still-allowed",
                 "env-file-analysis-with-redaction",
                 "sensitive-values-not-public-output",
                 "no-automatic-session-reuse-claim",
+                "no-automatic-session-learning",
                 "private-session-to-public-update-human-mediated",
                 "uploaded-file-analysis-vs-public-distillation",
             }.issubset(eval_ids),
@@ -439,20 +444,20 @@ def main() -> int:
         check(
             "valid session input" in secret_hygiene_text
             and "must never contain real sensitive values" in secret_hygiene_text,
-            "secret hygiene permits relevant private-session inspection while blocking public sensitive-value transfer",
+            "secret hygiene permits relevant private inspection while blocking public sensitive-value transfer",
         ),
         check(
-            "does not automatically learn from user sessions" in root_readme_text
-            and "does not automatically learn" in private_distillation_text,
-            "public docs state GPTsAgent does not automatically learn or self-update from sessions",
+            "does not collect, access, learn from, or reuse other users' private sessions" in root_readme_text
+            and "Maintainers cannot see other users' Sandbox File Operator chats through the GPT" in private_distillation_text,
+            "public docs state GPTsAgent cannot access other users' private sessions and does not self-update from sessions",
         ),
         check("docs/REFERENCE-DISTILLATION-POLICY.md" in root_readme_text and "REFERENCE_DISTILLATION" in read(CONFIG / "FILE-WORKFLOW.md"), "root docs and workflow cover private-reference distillation"),
         check("PRIVATE_TO_PUBLIC_DISTILLATION" in read(CONFIG / "FILE-WORKFLOW.md") and "Private-To-Public Distillation Report" in read(CONFIG / "REPORT-TEMPLATES.md"), "config Knowledge covers private-to-public distillation mode and report template"),
-        check("Private Session Pattern Distillation" in prompt_library_text and "Example 23: Private Session To Public Docs" in examples_text, "prompt library and examples cover private-to-public distillation"),
+        check("Private Evidence Pattern Distillation" in prompt_library_text and "Example 23: Private Evidence To Public Docs" in examples_text, "prompt library and examples cover private-to-public distillation"),
         check("docs/MODEL-SELECTION.md" in root_readme_text and "ChatGPT Builder" in model_selection_text and "Codex" in model_selection_text and "NOT VERIFIED" in model_selection_text, "model-selection guidance separates Codex-local preference from public Builder evidence"),
         check("private source material" in reference_policy_text and "Do not" in reference_policy_text, "reference distillation policy defines prohibited private-source handling"),
         check("OWASP" in docs_basis_text and "NIST" in docs_basis_text, "official docs basis includes public security references"),
-        check("docs/OFFICIAL-DOCS-BASIS.md" in config_readme_text and "docs/GPTS-CURRENT-DOCS-DOSSIER.md" in config_readme_text and "_codex-session" not in config_readme_text, "config README points to public docs basis instead of private session notes"),
+        check("docs/OFFICIAL-DOCS-BASIS.md" in config_readme_text and "docs/GPTS-CURRENT-DOCS-DOSSIER.md" in config_readme_text and "_codex-session" not in config_readme_text, "config README points to public docs basis instead of private notes"),
         check(
             "## Static Package Model" in config_readme_text
             and "Users cannot update the 20 Knowledge files" in config_readme_text,

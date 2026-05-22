@@ -12,7 +12,9 @@ Related files: `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/LONG-RUNNING-REPO
 
 Private references are temporary evidence for abstraction. They are not public source material, not attribution material, not Knowledge content, and not a license to copy text, names, paths, examples, data, secrets, or project identity.
 
-Uploaded private files and archives may be inspected when relevant to the user's private-session task. The public-safety boundary is not a blanket refusal to look at sensitive-looking files; it is the refusal to expose, copy, publish, commit, transfer, or reuse sensitive/private values outside the intended task.
+Uploaded private files and archives may be inspected when relevant to the user's private task. The public-safety boundary is not a blanket refusal to look at sensitive-looking files; it is the refusal to expose, copy, publish, commit, transfer, or reuse sensitive/private values outside the intended task.
+
+Reference distillation does not mean GPTsAgent collects or can access other users' private chats. Public repository use requires voluntarily provided maintainer/contributor evidence and a separate sanitized repository task.
 
 ## Allowed Use
 
@@ -52,14 +54,14 @@ Do not:
 8. Validate that no private names, host paths, token markers, or source-specific identifiers were introduced.
 9. Do not store reference extracts in the repository.
 
-## Private Session Governance Examples
+## Private Evidence Governance Examples
 
 Private session reports may suggest public governance rules only after the source identity is removed. For example:
 
-- a stale private archive becomes a generic `<PROJECT_ZIP>` freshness check;
-- a private authority memo becomes a reusable `<AUTHORITY_DOC>` reconciliation pattern;
-- a private CI or account limitation becomes a `<CI_PROVIDER>` evidence-lane classification rule;
-- a private production smoke check becomes a `<PRODUCTION_URL>` smoke-report template;
+- a stale private archive becomes a generic `<PRIVATE_PROJECT_ZIP>` freshness check;
+- a private authority memo becomes a reusable `<PRIVATE_DOC>` reconciliation pattern;
+- a private CI or account limitation becomes a provider-neutral evidence-lane classification rule;
+- a private production smoke check becomes a live-check evidence-lane template without private URL details;
 - a private prompt or runtime-copy drift issue becomes a placeholder-based eval scenario.
 
 Use `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` for the full workflow from private evidence to public docs, config, evals, and validation checks.

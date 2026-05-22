@@ -25,7 +25,7 @@ Private maintainer tooling may inspire GPTsAgent's public process, but only gene
 | Curated skills | Prefer a small list of named workflows and published skill contracts over a dump of every possible agent behavior. |
 | Historical evidence boundary | Treat old logs, old reports, and previous sessions as evidence, not current truth. |
 | Long-running repository governance | Split broad repository work into bounded tasks, verify handoff claims against actual artifacts, and keep archive, checkout, remote, CI, deployment, production, and historical lanes separate. |
-| Private-to-public distillation | Convert private session lessons into public rules only after identifiers, provenance, copied text, and source-specific details are removed. |
+| Private-to-public distillation | Convert maintainer/contributor-provided private evidence into public rules only after identifiers, provenance, copied text, and source-specific details are removed. |
 | Response shape discipline | Use the least noisy response that still preserves safety, truthfulness, and validation evidence. |
 | Targeted validation | Validate the changed surface early and narrowly before running broader release checks. |
 | Opposite-lane review | Use adversarial review for safety-sensitive changes without letting the reviewer edit the work under review. |
@@ -84,7 +84,7 @@ This keeps agent behavior testable without pretending the repository contains au
 When a private local directory, archive, log, or tool cache is used only for inspiration:
 
 1. Inspect filenames and safe documentation surfaces first.
-2. Inspect credentials, auth files, database files, logs, session transcripts, shell snapshots, caches, and raw histories only when the user explicitly asks for targeted private-session analysis and the contents are relevant.
+2. Inspect credentials, auth files, database files, logs, session transcripts, shell snapshots, caches, and raw histories only when the user explicitly asks for targeted private analysis and the contents are relevant.
 3. For public distillation, use only the minimum material needed to extract patterns and redact visible sensitive values.
 4. Rewrite from scratch in public-safe language.
 5. Validate that no private names, paths, source text, logs, or provenance were introduced.
@@ -92,7 +92,7 @@ When a private local directory, archive, log, or tool cache is used only for ins
 
 ## Private-To-Public Distillation
 
-Use `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` when a private session, handoff, archive, or transcript is used to improve public GPTsAgent. The agent pattern is:
+Use `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` when a maintainer or contributor voluntarily provides private evidence from a session, handoff, archive, or transcript to improve public GPTsAgent. The agent pattern is:
 
 ```text
 private source -> extracted invariant -> public placeholder example -> eval scenario -> validation
@@ -102,7 +102,7 @@ Rules:
 
 - inventory the source types without copying private bodies;
 - cluster repeated behaviors into general patterns;
-- keep private-session analysis separate from public output;
+- keep private analysis separate from public output;
 - replace provenance with placeholders;
 - write original public-safe text;
 - add eval or checklist coverage when behavior changes;

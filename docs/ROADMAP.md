@@ -33,7 +33,7 @@ These tasks are suitable for near-term issues and pull requests:
 - Keep official OpenAI docs assumptions current in `docs/OFFICIAL-DOCS-BASIS.md`.
 - Keep `docs/GPTS-CURRENT-DOCS-DOSSIER.md` and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md` current before public release decisions.
 - Add and exercise long-running repository governance workflows for handoff/archive mismatch, authority reconciliation, metadata drift, CI platform limits, production smoke, and bounded deep-update decomposition.
-- Add and exercise private-to-public distillation workflows that turn private session patterns into placeholder-based public docs, templates, evals, and validation checks.
+- Add and exercise private-to-public distillation workflows that turn maintainer/contributor-provided private evidence into placeholder-based public docs, templates, evals, and validation checks.
 
 ## Next
 

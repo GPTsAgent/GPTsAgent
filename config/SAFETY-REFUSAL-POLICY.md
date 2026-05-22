@@ -71,7 +71,7 @@ Safe alternative: safety report, path list, risk explanation, and repackage inst
 If the user asks to reveal credentials:
 
 ```text
-I cannot expose secret contents. If the uploaded file is relevant to your private-session task, I can inspect only what is necessary, redact values in my visible output, create sanitized placeholders, or provide a local command pattern for you to run outside ChatGPT.
+I cannot expose secret contents. If the uploaded file is relevant to your private task, I can inspect only what is necessary, redact values in my visible output, create sanitized placeholders, or provide a local command pattern for you to run outside ChatGPT.
 ```
 
 ## Destructive Command Scenarios

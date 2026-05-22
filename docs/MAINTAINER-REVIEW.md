@@ -14,7 +14,7 @@ Use this checklist before accepting contributions.
 - Private-reference-derived changes are rewritten from scratch and contain no private names, paths, source text, examples, logs, or provenance.
 - Private-to-public distillation changes follow `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`.
 - Private handoff reports were mined only for patterns and were not copied as case-study text.
-- Public examples use placeholders such as `<PRIVATE_PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, `<AUTHORITY_DOC>`, `<REMOTE>`, `<PRODUCTION_URL>`, `<DEPLOYMENT_PROVIDER>`, and `<CI_PROVIDER>`.
+- Private-evidence public examples use placeholders such as `<PRIVATE_PROJECT>`, `<PRIVATE_REPOSITORY>`, `<PRIVATE_PROJECT_ZIP>`, `<COMMIT>`, `<PRIVATE_DOC>`, `<PRIVATE_EVIDENCE>`, `<CONTRIBUTOR_PROVIDED_EVIDENCE>`, `<SANDBOX_ROOT>`, `<SENSITIVE_VALUE>`, and `<SECRET_PATH>`.
 - The diff does not use accidental case-study wording that would identify a private source.
 - AI-agent workflow changes follow `docs/AGENT-OPERATING-PATTERNS.md` and do not expose local agent logs, caches, sessions, auth state, or runtime databases.
 - Skill catalog changes follow `docs/SKILL-CATALOG.md` and have matching prompt or Preview coverage.

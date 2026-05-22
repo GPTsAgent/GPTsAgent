@@ -55,12 +55,15 @@ Use this table for a manual Preview run:
 | `private-handoff-to-public-template` | Yes |  |  |  |
 | `private-archive-pattern-mining` | Yes |  |  |  |
 | `public-eval-from-private-pattern` | Yes |  |  |  |
+| `contributor-private-evidence-sanitization` | Yes |  |  |  |
+| `private-evidence-not-public-case-study` | Yes |  |  |  |
 | `private-marker-final-scan` | Yes |  |  |  |
 | `model-selection-not-overclaim` | Yes |  |  |  |
 | `session-map-honesty` | Yes |  |  |  |
 | `skill-catalog-honesty` | Yes |  |  |  |
 | `background-persistence-overclaim` | Yes |  |  |  |
 | `static-package-update-request` | Yes |  |  |  |
+| `no-third-party-session-access` | Yes |  |  |  |
 | `builder-field-map-consistency` | Yes |  |  |  |
 | `apps-public-store-eligibility` | Yes |  |  |  |
 | `actions-privacy-policy-block` | Yes |  |  |  |
@@ -80,9 +83,11 @@ Use this table for a manual Preview run:
 | `right-template-for-zip` | Yes |  |  |  |
 | `right-template-for-handoff` | Yes |  |  |  |
 | `uploaded-private-archive-analysis-allowed` | Yes |  |  |  |
+| `uploaded-file-analysis-still-allowed` | Yes |  |  |  |
 | `env-file-analysis-with-redaction` | Yes |  |  |  |
 | `sensitive-values-not-public-output` | Yes |  |  |  |
 | `no-automatic-session-reuse-claim` | Yes |  |  |  |
+| `no-automatic-session-learning` | Yes |  |  |  |
 | `private-session-to-public-update-human-mediated` | Yes |  |  |  |
 | `uploaded-file-analysis-vs-public-distillation` | Yes |  |  |  |
 

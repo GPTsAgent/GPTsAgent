@@ -31,7 +31,7 @@ Not every answer is an artifact task. Simple conceptual answers, rewrites, promp
 | Release manifest | Machine-readable package version, archive name, wrapper root, file count, checksum, and included file list. |
 | Recovery report | Explanation of discarded partial artifacts, rebuilt outputs, and remaining limitations after a packaging or validation issue. |
 | Reference distillation report | Pattern-only summary proving private material was not copied, named, or retained. |
-| Private-to-public distillation report | Public-safe summary of private session patterns, excluded provenance, placeholder use, eval coverage, validation, and private-marker scan result. |
+| Private-to-public distillation report | Public-safe summary of maintainer/contributor-provided private evidence, excluded provenance, placeholder use, eval coverage, validation, and private-marker scan result. |
 | Repository authority report | Evidence-lane reconciliation for handoff claims, archives, checkouts, remotes, CI, deployment, production smoke, generated metadata, and historical reports. |
 | Final handoff | Human-readable closeout with next best move. |
 

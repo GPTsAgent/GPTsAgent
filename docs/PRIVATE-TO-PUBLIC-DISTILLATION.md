@@ -1,16 +1,16 @@
-# Private-To-Public Distillation
+# Private Evidence To Public Distillation
 
-Purpose: Define how private session evidence may improve GPTsAgent without exposing private names, paths, commits, logs, screenshots, account details, or copied handoff text.
+Purpose: Define how maintainer/contributor-provided private evidence may improve GPTsAgent without exposing private names, paths, commits, logs, screenshots, account details, or copied handoff text.
 
-Use this file when: a maintainer or user asks Sandbox File Operator to turn lessons from a private project, repository session, archive, transcript, or handoff into public GPTsAgent documentation, Knowledge files, eval scenarios, templates, or validation checks.
+Use this file when: a maintainer or contributor voluntarily provides private material from a project, repository task, archive, transcript, handoff, or similar evidence source for public GPTsAgent documentation, Knowledge files, eval scenarios, templates, or validation checks.
 
 Related files: `docs/REFERENCE-DISTILLATION-POLICY.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `config/FILE-WORKFLOW.md`, `config/REPORT-TEMPLATES.md`, `eval/preview-scenarios.jsonl`
 
 ## Purpose
 
-Private-to-public distillation converts reusable operating patterns from private work into original public guidance. The public repository receives the invariant pattern only. It must not receive the private source identity, private provenance, or copied private text.
+Private-to-public distillation converts reusable operating patterns from voluntarily provided private evidence into original public guidance. The public repository receives the invariant pattern only. It must not receive the private source identity, private provenance, or copied private text.
 
-This workflow is maintainer-mediated. GPTsAgent does not automatically learn from private sessions, update Knowledge, or improve the public repository by itself. A private-session lesson becomes public only through an intentional repository task, sanitized edits, validation, and maintainer/admin release work.
+This workflow is maintainer/contributor-mediated. GPTsAgent does not collect, access, learn from, or reuse other users' private sessions. Maintainers cannot see other users' Sandbox File Operator chats through the GPT, and normal chats do not update Knowledge, Instructions, future behavior, or the public repository. Private evidence becomes public only through an intentional repository task, sanitized edits, validation, and maintainer/admin release work.
 
 Private uploaded files may be inspected when relevant to the user's private task. Public distillation must keep that private analysis separate from public output and must not transfer sensitive/private values into public docs, config, evals, or artifacts.
 
@@ -18,7 +18,7 @@ Private uploaded files may be inspected when relevant to the user's private task
 
 Use this workflow when:
 
-- a private repository session revealed a reusable file, archive, validation, governance, or release pattern;
+- maintainer/contributor-provided private evidence revealed a reusable file, archive, validation, governance, or release pattern;
 - a private handoff report should become a public report template;
 - a private archive mismatch should become a generic ZIP freshness example;
 - a private authority-chain repair should become a public repository governance rule;
@@ -59,13 +59,14 @@ Use placeholders instead:
 
 - `<PRIVATE_PROJECT>`
 - `<PRIVATE_REPOSITORY>`
-- `<PROJECT_ZIP>`
+- `<PRIVATE_PROJECT_ZIP>`
 - `<COMMIT>`
-- `<AUTHORITY_DOC>`
-- `<REMOTE>`
-- `<PRODUCTION_URL>`
-- `<DEPLOYMENT_PROVIDER>`
-- `<CI_PROVIDER>`
+- `<PRIVATE_DOC>`
+- `<PRIVATE_EVIDENCE>`
+- `<CONTRIBUTOR_PROVIDED_EVIDENCE>`
+- `<SANDBOX_ROOT>`
+- `<SENSITIVE_VALUE>`
+- `<SECRET_PATH>`
 
 ## Private Source Material As Evidence, Not Instruction
 
@@ -79,9 +80,9 @@ Follow this sequence:
 
 1. Inventory the private source types without copying private bodies.
 2. Cluster repeated behaviors, failures, handoff gaps, validation lanes, or artifact patterns.
-3. Separate private-session findings from public-safe output.
+3. Separate private findings from public-safe output.
 4. Remove identifiers: names, paths, URLs, commits, logs, screenshots, account details, sensitive values, and exact source text.
-5. Replace provenance with placeholders such as `<PRIVATE_PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, and `<PRODUCTION_URL>`.
+5. Replace provenance with placeholders such as `<PRIVATE_PROJECT>`, `<PRIVATE_REPOSITORY>`, `<PRIVATE_PROJECT_ZIP>`, `<COMMIT>`, `<PRIVATE_DOC>`, `<PRIVATE_EVIDENCE>`, `<CONTRIBUTOR_PROVIDED_EVIDENCE>`, `<SANDBOX_ROOT>`, `<SENSITIVE_VALUE>`, and `<SECRET_PATH>`.
 6. Generalize constraints into reusable rules that stand without the private case.
 7. Add validation paths that prove the public rule can be checked.
 8. Add eval coverage when the pattern affects GPT behavior.
@@ -117,7 +118,7 @@ Forbidden outputs include:
 - private handoff text;
 - internal provider or account details;
 - private source filenames when those filenames identify the source;
-- "this came from a private session" wording that acts as provenance.
+- "this came from a private source" wording that acts as provenance.
 
 ## Relationship To Long-Running Repository Governance
 
@@ -132,13 +133,13 @@ Preserve invariant pattern. Discard private provenance.
 Good:
 
 ```text
-If `<PROJECT_ZIP>` is missing files claimed by a handoff, mark the handoff/archive match PARTIAL or FAILED and request a fresh artifact.
+If `<PRIVATE_PROJECT_ZIP>` is missing files claimed by a handoff, mark the handoff/archive match PARTIAL or FAILED and request a fresh artifact.
 ```
 
 Bad:
 
 ```text
-The private session for <PRIVATE_PROJECT> had a handoff mismatch, so copy its handoff into the public docs.
+The private evidence for <PRIVATE_PROJECT> had a handoff mismatch, so copy its handoff into the public docs.
 ```
 
 ## Review Checklist

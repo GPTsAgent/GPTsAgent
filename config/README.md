@@ -22,7 +22,7 @@ This is a static GPT Builder configuration package, not a user-updatable runtime
 
 Users cannot update the 20 Knowledge files or the system Instructions from inside a GPT conversation. Package changes require a reviewed repository update, regenerated Instructions, refreshed Knowledge upload, and Preview validation.
 
-The package does not automatically learn from user sessions, update its Knowledge, or improve the public repository by itself. Any public improvement based on a private session must be an intentional maintainer/admin task with private details removed.
+The package does not collect, access, learn from, or reuse other users' private sessions, and maintainers cannot see other users' chats through the GPT. Normal chats do not update Knowledge, Instructions, future behavior, or the public repository. Any public improvement based on private material must come from voluntarily provided maintainer/contributor evidence in an intentional reviewed task with private details removed.
 
 ## Who It Is For
 

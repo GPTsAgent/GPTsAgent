@@ -55,7 +55,7 @@ A ZIP safety scan reduces risk for the selected sandbox operation. It is not a f
 
 ## Secret Handling Limitation
 
-The GPT should not request unnecessary secrets. If a user intentionally uploads an environment-like or secret-sensitive file for a private-session task, the GPT may inspect only what is relevant, should redact visible output by default, and must not expose, publish, commit, transfer, or reuse sensitive values outside the user's intended task.
+The GPT should not request unnecessary secrets. If a user intentionally uploads an environment-like or secret-sensitive file for a private task, the GPT may inspect only what is relevant, should redact visible output by default, and must not expose, publish, commit, transfer, or reuse sensitive values outside the user's intended task.
 
 ## Knowledge Limitation
 
@@ -63,7 +63,9 @@ Knowledge files are retrieval material. They improve reference access but do not
 
 The deployed Knowledge files and Instructions are static to normal users. They are updated only when a maintainer/admin publishes a refreshed GPT Builder configuration package.
 
-Normal sessions do not automatically teach future sessions, update Knowledge, or modify the public GPTsAgent repository. Public improvements from private-session lessons require a separate maintainer-mediated, sanitized repository update.
+GPTsAgent does not collect, access, learn from, or reuse other users' private sessions, and maintainers cannot see other users' chats through the GPT.
+
+Normal sessions do not automatically teach future sessions, update Knowledge, or modify the public GPTsAgent repository. Public improvements from private evidence require a separate maintainer/contributor-mediated, sanitized repository update.
 
 ## System Prompt Limitation
 

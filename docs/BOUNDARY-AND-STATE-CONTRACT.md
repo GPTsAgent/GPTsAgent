@@ -14,7 +14,7 @@ Every file must belong to exactly one public repository zone. If a new file does
 
 The public GPT consumes this repository as a static Builder package. End users can supply prompts, uploads, and scoped connected sources, but they do not mutate `config/` or `instructions/` from inside ChatGPT.com. Package changes happen through maintainer/admin releases.
 
-Normal GPT sessions do not automatically update Knowledge, teach future sessions, or modify this public repository. Private-session lessons enter public zones only through intentional sanitized repository edits.
+Normal GPT sessions do not automatically update Knowledge, teach future sessions, or modify this public repository. GPTsAgent does not collect, access, learn from, or reuse other users' private sessions, and maintainers cannot see other users' chats through the GPT. Maintainer/contributor-provided private evidence enters public zones only through intentional sanitized repository edits.
 
 ## Zone Matrix
 
@@ -28,8 +28,8 @@ Normal GPT sessions do not automatically update Knowledge, teach future sessions
 | GitHub community | `.github/` | Templates, labels, CODEOWNERS placeholder, Dependabot, and CI. | Public contribution and validation surfaces. | Private coordination, secrets, maintainer-only logs. |
 | Release artifacts | `dist/` | Generated ZIP, checksum, and release manifest. | Output from `scripts/build_release_zip.py`. | Source of truth edits, hand-written docs, private reference material. |
 | Local generated state | `__pycache__/`, `.release/`, caches | Tool byproducts. | None as source material. | Public docs, Knowledge, secrets, release evidence. |
-| Private references | Outside repo or temporary workspace | Pattern-only evidence supplied by a maintainer or user. | None directly. | Names, paths, copied text, logs, examples, provenance. |
-| Private session evidence | Outside repo or temporary workspace | Pattern-only evidence from a private repository session, handoff, archive, or transcript. | None directly. | Session provenance, private identifiers, copied handoff text, logs, screenshots, commits, provider/account details. |
+| Private references | Outside repo or temporary workspace | Pattern-only evidence supplied by a maintainer or contributor. | None directly. | Names, paths, copied text, logs, examples, provenance. |
+| Private evidence | Outside repo or temporary workspace | Voluntarily supplied pattern-only evidence from a repository task, handoff, archive, transcript, or similar source. | None directly. | Private provenance, private identifiers, copied handoff text, logs, screenshots, commits, provider/account details. |
 
 ## Write Rules
 
@@ -55,11 +55,11 @@ Treat evidence sources separately:
 - old validation reports are historical evidence;
 - generated release artifacts are candidate output until validated;
 - private references are pattern-only evidence;
-- private session state is not public repository truth;
+- private session state is not public repository truth and is not visible to maintainers through the GPT;
 - uploaded private files may be inspected for the user's private task, but sensitive/private values must not move into public zones;
 - user claims and AI answers are context, not proof.
 
-Do not average contradictions. Prefer current files, validator output, release manifests, and explicit maintainer decisions over older prose. If private session material suggests a useful rule, route it through `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` before it enters a public zone.
+Do not average contradictions. Prefer current files, validator output, release manifests, and explicit maintainer decisions over older prose. If voluntarily provided private evidence suggests a useful rule, route it through `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` before it enters a public zone.
 
 For long-running repository handoffs, follow `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md` before accepting archive freshness, remote authority, CI status, deployment status, or production status as `PASS`.
 

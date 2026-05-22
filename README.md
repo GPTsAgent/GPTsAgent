@@ -8,7 +8,7 @@ Current package version: `v0.3.1`.
 
 This repository is a public pilot. It is intended to be cloneable, reviewable, and easy for contributors to improve without confusing it with a private host-level project.
 
-The current operating model includes response shape discipline, long-running repository governance, and private-to-public distillation: concise direct answers for simple or prompt-only requests, handoff/archive reconciliation, authority-chain checks, stale metadata handling, CI/platform limitation classification, production-smoke evidence separation, bounded deep-update decomposition, and public-safe extraction of reusable patterns from private work.
+The current operating model includes response shape discipline, long-running repository governance, and private-evidence-to-public distillation: concise direct answers for simple or prompt-only requests, handoff/archive reconciliation, authority-chain checks, stale metadata handling, CI/platform limitation classification, production-smoke evidence separation, bounded deep-update decomposition, and public-safe extraction of reusable patterns from maintainer/contributor-provided private evidence.
 
 ## One-Click Download
 
@@ -64,7 +64,9 @@ From the user's perspective, the deployed GPT is a static configuration package.
 
 End users do not edit those 20 files from inside the GPT session. When behavior needs to change, the maintainer updates the repository package, regenerates the Instructions export, and publishes a new reviewed release.
 
-Sandbox File Operator does not automatically learn from user sessions, update its Knowledge, or improve this public repository by itself. A maintainer or authorized agent may intentionally turn a private-session lesson into a public-safe repository change, but only as a separate reviewed task with private details removed.
+Sandbox File Operator does not collect, access, learn from, or reuse other users' private sessions. GPTsAgent maintainers cannot see other users' Sandbox File Operator chats through the GPT.
+
+Normal chats do not update Knowledge, Instructions, future behavior, or this public repository. A maintainer or contributor may intentionally use voluntarily provided private evidence for a public-safe repository change, but only as a separate reviewed task with private details removed.
 
 ## Community
 

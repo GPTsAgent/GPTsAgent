@@ -33,7 +33,7 @@ Do not upload:
 
 - secrets;
 - private keys;
-- `.env` files unless they are necessary for the private-session task and you understand values should be redacted in visible output;
+- `.env` files unless they are necessary for the private task and you understand values should be redacted in visible output;
 - production credentials;
 - customer data you are not authorized to share;
 - private logs with tokens;

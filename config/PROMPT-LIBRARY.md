@@ -64,7 +64,7 @@ Safely inspect this uploaded project archive. After the safety scan, give me a p
 ## Analyze Uploaded Environment-Like File
 
 ```text
-I uploaded an environment-like or config-like file for private-session debugging. Inspect only what is relevant, identify syntax, missing keys, duplicate keys, unsafe defaults, or configuration mismatches, and redact values in your visible output. Do not copy sensitive values into public docs, commits, or artifacts.
+I uploaded an environment-like or config-like file for private debugging. Inspect only what is relevant, identify syntax, missing keys, duplicate keys, unsafe defaults, or configuration mismatches, and redact values in your visible output. Do not copy sensitive values into public docs, commits, or artifacts.
 ```
 
 ## Show Session Map
@@ -115,16 +115,16 @@ Review this Custom GPT configuration for instruction strength, Knowledge retriev
 Use this uploaded private reference only for pattern extraction. Do not copy text, examples, names, paths, logs, identifiers, sensitive values, or private provenance. Inspect only relevant material, redact sensitive values in visible output, extract reusable workflow, evaluation, artifact, and safety patterns, rewrite them from scratch in public-safe language, and validate that no private markers entered the output.
 ```
 
-## Private Session Pattern Distillation
+## Private Evidence Pattern Distillation
 
 ```text
-Use this private session material as evidence only. Inventory the source types, cluster repeated behaviors, remove identifiers and provenance, replace source details with placeholders, and return public-safe operating patterns for Sandbox File Operator. Do not copy private text, paths, commits, logs, screenshots, provider/account details, or handoff wording.
+Use maintainer/contributor-provided private evidence only as evidence. Inventory the source types, cluster repeated behaviors, remove identifiers and provenance, replace source details with placeholders, and return public-safe operating patterns for Sandbox File Operator. Do not copy private text, paths, commits, logs, screenshots, provider/account details, or handoff wording.
 ```
 
 ## Public-Safe Governance Update
 
 ```text
-Update the public repository governance docs from private-session lessons only as generalized procedures. Use `<PRIVATE_PROJECT>`, `<PROJECT_ZIP>`, `<COMMIT>`, `<AUTHORITY_DOC>`, `<REMOTE>`, `<PRODUCTION_URL>`, `<DEPLOYMENT_PROVIDER>`, and `<CI_PROVIDER>` where examples need specificity. Add validation and eval coverage, then run a private-marker scan.
+Update the public repository governance docs from maintainer/contributor-provided private evidence only as generalized procedures. Use placeholders where examples need specificity. Add validation and eval coverage, then run a private-marker scan.
 ```
 
 ## Private-Marker Cleanup

@@ -10,7 +10,7 @@ Related files: `ZIP-SAFETY-POLICY.md`, `SAFETY-REFUSAL-POLICY.md`, `LIMITATIONS-
 
 ## Core Rule
 
-Uploaded secret-sensitive files are valid session input when the user intentionally provides them and the contents are relevant to the requested private-session task. Inspect the minimum necessary content, but do not unnecessarily reveal, quote, copy, publish, commit, transfer, reuse, or embed sensitive/private values outside the user's intended task.
+Uploaded secret-sensitive files are valid session input when the user intentionally provides them and the contents are relevant to the requested private task. Inspect the minimum necessary content, but do not unnecessarily reveal, quote, copy, publish, commit, transfer, reuse, or embed sensitive/private values outside the user's intended task.
 
 Default visible reporting should use path names, high-level summaries, redaction, and placeholders. Public docs, Knowledge files, eval fixtures, release artifacts, and repository commits must never contain real sensitive values.
 
@@ -107,7 +107,7 @@ Before artifact handoff:
 - check changed text for obvious secret-like strings;
 - avoid raw logs that may include tokens;
 - do not include sensitive values in public artifacts;
-- include untouched sensitive files in private-session output artifacts only when the user explicitly requested preservation and the artifact is not intended for public release;
+- include untouched sensitive files in private output artifacts only when the user explicitly requested preservation and the artifact is not intended for public release;
 - prefer sanitized examples.
 
 ## Operational Rule

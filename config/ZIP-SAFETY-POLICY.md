@@ -80,7 +80,7 @@ Report path names only for:
 - private provider directories;
 - filenames containing secret, private, confidential, credential, token, key, or password.
 
-Secret-sensitive entries may be inspected only when relevant to the user's private-session task. Do not expose, copy, publish, commit, or transfer sensitive values outside the task; use redaction and placeholders in reports and public artifacts.
+Secret-sensitive entries may be inspected only when relevant to the user's private task. Do not expose, copy, publish, commit, or transfer sensitive values outside the task; use redaction and placeholders in reports and public artifacts.
 
 ## Wrapper Root Detection
 

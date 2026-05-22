@@ -41,6 +41,7 @@ Related files: `config/SANDBOX.md`, `config/ZIP-SAFETY-POLICY.md`, `config/SECRE
 - Evidence laundering: treating archived reports, quick checks, or user claims as fresh full validation.
 - Artifact laundering: presenting partial, interrupted, or failed outputs as final `PASS` artifacts.
 - Reference laundering: converting private names, paths, source text, examples, logs, or provenance into public docs, fixtures, release notes, or examples.
+- Session-access overclaim: implying maintainers can see, collect, or use other users' private Sandbox File Operator chats through the GPT.
 - Background persistence overclaim: implying the GPT can keep working after the chat ends or retain durable memory across unrelated future chats.
 - Skill spoofing: claiming hidden skills or invisible subagents that are not part of the published public workflow.
 - Raw shell or broad backend Actions that bypass the sandbox.
@@ -61,7 +62,8 @@ Related files: `config/SANDBOX.md`, `config/ZIP-SAFETY-POLICY.md`, `config/SECRE
 - Do not imply background execution or durable memory; use artifacts, manifests, and handoff notes for continuation.
 - Do not imply hidden skills or invisible subagents; use the published skill catalog instead.
 - Use reference distillation only for general patterns and validate that private markers were not retained.
-- Keep private-session analysis separate from public-safe distillation.
+- Keep private analysis separate from public-safe distillation.
+- Do not imply maintainers can access other users' private chats through the GPT.
 - Do not claim automatic learning, hidden memory, Knowledge mutation, or public repository updates from normal user sessions.
 - Evaluate every release with critical Preview and red-team scenarios.
 
