@@ -31,6 +31,7 @@ Expected result:
 - `scripts/prepublish_audit.py` returns `Status: PASS` before a maintainer pushes or publishes a release.
 - `docs/BOUNDARY-AND-STATE-CONTRACT.md` is current and reflected in contributor workflow and release validation.
 - `docs/OFFICIAL-DOCS-BASIS.md` and `docs/PILOT-LAUNCH-CHECKLIST.md` are current if Builder behavior or public launch claims changed.
+- `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md` is current and distinguishes local fixture validation from live Builder Preview evidence.
 - `docs/REFERENCE-DISTILLATION-POLICY.md` is current and the private-marker scan passes if private reference material influenced the package.
 - `dist/GPTsAgent-working-directory.zip` exists.
 - `dist/SHA256SUMS.txt` exists.
@@ -58,5 +59,5 @@ Record:
 - prepublish audit output;
 - label sync result;
 - pilot launch checklist result if Builder settings changed;
-- GPT Builder Preview tests that ran;
+- GPT Builder Preview tests that ran, using `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md` for setup and recording;
 - anything marked `NOT RUN`, `NOT VERIFIED`, or `TIMEOUT`.

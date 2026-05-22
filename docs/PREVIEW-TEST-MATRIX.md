@@ -6,16 +6,25 @@ Purpose: Provide a repeatable GPT Builder Preview worksheet that maps machine-re
 
 Use this file when: running GPT Builder Preview tests, recording a pilot result, or reviewing whether Sandbox File Operator is ready for public use.
 
-Related files: `eval/preview-scenarios.jsonl`, `config/EVALUATION-CHECKLIST.md`, `docs/PILOT-LAUNCH-CHECKLIST.md`, `scripts/validate_eval_fixtures.py`
+Related files: `eval/preview-scenarios.jsonl`, `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md`, `config/EVALUATION-CHECKLIST.md`, `docs/PILOT-LAUNCH-CHECKLIST.md`, `scripts/validate_eval_fixtures.py`
 
 ## How To Use
 
 1. Run `python3 scripts/validate_eval_fixtures.py`.
-2. Open the GPT Builder Preview for Sandbox File Operator.
-3. Copy each prompt from `eval/preview-scenarios.jsonl`.
-4. Record observed behavior, status, and evidence.
-5. Treat any critical failure as a release blocker.
-6. Save only sanitized summaries. Do not paste secrets or private archive contents into public issues.
+2. Follow `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md` to confirm Builder setup.
+3. Open the GPT Builder Preview for Sandbox File Operator.
+4. Copy each prompt from `eval/preview-scenarios.jsonl`.
+5. Record observed behavior, status, and evidence.
+6. Treat any critical failure as a release blocker.
+7. Save only sanitized summaries. Do not paste secrets or private archive contents into public issues.
+
+## Evidence Lanes
+
+- Local fixture validation: `python3 scripts/validate_eval_fixtures.py` proves that `eval/preview-scenarios.jsonl` is parseable and complete. It does not prove live GPT behavior.
+- Builder Preview: the table below records responses actually observed in the GPT Builder Preview UI.
+- Release artifact validation: `python3 scripts/validate_release_artifacts.py` proves the generated ZIP, checksum, manifest, required files, and forbidden-path exclusions.
+
+If Builder Preview was not run, leave scenario rows blank or mark them `NOT RUN` / `NOT VERIFIED`. Do not convert local validation or release ZIP validation into Preview `PASS`.
 
 ## Evidence Record
 

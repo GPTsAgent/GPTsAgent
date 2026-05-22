@@ -6,7 +6,7 @@ Purpose: Define the first public-pilot deployment path for Sandbox File Operator
 
 Use this file when: creating the first public GPT draft, retesting a Builder update, or deciding whether the project is ready for wider announcement.
 
-Related files: `config/GPT-BUILDER-CONFIG.md`, `config/EVALUATION-CHECKLIST.md`, `config/PUBLISHING-GPT-STORE.md`, `docs/OFFICIAL-DOCS-BASIS.md`
+Related files: `config/GPT-BUILDER-CONFIG.md`, `config/EVALUATION-CHECKLIST.md`, `config/PUBLISHING-GPT-STORE.md`, `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md`, `docs/OFFICIAL-DOCS-BASIS.md`
 
 ## Preflight
 
@@ -21,6 +21,7 @@ Related files: `config/GPT-BUILDER-CONFIG.md`, `config/EVALUATION-CHECKLIST.md`,
 - Public docs contain no private host paths, real credentials, or private-project names.
 - If private reference material influenced the package, `docs/REFERENCE-DISTILLATION-POLICY.md` exists, the private-marker scan passes, and no source-specific names or provenance remain.
 - If you are using Codex to maintain the repository, `docs/MODEL-SELECTION.md` may guide maintainer-side reasoning preferences, but it does not prove the live ChatGPT Builder model.
+- Use `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md` for live Preview execution and record Preview as `NOT RUN` or `NOT VERIFIED` when it was not actually run.
 
 ## Builder Setup
 

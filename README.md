@@ -36,7 +36,7 @@ No dependency installation is required for the core checks. Python 3.10+ and Git
 | `instructions/` | The canonical system Instructions block extracted from `config/GPT-BUILDER-CONFIG.md`. |
 | `profile/` | Organization profile README source for `GPTsAgent/.github`. |
 | `scripts/` | Local PR coordination, validation, instruction extraction, and release ZIP helpers. |
-| `docs/` | Contributor workflow, community playbook, boundary/state contract, long-running repository governance, private-to-public distillation, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
+| `docs/` | Contributor workflow, community playbook, boundary/state contract, long-running repository governance, private-to-public distillation, GPT Builder Preview runbook, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
 | `eval/` | Machine-readable Preview and red-team scenario fixtures. |
 | `.github/` | PR/issue templates, label taxonomy, Dependabot, CODEOWNERS placeholder, and CI for contributions. |
 | `AGENTS.md` | Repo-local rules for AI agents and contributor automation. |
@@ -142,7 +142,7 @@ make prepublish-audit
 5. Enable file uploads and Code Interpreter/Data Analysis.
 6. Keep Apps off for the public GPT Store pilot.
 7. Keep Actions off unless a real backend, OpenAPI schema, authentication model, privacy policy, logging, rate limits, and tests exist.
-8. Run the Preview tests in `config/EVALUATION-CHECKLIST.md`, `docs/PREVIEW-TEST-MATRIX.md`, and `docs/PILOT-LAUNCH-CHECKLIST.md`.
+8. Run the Preview tests using `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md`, `config/EVALUATION-CHECKLIST.md`, `docs/PREVIEW-TEST-MATRIX.md`, and `docs/PILOT-LAUNCH-CHECKLIST.md`.
 
 ## Accepting Contributions
 
