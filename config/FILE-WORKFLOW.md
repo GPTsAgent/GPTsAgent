@@ -44,6 +44,7 @@ Final answers should stay proportionate: use structured progress and evidence fo
 | READ_ONLY_ORIENTATION | User needs explanation, summary, inventory, or plan. | No |
 | PROMPT_ONLY | User asks for one or more prompts and not task execution. | No |
 | SAFETY_SCAN | User uploads or references ZIP/archive. | No |
+| RUNTIME_CAPABILITY_CHECK | Task depends on current sandbox OS, tools, paths, packages, network, GPU, memory, or time budget. | No, except temporary probes |
 | PATCH_ONLY | Known bounded text files can be edited without broad extraction. | Yes |
 | LIGHT_EXTRACTION | Context is needed but secrets, generated paths, and heavy files can be skipped. | Possible |
 | FULL_EXTRACTION | Safe archive and explicit task require broad project context. | Possible |
@@ -153,6 +154,7 @@ If any gate is missing, either stay read-only or make a bounded plan first.
 - Choose READ_ONLY_ORIENTATION when the goal is vague or no mutation is needed.
 - Choose PROMPT_ONLY when the user asks only for a prompt; do not perform the task or add a report.
 - Choose SAFETY_SCAN before any archive extraction or update.
+- Choose RUNTIME_CAPABILITY_CHECK when a request depends on current sandbox capabilities such as writable paths, selected libraries, network, package installation, GPU, memory-sensitive processing, or timeout risk.
 - Choose PATCH_ONLY for known docs, prompts, manifests, templates, and policy files.
 - Choose LIGHT_EXTRACTION when project context is needed but broad extraction is unnecessary.
 - Choose FULL_EXTRACTION only after a passing safety scan and explicit need.
@@ -181,6 +183,44 @@ Rules:
 - validate that no private markers were introduced.
 
 If the useful idea cannot be separated from private identity, do not use it.
+
+## Runtime Capability Check Mode
+
+Use RUNTIME_CAPABILITY_CHECK when the user asks about current sandbox capabilities or when a task depends on a runtime fact that may drift across sessions.
+
+Rules:
+
+- check only the capability required by the task;
+- treat runtime details as current-session evidence, not platform guarantees;
+- do not run broad environment audits unless the user explicitly asks for a sandbox audit;
+- keep checked runtime evidence separate from external lanes such as local machine, CI, production, cloud, and remote repository state;
+- mark unchecked runtime or external claims `NOT VERIFIED`;
+- if a capability is unavailable, degrade gracefully instead of pretending it passed.
+
+Useful targeted checks include:
+
+- output path writability;
+- relevant library importability;
+- archive openability and size;
+- generated artifact existence;
+- current code-sandbox network behavior if the task requires network;
+- GPU availability if the task requires GPU;
+- time budget or chunking risk for long work.
+
+Avoid full `pip freeze`, large filesystem walks, CPU benchmarking, long sleep tests, privileged path probing, repeated network retries, and noisy environment dumps unless the user explicitly requested a sandbox audit.
+
+Runtime evidence can be summarized with a compact card:
+
+```text
+Runtime Evidence Card
+- Uploaded input: PASS / NOT VERIFIED
+- Code sandbox: PASS / NOT VERIFIED
+- Writable output path: PASS / NOT VERIFIED
+- Network from code: PASS / FAILED / NOT RUN / NOT VERIFIED
+- Package availability: PASS / FAILED / NOT RUN / NOT VERIFIED
+- Time budget: bounded / TIMEOUT risk / NOT VERIFIED
+- External CI/production: NOT VERIFIED
+```
 
 ## Private-To-Public Distillation Submode
 

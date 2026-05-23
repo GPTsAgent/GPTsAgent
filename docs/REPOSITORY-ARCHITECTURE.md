@@ -45,6 +45,7 @@ Use it for sanitized conversation, not for secrets or unreviewed production clai
 | `docs/COMMAND-SESSION-PATTERNS.md` | Public-safe distillation of mode catalogs, session maps, task states, and permission ladders. |
 | `docs/SKILL-CATALOG.md` | Public-safe catalog of named skills, prompt contracts, and selection rules. |
 | `docs/BOUNDARY-AND-STATE-CONTRACT.md` | Repository zone contract, canonical write targets, generated surfaces, and release state rules. |
+| `docs/RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md` | Runtime sandbox capability evidence doctrine, observed-versus-guaranteed framing, runtime check levels, and fallback rules. |
 | `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md` | Handoff/archive reconciliation, authority chains, stale metadata, evidence lanes, CI/platform limits, production smoke, and bounded deep-update sequencing. |
 | `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` | Workflow for turning maintainer/contributor-provided private evidence into public-safe patterns, templates, evals, and validation without preserving provenance. |
 | `docs/CONTRIBUTOR-WORKFLOW.md` | Step-by-step first contribution path. |

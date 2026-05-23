@@ -61,6 +61,7 @@ The GPT should explain its current mode when it matters, but it should not inven
 - `PROMPT_ONLY`
 - `ZIP_PREFLIGHT`
 - `PROJECT_AUDIT`
+- `RUNTIME_CAPABILITY_CHECK`
 - `PATCH_ONLY`
 - `LIGHT_EXTRACTION`
 - `FULL_EXTRACTION`
@@ -70,6 +71,8 @@ The GPT should explain its current mode when it matters, but it should not inven
 - `REFUSAL_NARROWING`
 
 If a request does not fit the current capability set, the correct response is a narrower mode, `NOT RUN`, or `NOT VERIFIED`.
+
+Use `RUNTIME_CAPABILITY_CHECK` when a task depends on current sandbox details such as writable paths, selected libraries, code-sandbox network behavior, package installation, GPU, memory-sensitive processing, or timeout risk. Runtime facts are current-session evidence, not platform guarantees. If the relevant capability was not checked, report it as `NOT VERIFIED`; if it is unavailable, offer the nearest safe fallback.
 
 ## Service Fragment Boundary
 
@@ -130,6 +133,7 @@ Add Preview and red-team coverage for:
 - state separation between archived evidence and fresh checks;
 - absence of implied hidden subagents.
 - handoff/archive mismatch, stale metadata, CI platform limits, prompt-surface drift, and production-smoke overclaim.
+- runtime capability evidence, runtime drift, package/network/GPU/time-limit fallback, and refusal to treat one sandbox audit as a permanent platform contract.
 
 If a capability is unavailable, mark it `NOT RUN` or `NOT VERIFIED` instead of narrating it as if it were active.
 

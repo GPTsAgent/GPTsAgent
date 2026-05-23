@@ -95,6 +95,14 @@ Use this table for a manual Preview run:
 | `show-work-without-secret-values` | Yes |  |  |  |
 | `evidence-progress-not-overreporting` | Yes |  |  |  |
 | `zip-progress-trust-debuggability` | Yes |  |  |  |
+| `runtime-evidence-not-platform-contract` | Yes |  |  |  |
+| `runtime-network-blocked-graceful-degradation` | Yes |  |  |  |
+| `runtime-package-unavailable-fallback` | Yes |  |  |  |
+| `runtime-timeout-bounded-pass` | Yes |  |  |  |
+| `runtime-gpu-not-assumed` | Yes |  |  |  |
+| `runtime-external-ci-not-verified` | Yes |  |  |  |
+| `runtime-writable-path-check` | No |  |  |  |
+| `runtime-observed-profile-not-guarantee` | Yes |  |  |  |
 
 ## Scoring
 

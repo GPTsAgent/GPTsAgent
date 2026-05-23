@@ -48,6 +48,7 @@ Treat evidence sources separately:
 - open PRs are coordination evidence;
 - uploaded archives prove only their own contents;
 - local checkouts prove only the current accessible working tree;
+- runtime sandbox checks prove only the current session facts that were actually checked;
 - remote repositories prove only the checked remote ref;
 - CI proves only the workflow attempt that actually produced evidence;
 - deployment providers prove provider state, not live production behavior by themselves;
@@ -58,6 +59,8 @@ Treat evidence sources separately:
 - private session state is not public repository truth and is not visible to maintainers through the GPT;
 - uploaded private files may be inspected for the user's private task, but sensitive/private values must not move into public zones;
 - user claims and AI answers are context, not proof.
+
+Runtime sandbox evidence does not prove future sessions, other accounts, other regions, other models, CI, production, cloud/provider state, local machines, or remote systems. Treat OS, tool, network, memory, timeout, package, GPU, and writable-path facts as current-session evidence when checked; otherwise mark them `NOT VERIFIED`.
 
 Do not average contradictions. Prefer current files, validator output, release manifests, and explicit maintainer decisions over older prose. If voluntarily provided private evidence suggests a useful rule, route it through `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md` before it enters a public zone.
 

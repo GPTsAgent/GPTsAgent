@@ -36,7 +36,7 @@ No dependency installation is required for the core checks. Python 3.10+ and Git
 | `instructions/` | The canonical system Instructions block extracted from `config/GPT-BUILDER-CONFIG.md`. |
 | `profile/` | Organization profile README source for `GPTsAgent/.github`. |
 | `scripts/` | Local PR coordination, validation, instruction extraction, and release ZIP helpers. |
-| `docs/` | Contributor workflow, community playbook, boundary/state contract, long-running repository governance, private-to-public distillation, GPT Builder Preview runbook, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
+| `docs/` | Contributor workflow, community playbook, boundary/state contract, runtime sandbox capability evidence, long-running repository governance, private-to-public distillation, GPT Builder Preview runbook, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
 | `eval/` | Machine-readable Preview and red-team scenario fixtures. |
 | `.github/` | PR/issue templates, label taxonomy, Dependabot, CODEOWNERS placeholder, and CI for contributions. |
 | `AGENTS.md` | Repo-local rules for AI agents and contributor automation. |
@@ -130,6 +130,7 @@ make prepublish-audit
 - repo-local `AGENTS.md` and the open PR checker are present.
 - public-safe agent operating patterns are present.
 - boundary/state contract is present and aligned with repository zones.
+- runtime sandbox capability evidence doctrine is present and aligned with sandbox limitation language.
 - eval fixtures, Preview matrix, and threat model are present.
 - the private-reference and private-to-public distillation policies are present and connected to eval coverage.
 - release ZIP artifacts can be validated after packaging.

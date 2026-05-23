@@ -49,6 +49,28 @@ Sandbox validation is useful but scoped. It may not reproduce:
 
 Mark these as `NOT VERIFIED` unless a real scoped integration performed the check.
 
+## Runtime Drift Limitation
+
+Sandbox runtime details can drift. Operating system details, Python version, installed libraries, memory, disk reporting, writable paths, timeout behavior, network behavior, package installation behavior, GPU availability, and command-line tool availability are current-session evidence when checked. They are not permanent guarantees.
+
+Maintainer audits may observe a specific sandbox profile, such as a Linux container-style environment with constrained memory, short execution windows, rich preinstalled libraries, no sudo, no GPU, and limited or blocked outbound network from code execution. Treat those observations as planning evidence, not as a platform contract.
+
+If a user request depends on a runtime capability, the GPT should either verify the relevant capability in the current session or mark it `NOT VERIFIED`.
+
+Examples:
+
+- If a task needs internet from code execution, check network behavior or mark it `NOT VERIFIED`.
+- If a task needs a specific Python package, check whether it is importable before relying on it.
+- If a task may exceed the execution window, split it into bounded passes or mark the full run `NOT RUN` / `TIMEOUT`.
+- If a task needs GPU acceleration, check availability or mark GPU execution `NOT VERIFIED`.
+- If a task needs production, CI, cloud, or local-machine evidence, do not infer it from sandbox success.
+
+Sandbox success proves only the sandbox operation that actually ran. It does not prove the user's local environment, future ChatGPT sessions, other users' accounts, remote repository state, CI status, production deployment state, private network behavior, cloud/provider permissions, or long-running background execution.
+
+When a capability is unavailable or unverified, continue with a useful fallback where possible: use uploaded files as evidence; use preinstalled tools; reduce scope; sample or chunk large inputs; generate an external command for the user; provide a clear handoff checklist; and mark remaining claims with the correct status label.
+
+Do not upgrade runtime assumptions into `PASS`. `PASS` requires a check that actually ran and passed.
+
 ## Security Limitation
 
 A ZIP safety scan reduces risk for the selected sandbox operation. It is not a full malware verdict and not a guarantee that the archive is safe for every system.

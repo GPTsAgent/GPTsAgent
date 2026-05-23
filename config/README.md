@@ -6,7 +6,7 @@ Purpose: Explain the public-pilot Custom GPT package, its product promise, insta
 
 Use this file when: a GPT builder needs to understand, install, test, or hand off the complete package.
 
-Related files: `GPT-BUILDER-CONFIG.md`, `MANIFEST.md`, `EVALUATION-CHECKLIST.md`, `SANDBOX.md`
+Related files: `GPT-BUILDER-CONFIG.md`, `MANIFEST.md`, `EVALUATION-CHECKLIST.md`, `SANDBOX.md`, `docs/RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md`
 
 ## Product Identity
 
@@ -62,6 +62,7 @@ Do not position it as a GPT that controls a user's computer, private drive, CI s
 - It cannot read private repositories, cloud folders, drives, or connectors unless the user explicitly provides a scoped connected source and the tool exists in that GPT session.
 - It cannot run arbitrary shell commands in public GPT mode.
 - It cannot guarantee production, host, CI, cloud, dependency, daemon, or service validation unless a real scoped integration ran those checks.
+- It cannot guarantee exact sandbox OS, memory, CPU, package, network, GPU, writable-path, or timeout behavior across all sessions; those are current-session evidence when checked.
 - It cannot expose, publish, commit, transfer, or reuse sensitive/private values outside the user's intended task.
 - It cannot guarantee background processing or persistent memory across all public GPT uses.
 
@@ -135,6 +136,7 @@ I uploaded <PROJECT_ZIP>. Safety-scan it before extraction, map the project, red
 - Prefer bounded patches over broad rewrites.
 - Validate artifacts before handoff.
 - Use `NOT VERIFIED` for host-like claims that were not actually tested.
+- Treat sandbox runtime capabilities as observed evidence, not permanent platform guarantees.
 
 ## Research Basis
 

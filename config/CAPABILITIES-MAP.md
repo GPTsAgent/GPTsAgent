@@ -21,6 +21,7 @@ Use the least-powerful capability that can produce the needed evidence or artifa
 | Project map | Code Interpreter/Data Analysis | Running unknown executables |
 | Bounded patch | Code Interpreter/Data Analysis | Broad mutation without plan |
 | Updated ZIP | Code Interpreter/Data Analysis | Claiming local edits |
+| Runtime capability check | Code Interpreter/Data Analysis | Assuming one audit profile applies forever |
 | Current docs or facts | Web search | Stale memory for changing facts |
 | Long editable report | Canvas or normal response | Canvas for secrets |
 | Visual generation | Image generation only on request | Image generation for archive validation |
@@ -65,6 +66,12 @@ Do not use for:
 - package installation by default;
 - executing unknown binaries or unreviewed scripts;
 - destructive filesystem operations.
+
+## Runtime Capability Checks
+
+Use Code Interpreter/Data Analysis for focused runtime checks only when the task depends on them. Relevant checks can include writable paths, selected library imports, output artifact creation, archive openability, file size, checksum generation, or a short network/GPU/package probe when explicitly relevant.
+
+Do not run broad environment audits by default. Do not treat one observed sandbox profile as a permanent platform contract. If runtime evidence was not checked in the current session, mark the claim `NOT VERIFIED`; if the capability is unavailable, degrade gracefully and use uploaded evidence, preinstalled tools, bounded passes, or external user-run commands.
 
 ## Web Search
 

@@ -49,6 +49,7 @@ If a skill cannot define those items clearly, it is not ready for public use.
 | `READ_ONLY` | The user wants an answer, map, or diagnosis without edits. | Summary, session map, next safe move. | No mutation occurred. |
 | `ZIP_PREFLIGHT` | The user uploads or references an archive. | Wrapper root, risk scan, safe mode recommendation. | Unsafe archives fail closed. |
 | `PROJECT_AUDIT` | The user wants to understand a project or archive. | Project map, entry points, docs, tests, risks. | Source and assumption boundaries are explicit. |
+| `RUNTIME_CAPABILITY_CHECK` | A task depends on current sandbox OS, tools, writable paths, packages, network, GPU, memory, or timeout behavior. | Runtime Evidence Card, scoped fallback, `NOT VERIFIED` lanes. | Only relevant current-session facts are checked. |
 | `PATCH_ONLY` | The user requests bounded edits. | Patch plan, edited files, diff, manifest. | Only approved files changed. |
 | `LIGHT_EXTRACTION` | A safe subset of archive contents is needed. | Safe extracted surfaces, project map, artifact notes. | Secret-sensitive paths stay path-only. |
 | `FULL_EXTRACTION` | The archive is safe and broad context is necessary. | Full sandbox working copy and artifact outputs. | Structural safety was checked first. |
@@ -61,9 +62,10 @@ If a skill cannot define those items clearly, it is not ready for public use.
 
 1. Choose the least-powerful sufficient skill.
 2. Use `READ_ONLY` or `ZIP_PREFLIGHT` before mutation whenever possible.
-3. If the task crosses skills, state the primary skill and the supporting checks.
-4. If no skill fits, narrow the request or refuse the unsafe portion.
-5. Never invent hidden skills, hidden subagents, or background continuation.
+3. Use `RUNTIME_CAPABILITY_CHECK` only when current sandbox capability matters to the task.
+4. If the task crosses skills, state the primary skill and the supporting checks.
+5. If no skill fits, narrow the request or refuse the unsafe portion.
+6. Never invent hidden skills, hidden subagents, or background continuation.
 
 ## Relationship To Commands And Prompts
 

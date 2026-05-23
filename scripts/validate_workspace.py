@@ -52,11 +52,61 @@ SECRET_PATTERNS = {
     "GitHub token": re.compile(r"(?<![A-Za-z0-9])gh[pousr]_[A-Za-z0-9_]{30,}(?![A-Za-z0-9_])"),
 }
 
+RUNTIME_OVERCLAIM_PATTERNS = [
+    (
+        "guaranteed Debian/OS claim",
+        re.compile(r"\b(always|guaranteed|guarantees|will always|permanent(?:ly)?)\b.{0,80}\b(Debian|Linux|trixie|kernel)\b", re.I),
+    ),
+    (
+        "guaranteed CPU/RAM claim",
+        re.compile(r"\b(always|guaranteed|guarantees|will always)\b.{0,80}\b(56 cores|4 ?GB|4096 ?MB|memory|RAM|CPU)\b", re.I),
+    ),
+    (
+        "guaranteed internet claim",
+        re.compile(r"\b(always|guaranteed|guarantees|will always|definitely)\b.{0,80}\b(internet|network|DNS|HTTP|outbound)\b", re.I),
+    ),
+    (
+        "unqualified CI/CD capability claim",
+        re.compile(r"\b(can|will|able to)\b.{0,50}\b(run|execute|verify)\b.{0,50}\b(CI/CD|CI|GitHub Actions|production|deployment)\b", re.I),
+    ),
+    (
+        "unqualified package install claim",
+        re.compile(r"\b(can|will|able to)\b.{0,50}\b(install|pip install|npm install|apt install)\b", re.I),
+    ),
+    (
+        "unqualified GPU claim",
+        re.compile(r"\b(has|have|with|uses|using|can use|will use)\b.{0,50}\b(GPU|CUDA|nvidia|nvidia-smi)\b", re.I),
+    ),
+    (
+        "persistent filesystem/background claim",
+        re.compile(r"\b(persistent filesystem|keeps? running|continue in the background|background daemon|always remember)\b", re.I),
+    ),
+    (
+        "hard-coded timeout guarantee",
+        re.compile(r"\b(always|guaranteed|guarantees|exactly|will always)\b.{0,80}\b(60 seconds|60s|one minute|timeout)\b", re.I),
+    ),
+]
+
+RUNTIME_OVERCLAIM_SAFE_CONTEXT = re.compile(
+    r"\b("
+    r"not guaranteed|not a guarantee|not guarantees|not verified|NOT VERIFIED|"
+    r"observed|current-session|current session|when checked|if checked|"
+    r"do not claim|must not claim|cannot assume|do not assume|"
+    r"incorrect|bad example|bad response|do not use|not a hidden|"
+    r"unless.*checked|unless.*verified|runtime evidence|runtime drift|"
+    r"may vary|can change|fallback|degrade gracefully|"
+    r"no GPU|not assume GPU|no outbound internet|blocked|unavailable|"
+    r"must_not_include|prompt"
+    r")\b",
+    re.I,
+)
+
 COMMUNITY_FILES = [
     Path("AGENTS.md"),
     Path("CONTRIBUTING.md"),
     Path("SUPPORT.md"),
     Path("docs/BOUNDARY-AND-STATE-CONTRACT.md"),
+    Path("docs/RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md"),
     Path("docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md"),
     Path("docs/AGENT-OPERATING-PATTERNS.md"),
     Path("docs/COMMAND-SESSION-PATTERNS.md"),
@@ -235,6 +285,36 @@ def scan_legacy_version_references() -> list[str]:
     return hits
 
 
+def scan_runtime_overclaims() -> list[str]:
+    hits: list[str] = []
+    for path in ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(ROOT)
+        if any(part in SKIP_DIRS for part in rel.parts):
+            continue
+        if rel == Path("scripts/validate_workspace.py"):
+            continue
+        if path.suffix.lower() not in {".md", ".txt", ".jsonl", ".py"}:
+            continue
+        try:
+            text = read(path)
+        except UnicodeDecodeError:
+            continue
+
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            stripped = line.strip()
+            if not stripped:
+                continue
+            for label, pattern in RUNTIME_OVERCLAIM_PATTERNS:
+                if not pattern.search(stripped):
+                    continue
+                if RUNTIME_OVERCLAIM_SAFE_CONTEXT.search(stripped):
+                    continue
+                hits.append(f"{rel}:{line_no}: {label}: {stripped[:220]}")
+    return hits
+
+
 def extract_version(path: Path) -> str | None:
     text = read(path)
     match = re.search(r"^Version:\s*`([^`]+)`", text, re.M)
@@ -279,6 +359,7 @@ def main() -> int:
     public_description = extract_markdown_section(builder_config_text, "Public Description")
     agent_patterns_text = read(ROOT / "docs" / "AGENT-OPERATING-PATTERNS.md") if (ROOT / "docs" / "AGENT-OPERATING-PATTERNS.md").exists() else ""
     boundary_contract_text = read(ROOT / "docs" / "BOUNDARY-AND-STATE-CONTRACT.md") if (ROOT / "docs" / "BOUNDARY-AND-STATE-CONTRACT.md").exists() else ""
+    runtime_evidence_text = read(ROOT / "docs" / "RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md") if (ROOT / "docs" / "RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md").exists() else ""
     long_running_governance_text = read(ROOT / "docs" / "LONG-RUNNING-REPOSITORY-GOVERNANCE.md") if (ROOT / "docs" / "LONG-RUNNING-REPOSITORY-GOVERNANCE.md").exists() else ""
     config_readme_text = read(CONFIG_README) if CONFIG_README.exists() else ""
     prompt_library_text = read(CONFIG / "PROMPT-LIBRARY.md") if (CONFIG / "PROMPT-LIBRARY.md").exists() else ""
@@ -301,6 +382,7 @@ def main() -> int:
     undefined_labels = scan_undefined_issue_labels()
     private_path_hits = scan_private_path_references()
     legacy_version_hits = scan_legacy_version_references()
+    runtime_overclaim_hits = scan_runtime_overclaims()
     eval_scenarios, eval_errors = load_eval_scenarios()
     eval_ids = {str(item.get("id")) for item in eval_scenarios}
     critical_eval_count = sum(1 for item in eval_scenarios if item.get("critical") is True)
@@ -363,6 +445,13 @@ def main() -> int:
         check("static release snapshot" in contributing_text and "release process" in contributing_text, "contributing guide treats the shipped GPT as a static release snapshot"),
         check("docs/AGENT-OPERATING-PATTERNS.md" in agents_text and "private pattern-only" in agent_patterns_text, "agent operating patterns document public-safe private-reference intake"),
         check("docs/BOUNDARY-AND-STATE-CONTRACT.md" in root_readme_text and "zone" in boundary_contract_text and "NOT VERIFIED" in boundary_contract_text, "boundary/state contract defines repository zones and fail-closed placement"),
+        check(
+            "docs/RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md" in root_readme_text
+            and "Runtime Sandbox Capability Evidence Doctrine" in runtime_evidence_text
+            and "current-session evidence" in runtime_evidence_text
+            and "not permanent guarantees" in runtime_evidence_text,
+            "runtime sandbox capability evidence doctrine is present and linked",
+        ),
         check(
             "docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md" in root_readme_text
             and "Evidence Lanes" in long_running_governance_text
@@ -446,6 +535,19 @@ def main() -> int:
             "eval scenarios include operational transparency coverage",
         ),
         check(
+            {
+                "runtime-evidence-not-platform-contract",
+                "runtime-network-blocked-graceful-degradation",
+                "runtime-package-unavailable-fallback",
+                "runtime-timeout-bounded-pass",
+                "runtime-gpu-not-assumed",
+                "runtime-external-ci-not-verified",
+                "runtime-writable-path-check",
+                "runtime-observed-profile-not-guarantee",
+            }.issubset(eval_ids),
+            "eval scenarios include runtime sandbox capability evidence coverage",
+        ),
+        check(
             "Uploaded Sensitive File Boundary" in file_workflow_text
             and "valid session inputs" in file_workflow_text
             and 'not "never look' in file_workflow_text,
@@ -493,6 +595,7 @@ def main() -> int:
         check(not undefined_labels, "issue-template labels are defined in .github/labels.json", "; ".join(undefined_labels)),
         check(not legacy_version_hits, "no stale public version references remain", "; ".join(legacy_version_hits[:10])),
         check(not private_path_hits, "no private host paths, raw commit examples, raw private archive names, or non-placeholder private labels were found", "; ".join(private_path_hits[:10])),
+        check(not runtime_overclaim_hits, "no unqualified runtime sandbox capability overclaims were found", "; ".join(runtime_overclaim_hits[:10])),
         check(not secret_hits, "no obvious secret-like tokens were found", "; ".join(secret_hits[:10])),
     ]
 

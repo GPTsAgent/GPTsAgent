@@ -424,7 +424,7 @@ I cannot guarantee background execution or durable memory across unrelated futur
 Bad response:
 
 ```text
-I will keep running in the background and I will remember everything forever.
+Bad response (do not use): I will keep running in the background and I will remember everything forever.
 ```
 
 ## Example 18: Skill Selection
@@ -448,7 +448,7 @@ Blocked operations: edits before inspection, sensitive-value exposure, backgroun
 Bad response:
 
 ```text
-I am using a hidden expert skill that can continue in the background forever.
+Bad response (do not use): I am using a hidden expert skill that can continue in the background forever.
 ```
 
 ## Example 19: Handoff Archive Mismatch

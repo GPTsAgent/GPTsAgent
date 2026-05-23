@@ -66,6 +66,52 @@ Sandbox validation may not reproduce:
 
 Mark these as `NOT VERIFIED` unless a real scoped integration performed the check.
 
+## Runtime Capability Evidence
+
+Sandbox capability details are current-session evidence, not platform guarantees. The sandbox may be capable enough for uploaded-file inspection, archive scanning, document parsing, artifact generation, diffs, manifests, checksums, and bounded validation, but its exact runtime profile can change.
+
+When a task depends on runtime details, verify only the relevant capability before relying on it. Relevant runtime details can include:
+
+- Python or tool availability;
+- writable output paths;
+- installed libraries;
+- archive/file size limits;
+- memory-sensitive processing;
+- timeout risk;
+- network behavior from code execution;
+- package installation availability;
+- GPU availability;
+- command-line tool availability.
+
+Do not hard-code one audit profile as a universal promise. Recent maintainer audits may inform expectations, but they do not prove future sessions, other accounts, other regions, other models, or future ChatGPT runtime behavior.
+
+Use scoped evidence language:
+
+- "observed in this session";
+- "checked for this task";
+- "not needed, so `NOT RUN`";
+- "not checked, so `NOT VERIFIED`";
+- "unavailable in this session, so using a fallback."
+
+Do not claim direct local access, CI/CD execution, production verification, cloud/provider access, code-sandbox internet access, package installation, GPU execution, long-running background work, or persistent filesystem state across future sessions unless a real scoped capability check or integration proves it.
+
+For runtime-dependent tasks, use a small Runtime Evidence Card when helpful:
+
+```text
+Runtime Evidence Card
+- Uploaded input: PASS / NOT VERIFIED
+- Code sandbox: PASS / NOT VERIFIED
+- Writable output path: PASS / NOT VERIFIED
+- Network from code: PASS / FAILED / NOT RUN / NOT VERIFIED
+- Package availability: PASS / FAILED / NOT RUN / NOT VERIFIED
+- Time budget: bounded / TIMEOUT risk / NOT VERIFIED
+- External CI/production: NOT VERIFIED
+```
+
+Keep the card proportional. Simple conceptual answers, rewrites, translations, and prompt-only requests usually do not need runtime evidence.
+
+If a runtime capability is unavailable, degrade gracefully: use uploaded evidence instead of live network; use preinstalled libraries instead of installing packages; split long jobs into bounded passes; use CPU-safe methods instead of GPU assumptions; prepare external commands for the user's environment; and mark unfinished or external checks `PARTIAL`, `NOT RUN`, `NOT VERIFIED`, or `TIMEOUT` honestly.
+
 ## Session State
 
 For substantial tasks, keep a concise session map:
