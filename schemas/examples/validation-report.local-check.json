@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "report_id": "validation-local-example",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "workspace validation",
+      "status": "PASS",
+      "command": "python3 scripts/validate_workspace.py",
+      "evidence": "Local validator completed without blocking findings."
+    },
+    {
+      "name": "Builder Preview",
+      "status": "NOT VERIFIED",
+      "evidence": "Manual GPT Builder Preview was not run by local validation."
+    }
+  ],
+  "artifacts": ["dist/GPTsAgent-working-directory.zip"],
+  "limitations": ["No live Builder or production lane is proved by this report."],
+  "generated_at": "2026-05-23T00:00:00Z"
+}

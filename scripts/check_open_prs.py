@@ -143,6 +143,20 @@ def local_changed_paths() -> set[str]:
     return paths
 
 
+def is_dependency_workflow_overlap(overlap: list[str], prs: list[PullRequest], pr_file_map: dict[int, list[str]]) -> bool:
+    if not overlap:
+        return False
+    if not all(path.startswith(".github/workflows/") for path in overlap):
+        return False
+    overlap_set = set(overlap)
+    owners = [
+        pr
+        for pr in prs
+        if overlap_set.intersection(pr_file_map.get(pr.number, []))
+    ]
+    return bool(owners) and all(pr.head.startswith("dependabot/github_actions/") for pr in owners)
+
+
 def status_line(overlap: bool, prs: list[PullRequest]) -> str:
     if not prs:
         return "PASS"
@@ -156,6 +170,11 @@ def main() -> int:
     parser.add_argument("--repo", default=detect_repo(), help="GitHub repository in owner/name form")
     parser.add_argument("--base", default="main", help="Base branch to inspect")
     parser.add_argument("--soft", action="store_true", help="Do not exit non-zero on network failure")
+    parser.add_argument(
+        "--allow-dependency-workflow-overlap",
+        action="store_true",
+        help="Report but do not fail when overlap is limited to Dependabot GitHub Actions workflow bumps.",
+    )
     args = parser.parse_args()
 
     try:
@@ -188,7 +207,9 @@ def main() -> int:
     print("# GPTsAgent Open PR Check")
     print(f"Repository: {args.repo}")
     print(f"Base: {args.base}")
-    print(f"Status: {status_line(bool(overlap), prs)}")
+    dependency_workflow_overlap = is_dependency_workflow_overlap(overlap, prs, pr_file_map)
+    allowed_overlap = args.allow_dependency_workflow_overlap and dependency_workflow_overlap
+    print(f"Status: {'PASS' if allowed_overlap else status_line(bool(overlap), prs)}")
     print(f"OPEN_PRS {len(prs)}")
     if not prs:
         print("No open PRs found.")
@@ -219,13 +240,15 @@ def main() -> int:
             print(f"Overlap with local changes: {', '.join(overlap[:12])}")
             if len(overlap) > 12:
                 print(f"Overlap truncated: {len(overlap) - 12} more")
+            if allowed_overlap:
+                print("Allowed overlap: dependency-only GitHub Actions workflow bump PRs")
         else:
             print("Overlap with local changes: none")
     else:
         print("Local changed files: 0")
         print("Overlap with local changes: none")
     print("Rule: If overlap exists, stop or narrow the work before editing.")
-    return 1 if overlap else 0
+    return 0 if allowed_overlap or not overlap else 1
 
 
 if __name__ == "__main__":

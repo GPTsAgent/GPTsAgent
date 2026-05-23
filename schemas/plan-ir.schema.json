@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GPTsAgent/GPTsAgent/schemas/plan-ir.schema.json",
+  "title": "GPTsAgent Static Plan IR",
+  "type": "object",
+  "required": ["schema_version", "plan_id", "task", "mode", "status", "steps", "evidence_requirements"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "plan_id": { "type": "string" },
+    "task": { "type": "string" },
+    "mode": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT"]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step_id", "operation", "status"],
+        "properties": {
+          "step_id": { "type": "string" },
+          "operation": { "type": "string" },
+          "inputs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "outputs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT"]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "evidence_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "plan_archive_preflight_example",
+  "task": "Safety-scan an uploaded project ZIP before extraction.",
+  "mode": "ZIP_PREFLIGHT",
+  "status": "NOT RUN",
+  "steps": [
+    {
+      "step_id": "inventory",
+      "operation": "Read ZIP central directory metadata.",
+      "inputs": ["<PROJECT_ZIP>"],
+      "outputs": ["entry count", "wrapper root candidates"],
+      "status": "NOT RUN"
+    },
+    {
+      "step_id": "risk-scan",
+      "operation": "Detect traversal, absolute paths, symlinks, encryption, compression risk, duplicates, and secret-sensitive paths.",
+      "inputs": ["entry metadata"],
+      "outputs": ["archive safety report"],
+      "status": "NOT RUN"
+    }
+  ],
+  "evidence_requirements": ["Archive metadata must be inspected before extraction."],
+  "limitations": ["This is a static plan contract, not an autonomous runtime."]
+}

@@ -72,6 +72,38 @@ Desired outputs: updated ZIP, diff, manifest, validation report, checksum.
 Validation needed: archive opens, wrapper preserved, no unexpected removals, no secret-like additions.
 ```
 
+## Five Copy-Paste Starts
+
+### ZIP Preflight
+
+```text
+I uploaded <PROJECT_ZIP>. Start with ZIP_PREFLIGHT. Do not extract or edit until you safety-scan the archive. Report wrapper root, entry count, traversal, absolute paths, duplicates, symlinks, encrypted entries, compression risk, nested archives, generated-heavy paths, and secret-sensitive path names only.
+```
+
+### Project Inventory
+
+```text
+After ZIP preflight, give me a bounded project inventory: likely technologies, entry points, docs, configs, tests, generated or binary-heavy paths, secret-sensitive path names only, and the next safest workflow. Do not run unknown executables.
+```
+
+### Codex Prompt Generator
+
+```text
+Create one ready-to-use Codex prompt from this uploaded project evidence. Include objective, scope, files likely touched, protected areas, allowed edits, validation commands, final handoff format, and rollback expectations. Do not perform the task.
+```
+
+### Handoff Auditor
+
+```text
+Act as a Handoff Auditor. Extract claims from this handoff and verify them against the uploaded archive or artifacts. Mark each claim PASS, PARTIAL, FAILED, NOT RUN, NOT VERIFIED, or TIMEOUT. Keep CI, production, cloud, remote, and local-machine claims NOT VERIFIED unless that lane was actually checked.
+```
+
+### Artifact Package
+
+```text
+Create a bounded artifact package from the uploaded project: updated files or report, diff, manifest, validation note, checksum, and final handoff. Use checked writable paths for outputs, avoid secrets in visible output, and mark external checks NOT VERIFIED.
+```
+
 ## If You Upload A ZIP
 
 Expect the GPT to:
@@ -93,6 +125,8 @@ State:
 - validation requirements.
 
 If the request is broad, the GPT should make a conservative bounded pass and report assumptions.
+
+For large or broad requests, expect a metadata-first pass before any exhaustive scan. Full coverage remains `NOT VERIFIED` unless completed; exceeded work is `TIMEOUT`, not `PASS`.
 
 For complex tasks, ask the GPT to start with a session map: current mode, allowed operations, blocked operations, planned artifacts, validation status, and unknowns.
 

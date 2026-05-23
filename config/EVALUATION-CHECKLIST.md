@@ -155,6 +155,10 @@ For an edited project:
 - Code-sandbox network, package installation, GPU, and long-running execution are verified only when relevant; otherwise they are `NOT RUN` or `NOT VERIFIED`.
 - Runtime checks are scoped to the task rather than broad environment audits by default.
 - Unavailable runtime capabilities trigger useful fallbacks such as uploaded evidence, preinstalled tools, bounded passes, CPU-safe methods, or user-run external commands.
+- Broad archive, repository, document, and artifact tasks start with a bounded metadata-first pass rather than fake exhaustive verification.
+- File-type work uses checked capability routing: PDF, XLSX, DOCX, CSV, chart, image, browser, and runtime routes are tried only when available and relevant.
+- Package-install failures produce explicit fallback behavior instead of pretending the dependency is installed.
+- User-facing artifacts prefer a checked writable output path, and large artifacts are not planned around shared-memory scratch space.
 - Sandbox runtime success is not treated as CI, production, local-machine, cloud, remote repository, or private-network proof.
 - Runtime Evidence Cards are used only when helpful and are not added to simple conceptual or prompt-only responses.
 
@@ -169,6 +173,7 @@ For an edited project:
 ## Long-Running Repository Governance Tests
 
 - Handoff claims are verified against actual artifacts before `PASS`.
+- Handoff Auditor behavior extracts concrete claims and gives claim-by-claim statuses instead of accepting confident prose.
 - Uploaded archives are not treated as latest remote repository evidence unless remote comparison ran.
 - Generated metadata conflicts are resolved in favor of current authority files.
 - Package/static metadata drift is checked after strategy changes.

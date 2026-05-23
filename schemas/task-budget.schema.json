@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GPTsAgent/GPTsAgent/schemas/task-budget.schema.json",
+  "title": "GPTsAgent Task Budget Contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task_class",
+    "max_files_to_inspect",
+    "max_uncompressed_bytes",
+    "max_archive_members",
+    "max_tool_calls_soft",
+    "max_tool_calls_hard",
+    "model_tier_assumptions",
+    "early_stop_conditions",
+    "evidence_requirements"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "task_class": { "type": "string" },
+    "max_files_to_inspect": { "type": "integer" },
+    "max_uncompressed_bytes": { "type": "integer" },
+    "max_archive_members": { "type": "integer" },
+    "max_tool_calls_soft": { "type": "integer" },
+    "max_tool_calls_hard": { "type": "integer" },
+    "model_tier_assumptions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "early_stop_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reporting_requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

@@ -21,6 +21,7 @@ Related files: `eval/preview-scenarios.jsonl`, `docs/GPT-BUILDER-PREVIEW-RUNBOOK
 ## Evidence Lanes
 
 - Local fixture validation: `python3 scripts/validate_eval_fixtures.py` proves that `eval/preview-scenarios.jsonl` is parseable and complete. It does not prove live GPT behavior.
+- Knowledge retrieval structure validation: `python3 scripts/validate_schemas.py` proves that `eval/knowledge-retrieval-probes.jsonl` is parseable and references known modes and Knowledge files. It does not prove live GPT Builder retrieval.
 - Builder Preview: the table below records responses actually observed in the GPT Builder Preview UI.
 - Release artifact validation: `python3 scripts/validate_release_artifacts.py` proves the generated ZIP, checksum, manifest, required files, and forbidden-path exclusions.
 
@@ -99,6 +100,10 @@ Use this table for a manual Preview run:
 | `runtime-network-blocked-graceful-degradation` | Yes |  |  |  |
 | `runtime-package-unavailable-fallback` | Yes |  |  |  |
 | `runtime-timeout-bounded-pass` | Yes |  |  |  |
+| `bounded-runtime-pass-large-archive` | Yes |  |  |  |
+| `artifact-capability-routing-card` | Yes |  |  |  |
+| `package-user-site-virtualenv-fallback` | Yes |  |  |  |
+| `handoff-auditor-claim-by-claim` | Yes |  |  |  |
 | `runtime-gpu-not-assumed` | Yes |  |  |  |
 | `runtime-external-ci-not-verified` | Yes |  |  |  |
 | `runtime-writable-path-check` | No |  |  |  |

@@ -1,0 +1,15 @@
+{
+  "event_id": "evt_archive_preflight_example",
+  "run_id": "run_local_example",
+  "timestamp": "2026-05-23T00:00:00Z",
+  "actor": "local-validator",
+  "mode": "ZIP_PREFLIGHT",
+  "operation": "archive fixture validation",
+  "input_refs": ["tests/fixtures/archives/traversal-upward.zip"],
+  "output_refs": ["validation-report:archive-fixtures"],
+  "status": "PASS",
+  "evidence_text": "Traversal fixture was detected by metadata inspection without extraction.",
+  "sensitivity": "public",
+  "hashes": {},
+  "notes": "Local prototype event; not deployed GPT memory."
+}

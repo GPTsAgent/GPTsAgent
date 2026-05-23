@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GPTsAgent/GPTsAgent/schemas/artifact-manifest.schema.json",
+  "title": "GPTsAgent Artifact Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "status",
+    "mode",
+    "source_refs",
+    "output_refs",
+    "validation",
+    "hashes",
+    "sensitivity"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "artifact_type": {
+      "type": "string",
+      "enum": ["safety_scan", "updated_file", "updated_zip", "diff", "manifest", "validation_report", "release_zip", "snapshot"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT"]
+    },
+    "mode": { "type": "string" },
+    "source_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "output_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "changed_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "validation": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "hashes": {
+      "type": "object"
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": ["public", "private", "redacted", "mixed"]
+    },
+    "generated_at": { "type": "string" }
+  },
+  "additionalProperties": true
+}

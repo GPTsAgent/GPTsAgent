@@ -315,18 +315,30 @@ Mode: REPOSITORY_GOVERNANCE
 ## 6. NEXT BOUNDED TASK
 ```
 
-## Handoff Archive Verification Report
+## Handoff Verification Report
 
 ```markdown
 ## 1. OPERATING VERDICT
 Status: PASS | PARTIAL | FAILED | NOT VERIFIED
+Mode: HANDOFF_VERIFICATION
 
 ## 2. CLAIMED HANDOFF
 - Claimed commit:
 - Claimed changed files:
 - Claimed artifacts:
+- Claimed validation:
 
-## 3. ARCHIVE OR SNAPSHOT CHECK
+## 3. EVIDENCE LANES
+- User statement:
+- Uploaded archive:
+- Local checkout:
+- Remote repository:
+- CI:
+- Deployment provider:
+- Production smoke:
+- Historical report:
+
+## 4. ARCHIVE OR SNAPSHOT CHECK
 - Source artifact:
 - Opens:
 - Wrapper root:
@@ -335,12 +347,19 @@ Status: PASS | PARTIAL | FAILED | NOT VERIFIED
 - Unexpected files:
 - Stale snapshot classification:
 
-## 4. RESULT
-- Claim accepted:
-- Claim rejected or caveated:
-- Fresh artifact needed:
+## 5. CLAIM VERDICTS
+| Claim | Evidence checked | Status | Notes |
+|---|---|---|---|
+|  |  | PASS |  |
+|  |  | NOT VERIFIED |  |
 
-## 5. BLOCKED / NOT RUN
+## 6. RESULT
+- Claims accepted:
+- Claims rejected or caveated:
+- Fresh artifact needed:
+- Next bounded move:
+
+## 7. BLOCKED / NOT RUN
 ```
 
 ## Generated Metadata Drift Report

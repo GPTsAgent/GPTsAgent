@@ -13,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST_ZIP = ROOT / "dist" / "GPTsAgent-working-directory.zip"
 STATUS_LABELS = ("PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT")
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release", "_codex-session"}
+PASSING_STATUSES = {"PASS", "NOT RUN"}
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release", "_release", "_evidence", "_codex-session"}
 SKIP_SUFFIXES = {".zip", ".pyc", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf"}
 SECRET_ALLOW_FILES = {Path(".env.example")}
 
@@ -143,8 +144,14 @@ def scan_release_zip(label: str, patterns: dict[str, re.Pattern[str]], allow_nam
 
 
 def scan_git_history_private_markers() -> ScanResult:
+    if not (ROOT / ".git").exists():
+        return ScanResult("git history private-marker scan", "NOT RUN", ["source archive has no .git history"])
+
     revs_result = subprocess.run(["git", "rev-list", "--all"], cwd=ROOT, capture_output=True, text=True)
     if revs_result.returncode != 0:
+        output = "\n".join(part for part in (revs_result.stdout.strip(), revs_result.stderr.strip()) if part)
+        if "not a git repository" in output.lower():
+            return ScanResult("git history private-marker scan", "NOT RUN", ["source archive has no .git history"])
         return ScanResult("git history private-marker scan", "FAILED", ["git rev-list --all failed"])
 
     hits: list[str] = []
@@ -173,22 +180,32 @@ def scan_git_history_private_markers() -> ScanResult:
     return ScanResult("git history private-marker scan", "PASS" if not hits else "FAILED", hits)
 
 
-def prepublish_commands() -> list[tuple[str, list[str]]]:
+def prepublish_commands(local: bool = False) -> list[tuple[str, list[str]]]:
     scripts = sorted(str(path.relative_to(ROOT)) for path in (ROOT / "scripts").glob("*.py"))
-    return [
-        ("open PR coordination", ["python3", "scripts/check_open_prs.py"]),
+    commands = [
+        ("open PR coordination", ["python3", "scripts/check_open_prs.py", "--allow-dependency-workflow-overlap"]),
         ("workspace validation", ["python3", "scripts/validate_workspace.py"]),
         ("eval fixture validation", ["python3", "scripts/validate_eval_fixtures.py"]),
         ("script compile", ["python3", "-m", "py_compile", *scripts]),
         ("label dry run", ["python3", "scripts/sync_labels.py"]),
+        ("schema validation", ["python3", "scripts/validate_schemas.py"]),
+        ("archive fixture generation", ["python3", "scripts/generate_archive_fixtures.py"]),
+        ("archive fixture validation", ["python3", "scripts/validate_archive_fixtures.py"]),
         ("release ZIP build", ["python3", "scripts/build_release_zip.py"]),
         ("release artifact validation", ["python3", "scripts/validate_release_artifacts.py"]),
     ]
+    if local:
+        commands = [
+            item
+            for item in commands
+            if item[0] not in {"open PR coordination", "label dry run"}
+        ]
+    return commands
 
 
 def format_report(command_results: list[CommandResult], scan_results: list[ScanResult]) -> str:
-    overall_ok = all(item.returncode == 0 and item.status == "PASS" for item in command_results)
-    overall_ok = overall_ok and all(item.status == "PASS" for item in scan_results)
+    overall_ok = all(item.returncode == 0 and item.status in PASSING_STATUSES for item in command_results)
+    overall_ok = overall_ok and all(item.status in PASSING_STATUSES for item in scan_results)
     lines = [
         "# GPTsAgent Prepublish Audit",
         "",
@@ -228,10 +245,11 @@ def format_report(command_results: list[CommandResult], scan_results: list[ScanR
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run the full GPTsAgent maintainer prepublish audit.")
+    parser.add_argument("--local", action="store_true", help="Run only offline-safe checks; skip GitHub label and open-PR API calls.")
     parser.add_argument("--write", type=Path, help="Optional path for a Markdown audit report.")
     args = parser.parse_args()
 
-    command_results = [run_command(label, command) for label, command in prepublish_commands()]
+    command_results = [run_command(label, command) for label, command in prepublish_commands(local=args.local)]
     scan_results = [
         scan_workspace("workspace private-marker scan", PRIVATE_MARKERS),
         scan_release_zip("release ZIP private-marker scan", PRIVATE_MARKERS),

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "release_zip",
+  "status": "PASS",
+  "mode": "ARTIFACT_BUILD",
+  "source_refs": ["config/MANIFEST.md", "instructions/SYSTEM-INSTRUCTIONS.txt"],
+  "output_refs": ["dist/GPTsAgent-working-directory.zip", "dist/SHA256SUMS.txt"],
+  "changed_files": [],
+  "validation": ["archive opens", "checksum matches", "20 Knowledge files present"],
+  "limitations": ["Builder Preview is NOT VERIFIED locally"],
+  "hashes": {
+    "dist/GPTsAgent-working-directory.zip": "sha256:<RELEASE_ZIP_SHA256>"
+  },
+  "sensitivity": "public",
+  "generated_at": "2026-05-23T00:00:00Z"
+}

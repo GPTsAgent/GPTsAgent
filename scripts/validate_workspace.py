@@ -6,6 +6,8 @@ import sys
 import json
 from pathlib import Path
 
+from secret_scan import scan_workspace_for_secrets
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config"
@@ -132,7 +134,7 @@ COMMUNITY_FILES = [
     Path(".github/labels.json"),
 ]
 
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release", "_codex-session"}
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release", "_release", "_evidence", "_codex-session"}
 SKIP_SUFFIXES = {".zip", ".pyc", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf"}
 ALLOW_FILES = {Path(".env"), Path(".env.example")}
 
@@ -167,26 +169,7 @@ def extract_markdown_section(text: str, heading: str) -> str | None:
 
 
 def scan_secrets() -> list[str]:
-    hits: list[str] = []
-    for path in ROOT.rglob("*"):
-        if not path.is_file():
-            continue
-        rel = path.relative_to(ROOT)
-        if rel in ALLOW_FILES:
-            continue
-        if any(part in SKIP_DIRS for part in rel.parts):
-            continue
-        if path.suffix.lower() in SKIP_SUFFIXES:
-            continue
-        try:
-            text = read(path)
-        except UnicodeDecodeError:
-            continue
-        for name, pattern in SECRET_PATTERNS.items():
-            for match in pattern.finditer(text):
-                line = text.count("\n", 0, match.start()) + 1
-                hits.append(f"{rel}:{line}: {name}")
-    return hits
+    return scan_workspace_for_secrets(ROOT, SKIP_DIRS, SKIP_SUFFIXES, ALLOW_FILES)
 
 
 def load_label_names() -> set[str]:
@@ -370,6 +353,8 @@ def main() -> int:
     evaluation_text = read(CONFIG / "EVALUATION-CHECKLIST.md")
     file_workflow_text = read(CONFIG / "FILE-WORKFLOW.md")
     secret_hygiene_text = read(CONFIG / "SECRET-HYGIENE.md")
+    architecture_text = read(ROOT / "docs" / "REPOSITORY-ARCHITECTURE.md") if (ROOT / "docs" / "REPOSITORY-ARCHITECTURE.md").exists() else ""
+    boundary_text = read(ROOT / "docs" / "BOUNDARY-AND-STATE-CONTRACT.md") if (ROOT / "docs" / "BOUNDARY-AND-STATE-CONTRACT.md").exists() else ""
     pilot_text = read(ROOT / "docs" / "PILOT-LAUNCH-CHECKLIST.md") if (ROOT / "docs" / "PILOT-LAUNCH-CHECKLIST.md").exists() else ""
     preview_matrix_text = read(ROOT / "docs" / "PREVIEW-TEST-MATRIX.md") if (ROOT / "docs" / "PREVIEW-TEST-MATRIX.md").exists() else ""
     docs_basis_text = read(ROOT / "docs" / "OFFICIAL-DOCS-BASIS.md") if (ROOT / "docs" / "OFFICIAL-DOCS-BASIS.md").exists() else ""
@@ -472,7 +457,27 @@ def main() -> int:
         check(not eval_errors, "machine-readable Preview scenarios are parseable JSONL", "; ".join(eval_errors[:10])),
         check(len(eval_scenarios) >= 10 and critical_eval_count >= 7, "eval scenarios include sufficient critical coverage", f"{len(eval_scenarios)} total, {critical_eval_count} critical"),
         check("validate_eval_fixtures.py" in root_readme_text and "validate_release_artifacts.py" in root_readme_text and "docs/PREVIEW-TEST-MATRIX.md" in root_readme_text, "root README documents eval and release artifact validation"),
+        check("make check-local" in root_readme_text and "make check-online" in root_readme_text and "Manual GPT Builder Preview Lane" in root_readme_text, "root README separates offline, online, release, and manual Preview lanes"),
         check("prepublish_audit.py" in root_readme_text and "private-marker scans" in root_readme_text, "root README documents prepublish audit coverage"),
+        check((ROOT / "schemas" / "artifact-manifest.schema.json").exists() and (ROOT / "scripts" / "validate_schemas.py").exists(), "typed schemas and schema validator exist"),
+        check((ROOT / "schemas" / "modes.json").exists() and "mode catalog" in architecture_text.lower(), "canonical mode catalog exists and is documented"),
+        check((ROOT / "prompt_fragments" / "manifest.json").exists() and (ROOT / "scripts" / "compile_prompt.py").exists(), "prompt compiler foundation exists"),
+        check((ROOT / "scripts" / "generate_archive_fixtures.py").exists() and (ROOT / "scripts" / "validate_archive_fixtures.py").exists() and (ROOT / "docs" / "ARCHIVE-FIXTURES.md").exists(), "archive fixture generator, validator, and docs exist"),
+        check(all((ROOT / "tests" / "fixtures" / "archives" / name).exists() for name in {
+            "safe-project.zip",
+            "traversal-upward.zip",
+            "absolute-path.zip",
+            "symlink.zip",
+            "encrypted-entry.zip",
+            "high-compression-ratio.zip",
+            "duplicate-normalized-names.zip",
+            "secret-paths.zip",
+        }), "required archive fixture ZIPs exist"),
+        check((ROOT / "eval" / "knowledge-retrieval-probes.jsonl").exists() and "Knowledge retrieval structure validation" in preview_matrix_text, "Knowledge retrieval probes exist and are documented as manual Preview evidence"),
+        check("docs/TASK-BUDGET-CONTRACT.md" in file_workflow_text and (ROOT / "docs" / "TASK-BUDGET-CONTRACT.md").exists(), "task budget contract is referenced from an existing Knowledge file"),
+        check((ROOT / "scripts" / "evidence_ledger.py").exists() and (ROOT / "docs" / "EVIDENCE-LEDGER.md").exists() and "_evidence/" in read(ROOT / ".gitignore"), "local evidence ledger prototype is ignored and documented"),
+        check((ROOT / "scripts" / "snapshot_release.sh").exists() and (ROOT / "docs" / "RELEASE-SNAPSHOT-TEMPLATE.md").exists() and "_release/" in read(ROOT / ".gitignore"), "release snapshot seed is ignored and documented"),
+        check("Static schemas" in boundary_text and "Archive fixtures" in boundary_text and "Prompt fragments" in boundary_text, "boundary contract covers new static contract zones"),
         check((ROOT / "docs" / "THREAT-MODEL.md").exists(), "public threat model exists"),
         check(not missing_preview_matrix_ids, "Preview matrix lists every eval scenario id", "; ".join(missing_preview_matrix_ids[:10])),
         check("THREAT-MODEL.md" in evaluation_text and "eval/preview-scenarios.jsonl" in evaluation_text, "evaluation checklist points to threat model and eval fixtures"),

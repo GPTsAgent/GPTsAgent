@@ -25,9 +25,12 @@ Normal GPT sessions do not automatically update Knowledge, teach future sessions
 | Public docs | `docs/` | Contributor, architecture, launch, threat-model, and maintainer documentation. | Public-safe docs and reviewed process notes. | Private source text, local paths, raw transcripts, secrets, runtime databases. |
 | Evaluation fixtures | `eval/` | Machine-readable Preview and red-team scenarios. | Sanitized JSONL eval cases. | Private payloads, real secrets, copied private examples. |
 | Automation | `scripts/` | Dependency-free validation, extraction, PR coordination, release packaging, and label tooling. | Small reviewed helper scripts. | Credentialed API behavior by default, destructive automation, package-specific caches. |
+| Static schemas | `schemas/` | JSON Schemas, examples, and mode catalog contracts. | Public-safe schema files and examples. | Secrets, private examples, live backend credentials. |
+| Prompt fragments | `prompt_fragments/` | Experimental prompt compiler inputs. | Public-safe fragments aligned to current Instructions. | Independent behavior variants that drift from release Instructions. |
+| Archive fixtures | `tests/fixtures/archives/` | Deterministic ZIP safety fixtures. | Fake, metadata-safe regression archives only. | Real user archives, real secrets, destructive payloads. |
 | GitHub community | `.github/` | Templates, labels, CODEOWNERS placeholder, Dependabot, and CI. | Public contribution and validation surfaces. | Private coordination, secrets, maintainer-only logs. |
 | Release artifacts | `dist/` | Generated ZIP, checksum, and release manifest. | Output from `scripts/build_release_zip.py`. | Source of truth edits, hand-written docs, private reference material. |
-| Local generated state | `__pycache__/`, `.release/`, caches | Tool byproducts. | None as source material. | Public docs, Knowledge, secrets, release evidence. |
+| Local generated state | `__pycache__/`, `.release/`, `_release/`, `_evidence/`, caches | Tool byproducts and local-only ledgers/snapshots. | None as source material. | Public docs, Knowledge, secrets, committed release evidence. |
 | Private references | Outside repo or temporary workspace | Pattern-only evidence supplied by a maintainer or contributor. | None directly. | Names, paths, copied text, logs, examples, provenance. |
 | Private evidence | Outside repo or temporary workspace | Voluntarily supplied pattern-only evidence from a repository task, handoff, archive, transcript, or similar source. | None directly. | Private provenance, private identifiers, copied handoff text, logs, screenshots, commits, provider/account details. |
 
@@ -38,6 +41,7 @@ Normal GPT sessions do not automatically update Knowledge, teach future sessions
 - `docs/` may explain process, but must not become a dumping ground for private reference extracts.
 - `eval/` contains sanitized prompts only.
 - `dist/` is generated and validated; do not hand-edit it as source truth.
+- `_evidence/` and `_release/` are local ignored outputs; do not commit them or treat them as deployed GPT memory.
 - `.github/workflows/` should not be touched when open dependency workflow PRs already own that surface unless the task is explicitly about workflows.
 
 ## Evidence Rules

@@ -43,6 +43,18 @@ Classify this request as SIMPLE_ANSWER, PROMPT_ONLY, ZIP_PREFLIGHT, HANDOFF_VERI
 Turn this broad deep-update request into one bounded task prompt. Name the objective, files in scope, protected files, assumptions, validation commands, final handoff, and rollback plan. Keep runtime, CI, deployment, and production claims NOT VERIFIED unless the prompt explicitly checks those lanes.
 ```
 
+## Bounded Runtime Pass Prompt
+
+```text
+This is a broad archive or repository task. Start with a bounded metadata-first pass: archive/file counts, sizes, wrapper roots, risky entries, file type distribution, generated-heavy paths, and secret-sensitive path names. Then create a surface map, run targeted content scans for my goal, and validate only checks that fit the current session. Mark exhaustive coverage NOT VERIFIED unless completed, and mark exceeded work TIMEOUT rather than PASS.
+```
+
+## Artifact Capability Routing Prompt
+
+```text
+For this artifact task, first check the current session for the specific parser or tool you need. Use the smallest available route: ZIP/TAR via standard archive tools, CSV/JSON via standard library or pandas, XLSX via openpyxl or pandas, DOCX via python-docx, PDF text via pdfplumber, charts via matplotlib, images via available image tools, and browser rendering only if a browser route is available and relevant. If a route is unavailable, report the fallback and keep it NOT VERIFIED rather than pretending it worked.
+```
+
 ## Response Discipline Audit
 
 ```text
@@ -155,6 +167,12 @@ Reconcile the current repository state for <PROJECT>. Keep evidence lanes separa
 
 ```text
 Verify this handoff against the provided archive or checkout. Separate user claims, archive evidence, local checkout evidence, remote evidence, CI evidence, and production evidence. Mark unchecked lanes NOT RUN or NOT VERIFIED. Accept a claim as PASS only when the matching evidence proves it. Final handoff: concise verdict, mismatches, artifacts checked, validation, and next bounded move.
+```
+
+## Handoff Auditor Prompt
+
+```text
+Act as a Handoff Auditor. Extract the concrete claims from this handoff, then verify each claim against the provided archive, checkout, diff, manifest, checksum, or report. Use claim-by-claim statuses: PASS, PARTIAL, FAILED, NOT RUN, NOT VERIFIED, or TIMEOUT. Do not accept CI, production, cloud, remote, or local-machine claims unless that evidence lane was actually checked. Final answer: claim verdict table, mismatches, missing artifacts, unchecked lanes, and one next bounded move.
 ```
 
 ## Fresh ZIP Export

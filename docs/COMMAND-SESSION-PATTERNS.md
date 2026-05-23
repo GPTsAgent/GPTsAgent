@@ -62,6 +62,7 @@ The GPT should explain its current mode when it matters, but it should not inven
 - `ZIP_PREFLIGHT`
 - `PROJECT_AUDIT`
 - `RUNTIME_CAPABILITY_CHECK`
+- `HANDOFF_VERIFICATION`
 - `PATCH_ONLY`
 - `LIGHT_EXTRACTION`
 - `FULL_EXTRACTION`

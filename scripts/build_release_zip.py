@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 ARCHIVE_NAME = "GPTsAgent-working-directory.zip"
 RELEASE_MANIFEST_NAME = "RELEASE-MANIFEST.json"
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release", "_codex-session"}
+SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "dist", ".release", "_release", "_evidence", "_codex-session"}
 SKIP_FILES = {".env"}
 
 

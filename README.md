@@ -36,7 +36,10 @@ No dependency installation is required for the core checks. Python 3.10+ and Git
 | `instructions/` | The canonical system Instructions block extracted from `config/GPT-BUILDER-CONFIG.md`. |
 | `profile/` | Organization profile README source for `GPTsAgent/.github`. |
 | `scripts/` | Local PR coordination, validation, instruction extraction, and release ZIP helpers. |
-| `docs/` | Contributor workflow, community playbook, boundary/state contract, runtime sandbox capability evidence, long-running repository governance, private-to-public distillation, GPT Builder Preview runbook, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
+| `schemas/` | JSON Schemas, examples, and the canonical mode catalog for local static contracts. |
+| `prompt_fragments/` | Experimental prompt compiler fragments; current release flow still extracts from `config/GPT-BUILDER-CONFIG.md`. |
+| `tests/fixtures/archives/` | Deterministic ZIP safety fixture corpus for metadata-only archive validation. |
+| `docs/` | Contributor workflow, user quickstart, community playbook, boundary/state contract, runtime sandbox capability evidence, long-running repository governance, private-to-public distillation, GPT Builder Preview runbook, agent operating patterns, command/session patterns, skill catalog, GPTs documentation dossiers, model selection, roadmap, architecture, release, and maintainer documentation. See `docs/USER-QUICKSTART.md`, `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md`, `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md`, `docs/PRIVATE-TO-PUBLIC-DISTILLATION.md`, `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md`, `docs/COMMAND-SESSION-PATTERNS.md`, `docs/SKILL-CATALOG.md`, `docs/GPTS-CURRENT-DOCS-DOSSIER.md`, and `docs/GPTS-PROFESSIONAL-CONTEXT-REVIEW.md`. |
 | `eval/` | Machine-readable Preview and red-team scenario fixtures. |
 | `.github/` | PR/issue templates, label taxonomy, Dependabot, CODEOWNERS placeholder, and CI for contributions. |
 | `AGENTS.md` | Repo-local rules for AI agents and contributor automation. |
@@ -86,6 +89,7 @@ Pick one small lane:
 | Docs clarity | `README.md`, `CONTRIBUTING.md`, `docs/` | `python3 scripts/validate_workspace.py` |
 | Boundary/state contract | `docs/BOUNDARY-AND-STATE-CONTRACT.md`, `docs/REPOSITORY-ARCHITECTURE.md` | Validator plus release artifact validation |
 | Examples | `config/EXAMPLES.md`, `config/PROMPT-LIBRARY.md` | Validator plus doc review |
+| User quickstart | `docs/USER-QUICKSTART.md`, `config/USER-ONBOARDING.md`, `config/PROMPT-LIBRARY.md` | Validator plus Preview note if run |
 | Evaluation | `config/EVALUATION-CHECKLIST.md`, `eval/`, `docs/PREVIEW-TEST-MATRIX.md` | `python3 scripts/validate_eval_fixtures.py` plus Preview note if run |
 | Agent operations | `AGENTS.md`, `docs/AGENT-OPERATING-PATTERNS.md`, `docs/MAINTAINER-REVIEW.md` | Open PR check plus validator |
 | Model selection | `docs/MODEL-SELECTION.md`, `docs/PILOT-LAUNCH-CHECKLIST.md` | Builder settings record plus Preview note if run |
@@ -107,19 +111,46 @@ The maintainer reviews the PR, confirms validation, and merges accepted changes 
 
 ## Development Commands
 
+### Offline Local Gate
+
+Use this lane for normal local validation. It does not require GitHub, DNS, live GPT Builder access, external package installation, or repository secrets.
+
 ```bash
-python3 scripts/check_open_prs.py
 python3 scripts/validate_workspace.py
 python3 scripts/validate_eval_fixtures.py
 python3 scripts/extract_instructions.py
+python3 scripts/compile_prompt.py --check --compare-current
+python3 scripts/validate_schemas.py
+python3 scripts/generate_archive_fixtures.py
+python3 scripts/validate_archive_fixtures.py
 python3 scripts/build_release_zip.py
 python3 scripts/validate_release_artifacts.py
-python3 scripts/prepublish_audit.py
-python3 scripts/sync_labels.py
-make prework
-make check
-make prepublish-audit
+python3 scripts/prepublish_audit.py --local
+make check-local
+make prepublish-audit-local
 ```
+
+### Online Maintenance Lane
+
+Use this lane only when GitHub API access is available. It is isolated from `check-local`.
+
+```bash
+python3 scripts/check_open_prs.py --soft --allow-dependency-workflow-overlap
+python3 scripts/sync_labels.py --dry-run --soft
+make check-online
+```
+
+### Release Validation Lane
+
+```bash
+python3 scripts/build_release_zip.py
+python3 scripts/validate_release_artifacts.py
+bash scripts/snapshot_release.sh
+```
+
+### Manual GPT Builder Preview Lane
+
+Local validators do not prove live GPT behavior. Run manual Preview with `docs/GPT-BUILDER-PREVIEW-RUNBOOK.md`, `docs/PREVIEW-TEST-MATRIX.md`, `eval/preview-scenarios.jsonl`, and `eval/knowledge-retrieval-probes.jsonl`. Mark this lane `NOT VERIFIED` unless it was actually run.
 
 `scripts/validate_workspace.py` checks:
 
@@ -135,6 +166,7 @@ make prepublish-audit
 - the private-reference and private-to-public distillation policies are present and connected to eval coverage.
 - release ZIP artifacts can be validated after packaging.
 - prepublish audit can combine PR coordination, validation, release checks, private-marker scans, secret-like scans, and git-history scan.
+- schema examples, mode catalog references, Knowledge retrieval probe structure, and archive fixtures can be validated locally.
 - issue-template labels are defined in `.github/labels.json`.
 - no obvious secret-like token was introduced.
 

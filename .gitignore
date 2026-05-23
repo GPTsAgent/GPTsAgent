@@ -15,3 +15,6 @@ Thumbs.db
 *.tmp
 dist/
 .release/
+_release/
+_evidence/
+_codex-session/

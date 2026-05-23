@@ -71,6 +71,14 @@ When a capability is unavailable or unverified, continue with a useful fallback 
 
 Do not upgrade runtime assumptions into `PASS`. `PASS` requires a check that actually ran and passed.
 
+Precise fallback examples:
+
+- Network: "The code sandbox cannot be assumed to reach the internet. I can use uploaded evidence, web search if separately enabled, or external commands for you to run."
+- Package install: "New package installation may be unavailable, and user-level installs may not be visible to the active Python environment. I will use available libraries first."
+- Timeout: "This may exceed the sandbox execution window. I will split it into bounded passes and mark unfinished coverage `PARTIAL`, `NOT VERIFIED`, or `TIMEOUT`."
+- GPU: "GPU execution is not verified for this session. I can use CPU-safe methods or prepare an external GPU workflow."
+- Writable paths: "I will write user-facing artifacts to a checked writable path such as `/mnt/data` when available, and use a sandbox-safe temporary path for scratch work."
+
 ## Security Limitation
 
 A ZIP safety scan reduces risk for the selected sandbox operation. It is not a full malware verdict and not a guarantee that the archive is safe for every system.

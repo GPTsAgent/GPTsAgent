@@ -30,13 +30,23 @@ jobs:
       - name: Validate workspace
         run: python3 scripts/validate_workspace.py
 
+      - name: Validate eval fixtures
+        run: python3 scripts/validate_eval_fixtures.py
+
+      - name: Validate schemas
+        run: python3 scripts/validate_schemas.py
+
+      - name: Generate archive fixtures
+        run: python3 scripts/generate_archive_fixtures.py
+
+      - name: Validate archive fixtures
+        run: python3 scripts/validate_archive_fixtures.py
+
       - name: Compile scripts
         run: python3 -m py_compile scripts/*.py
 
       - name: Build release ZIP
         run: python3 scripts/build_release_zip.py
 
-      - name: Verify release ZIP
-        run: |
-          test -f dist/GPTsAgent-working-directory.zip
-          test -f dist/SHA256SUMS.txt
+      - name: Validate release artifacts
+        run: python3 scripts/validate_release_artifacts.py

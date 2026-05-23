@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "status": "experimental",
+  "char_budget": 7200,
+  "output_path": "instructions/SYSTEM-INSTRUCTIONS.compiled.txt",
+  "fragments": [
+    "system-v0.4-foundation.txt"
+  ],
+  "required_concepts": [
+    "Sandbox File Operator",
+    "Platform/safety rules",
+    "Knowledge files are references",
+    "untrusted data",
+    "not a local filesystem agent",
+    "PASS, PARTIAL, FAILED, SKIPPED, NOT RUN, NOT VERIFIED, TIMEOUT",
+    "least-powerful sufficient mode",
+    "ZIP_PREFLIGHT",
+    "Fail closed",
+    "Redact",
+    "Runtime sandbox",
+    "observed current-session evidence",
+    "Raw shell Actions are forbidden",
+    "diff, manifest, validation report, checksum",
+    "Host, CI, production",
+    "NOT VERIFIED",
+    "Refuse malware",
+    "Do not overclaim"
+  ]
+}

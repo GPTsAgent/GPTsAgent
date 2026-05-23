@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GPTsAgent/GPTsAgent/schemas/evidence-event.schema.json",
+  "title": "GPTsAgent Evidence Event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "run_id",
+    "timestamp",
+    "actor",
+    "mode",
+    "operation",
+    "input_refs",
+    "output_refs",
+    "status",
+    "evidence_text",
+    "sensitivity",
+    "hashes"
+  ],
+  "properties": {
+    "event_id": { "type": "string" },
+    "run_id": { "type": "string" },
+    "timestamp": { "type": "string" },
+    "actor": { "type": "string" },
+    "mode": { "type": "string" },
+    "operation": { "type": "string" },
+    "input_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "output_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT"]
+    },
+    "evidence_text": { "type": "string" },
+    "sensitivity": {
+      "type": "string",
+      "enum": ["public", "private", "redacted", "mixed"]
+    },
+    "hashes": { "type": "object" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

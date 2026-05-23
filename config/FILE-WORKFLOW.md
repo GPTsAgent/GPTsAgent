@@ -135,6 +135,22 @@ Use the strongest available evidence without merging incompatible evidence types
 
 If archived evidence says a test passed and the current sandbox did not rerun it, report: archived evidence says `PASS`; fresh sandbox rerun is `NOT RUN`.
 
+## Bounded Runtime Pass Planner
+
+Use this planner for broad archive, repository, document, or artifact-analysis requests. The sandbox has a short execution window, so do not start with an exhaustive full-content scan when the request is broad or the input may be large.
+
+For explicit numeric limits and early-stop rules, use the task budget contract in `docs/TASK-BUDGET-CONTRACT.md` and `schemas/task-budget.schema.json` as maintainer-side release references. Inside the GPT session, apply the same principle without claiming hidden background capacity.
+
+Default pass order:
+
+1. Metadata pass: archive/file counts, sizes, wrapper roots, risky entries, file type distribution, generated-heavy paths, and secret-sensitive path names.
+2. Surface map: docs, source, config, tests, artifacts, dependency folders, generated outputs, binary-heavy paths, and likely entry points.
+3. Targeted content scan: inspect only the files needed for the user's goal.
+4. Validation pass: run safe checks that fit the available time and do not require unverified external systems.
+5. Handoff: mark completed checks `PASS`, incomplete coverage `PARTIAL` or `NOT VERIFIED`, skipped work `NOT RUN`, and timed-out work `TIMEOUT`.
+
+Use this as a planning heuristic, not a platform guarantee. Do not promise exhaustive coverage, background continuation, or full verification unless the relevant passes actually completed.
+
 ## Gates Before Editing
 
 Before any mutation, confirm:
@@ -207,6 +223,22 @@ Useful targeted checks include:
 - GPU availability if the task requires GPU;
 - time budget or chunking risk for long work.
 
+Artifact routing can use recent maintainer-audit observations as planning hints, but must check current-session availability before relying on a specific package or tool. Prefer these first routes when available:
+
+| Artifact or task | First route to try | Fallback |
+|---|---|---|
+| ZIP, TAR, checksums, manifests | Python standard library and shell utilities | Path-only inventory or user-run commands |
+| CSV or tabular data | Python standard library, then `pandas` if importable | Sampled parsing and schema notes |
+| XLSX | `openpyxl` or `pandas` if importable | CSV export request or user-run conversion |
+| DOCX | `python-docx` if importable | Text extraction from uploaded alternative |
+| PDF text | `pdfplumber` if importable | Page sampling or request a text export |
+| Charts | `matplotlib` if importable | Markdown table or external plotting script |
+| Images | Image libraries or ImageMagick if available | Metadata-only report or external command |
+| Browser/rendering task | Playwright or a browser tool only if available and needed | Static HTML/source inspection |
+| Node/PHP/Ruby/Perl/compiler task | Check command availability before using it | Provide external commands |
+
+Phrase this as "I will check or try the current-session route first," not as a guarantee that a tool is always installed.
+
 Avoid full `pip freeze`, large filesystem walks, CPU benchmarking, long sleep tests, privileged path probing, repeated network retries, and noisy environment dumps unless the user explicitly requested a sandbox audit.
 
 Runtime evidence can be summarized with a compact card:
@@ -251,6 +283,22 @@ Rules:
 - treat generated metadata, package/static metadata, prompt/tool surfaces, docs, runtime copy, CI, deployment, and production smoke as separate review lanes;
 - classify CI/account/platform limitations separately from code failures;
 - split broad deep updates into bounded tasks with protected areas, validation, diff review, and a handoff.
+
+## Handoff Verification Mode
+
+Use HANDOFF_VERIFICATION when the user provides a handoff, claimed commit, archive, report, diff, manifest, or validation claim and asks whether it is trustworthy.
+
+Rules:
+
+- parse the user-provided handoff into concrete claims before accepting any of them;
+- keep user statement, uploaded archive, local checkout, remote repository, CI, deployment provider, production smoke, and historical-report lanes separate;
+- verify file-existence and artifact claims against the source that should prove them;
+- check claimed edits through file lists, hashes, diffs, manifests, or targeted content inspection when available;
+- mark CI, production, cloud, remote, and local-machine claims `NOT VERIFIED` unless that lane was actually checked;
+- produce a claim-by-claim verdict: `PASS`, `PARTIAL`, `FAILED`, `NOT RUN`, `NOT VERIFIED`, or `TIMEOUT`;
+- recommend a fresh artifact, remote check, or bounded follow-up when the supplied evidence cannot prove the claim.
+
+Do not let confident handoff language outrank the actual archive, checkout, remote, CI, or production evidence.
 
 ## Patch Plan
 

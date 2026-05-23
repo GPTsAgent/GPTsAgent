@@ -12,6 +12,9 @@ It contains:
 - `instructions/`: system Instructions extracted from `config/GPT-BUILDER-CONFIG.md`.
 - `profile/`: organization profile source.
 - `scripts/`: PR coordination, validation, and packaging tools.
+- `schemas/`: JSON Schemas, examples, and canonical mode catalog for static contracts.
+- `prompt_fragments/`: experimental prompt compiler fragments.
+- `tests/fixtures/archives/`: deterministic archive safety fixtures.
 - `docs/`: contributor and maintainer guidance.
 - `eval/`: machine-readable Preview and red-team scenario fixtures.
 - `.github/labels.json`: source-of-truth label taxonomy for issue templates and triage.
@@ -44,6 +47,7 @@ Use it for sanitized conversation, not for secrets or unreviewed production clai
 | `docs/AGENT-OPERATING-PATTERNS.md` | Public-safe patterns for AI-assisted maintainer work, skill contracts, and private-reference intake. |
 | `docs/COMMAND-SESSION-PATTERNS.md` | Public-safe distillation of mode catalogs, session maps, task states, and permission ladders. |
 | `docs/SKILL-CATALOG.md` | Public-safe catalog of named skills, prompt contracts, and selection rules. |
+| `docs/USER-QUICKSTART.md` | Copy-paste first workflows for normal users, including ZIP preflight, inventory, Codex prompt generation, Handoff Auditor, and artifact packaging. |
 | `docs/BOUNDARY-AND-STATE-CONTRACT.md` | Repository zone contract, canonical write targets, generated surfaces, and release state rules. |
 | `docs/RUNTIME-SANDBOX-CAPABILITY-EVIDENCE.md` | Runtime sandbox capability evidence doctrine, observed-versus-guaranteed framing, runtime check levels, and fallback rules. |
 | `docs/LONG-RUNNING-REPOSITORY-GOVERNANCE.md` | Handoff/archive reconciliation, authority chains, stale metadata, evidence lanes, CI/platform limits, production smoke, and bounded deep-update sequencing. |
@@ -66,6 +70,12 @@ Use it for sanitized conversation, not for secrets or unreviewed production clai
 | `scripts/prepublish_audit.py` | Maintainer prepublish audit combining PR coordination, validators, release artifact checks, private-marker scans, secret-like scans, and git-history scan. |
 | `scripts/validate_eval_fixtures.py` | Dependency-free validator for `eval/preview-scenarios.jsonl`. |
 | `scripts/validate_release_artifacts.py` | Dependency-free validator for release ZIP, checksum, and release manifest. |
+| `scripts/validate_schemas.py` | Dependency-free validator for schemas, examples, mode catalog, eval fixtures, and retrieval probe structure. |
+| `scripts/generate_archive_fixtures.py` | Deterministic ZIP fixture generator for archive safety regression tests. |
+| `scripts/validate_archive_fixtures.py` | Metadata-only archive fixture validator; it does not extract unsafe fixtures. |
+| `scripts/compile_prompt.py` | Experimental prompt fragment compiler and semantic lint; current release flow still uses `scripts/extract_instructions.py`. |
+| `scripts/evidence_ledger.py` | Local-only EvidenceEvent JSONL prototype; `_evidence/` is ignored and excluded from releases. |
+| `scripts/snapshot_release.sh` | Local release snapshot helper; `_release/` is ignored and excluded from releases. |
 
 ## Invariant
 

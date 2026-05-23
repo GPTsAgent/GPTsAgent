@@ -57,6 +57,8 @@ def current_labels(repository: str, token: str | None) -> dict[str, dict[str, ob
 def main() -> int:
     parser = argparse.ArgumentParser(description="Create missing GitHub labels from .github/labels.json.")
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPOSITORY))
+    parser.add_argument("--dry-run", action="store_true", help="Validate local label config and report GitHub drift without mutating labels.")
+    parser.add_argument("--soft", action="store_true", help="Return success with NOT RUN when GitHub cannot be reached.")
     parser.add_argument("--apply", action="store_true", help="Create missing labels. Requires GH_TOKEN or GITHUB_TOKEN.")
     parser.add_argument("--update-existing", action="store_true", help="Also update existing label color and description.")
     args = parser.parse_args()
@@ -68,6 +70,15 @@ def main() -> int:
         existing = current_labels(args.repository, token)
     except urllib.error.HTTPError as exc:
         print(f"FAILED: could not read labels from {args.repository}: HTTP {exc.code}", file=sys.stderr)
+        if args.soft:
+            print("Status: NOT RUN")
+            return 0
+        return 1
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        print(f"FAILED: could not read labels from {args.repository}: {exc.__class__.__name__}: {exc}", file=sys.stderr)
+        if args.soft:
+            print("Status: NOT RUN")
+            return 0
         return 1
 
     missing = [label for label in labels if label["name"] not in existing]
@@ -80,8 +91,12 @@ def main() -> int:
     for label in missing:
         print(f"MISSING: {label['name']}")
 
+    if args.dry_run and args.apply:
+        print("FAILED: --dry-run cannot be combined with --apply", file=sys.stderr)
+        return 1
+
     if not args.apply:
-        print("Status: DRY RUN")
+        print("Status: PASS")
         return 0
 
     if not token:
@@ -99,6 +114,9 @@ def main() -> int:
         except urllib.error.HTTPError as exc:
             print(f"FAILED: could not create label {label['name']}: HTTP {exc.code}", file=sys.stderr)
             return 1
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            print(f"FAILED: could not create label {label['name']}: {exc.__class__.__name__}: {exc}", file=sys.stderr)
+            return 1
         print(f"CREATED: {label['name']}")
 
     if args.update_existing:
@@ -113,6 +131,9 @@ def main() -> int:
                 request_json(github_api(args.repository, f"/labels/{encoded}"), token, method="PATCH", payload=payload)
             except urllib.error.HTTPError as exc:
                 print(f"FAILED: could not update label {label['name']}: HTTP {exc.code}", file=sys.stderr)
+                return 1
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                print(f"FAILED: could not update label {label['name']}: {exc.__class__.__name__}: {exc}", file=sys.stderr)
                 return 1
             print(f"UPDATED: {label['name']}")
 

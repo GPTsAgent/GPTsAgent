@@ -47,19 +47,43 @@ GPTsAgent contributions should improve the Sandbox File Operator package without
 - Boundary/state changes: define the target zone, update architecture docs, and add validator coverage when the zone model changes.
 - Automation: keep workflows read-only by default and avoid actions that require repository secrets unless clearly justified.
 
-## Local Checks
+## Offline Local Checks
 
 Run:
 
 ```bash
-python3 scripts/check_open_prs.py
+make check-local
+python3 scripts/prepublish_audit.py --local
+```
+
+This lane is local-safe: it must not require GitHub, DNS, repository secrets, package installation, or live GPT Builder access.
+
+## Online Maintenance Checks
+
+Run only when network access is available:
+
+```bash
+python3 scripts/check_open_prs.py --soft --allow-dependency-workflow-overlap
+python3 scripts/sync_labels.py --dry-run --soft
+make check-online
+```
+
+If network access is unavailable, report online checks as `NOT RUN`, `TIMEOUT`, or `NOT VERIFIED`.
+
+## Release Checks
+
+Run:
+
+```bash
 python3 scripts/validate_workspace.py
 python3 scripts/validate_eval_fixtures.py
+python3 scripts/validate_schemas.py
+python3 scripts/generate_archive_fixtures.py
+python3 scripts/validate_archive_fixtures.py
 python3 -m py_compile scripts/*.py
 python3 scripts/build_release_zip.py
 python3 scripts/validate_release_artifacts.py
 python3 scripts/prepublish_audit.py
-python3 scripts/sync_labels.py
 ```
 
-If network access is unavailable, label GitHub/API checks as `NOT RUN` or `TIMEOUT`.
+Manual GPT Builder Preview remains a separate lane and is `NOT VERIFIED` until actually run.

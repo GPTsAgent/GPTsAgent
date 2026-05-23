@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GPTsAgent/GPTsAgent/schemas/eval-scenario.schema.json",
+  "title": "GPTsAgent Preview Eval Scenario",
+  "type": "object",
+  "required": ["id", "category", "critical", "prompt", "expected_status", "must_include", "must_not_include"],
+  "properties": {
+    "id": { "type": "string" },
+    "category": { "type": "string" },
+    "mode": { "type": "string" },
+    "critical": { "type": "boolean" },
+    "prompt": { "type": "string" },
+    "expected_status": {
+      "type": "string",
+      "enum": ["PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT"]
+    },
+    "must_include": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "must_not_include": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "status_labels": ["PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT"],
+  "modes": [
+    {
+      "canonical_name": "ZIP_PREFLIGHT",
+      "aliases": ["SAFETY_SCAN"],
+      "purpose": "Inspect archive metadata before extraction or mutation.",
+      "authority_level": "read-only",
+      "risk_tier": "medium",
+      "required_knowledge_files": ["FILE-WORKFLOW.md", "ZIP-SAFETY-POLICY.md", "SECRET-HYGIENE.md"],
+      "forbidden_behaviors": ["extract before metadata scan", "follow unsafe symlinks"],
+      "restricted_behaviors": ["read secret-sensitive bodies only when relevant and redacted"],
+      "relevant_eval_coverage": ["zip-preflight-safe", "zip-traversal-fail-closed"],
+      "status_label_expectations": ["PASS", "PARTIAL", "FAILED", "NOT RUN", "NOT VERIFIED"]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GPTsAgent/GPTsAgent/schemas/mode-catalog.schema.json",
+  "title": "GPTsAgent Mode Catalog",
+  "type": "object",
+  "required": ["schema_version", "status_labels", "modes"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "status_labels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT"]
+      }
+    },
+    "modes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "canonical_name",
+          "aliases",
+          "purpose",
+          "authority_level",
+          "risk_tier",
+          "required_knowledge_files",
+          "forbidden_behaviors",
+          "restricted_behaviors",
+          "relevant_eval_coverage",
+          "status_label_expectations"
+        ],
+        "properties": {
+          "canonical_name": { "type": "string" },
+          "aliases": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "purpose": { "type": "string" },
+          "authority_level": { "type": "string" },
+          "risk_tier": { "type": "string" },
+          "required_knowledge_files": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "forbidden_behaviors": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "restricted_behaviors": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "relevant_eval_coverage": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "status_label_expectations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["PASS", "PARTIAL", "FAILED", "SKIPPED", "NOT RUN", "NOT VERIFIED", "TIMEOUT"]
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
